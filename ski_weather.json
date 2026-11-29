@@ -1,35 +1,35 @@
 {
-  "last_checked": "2026-11-29 05:55 JST",
+  "last_checked": "2026-11-29 11:04 JST",
   "night_ski": [
     "無"
   ],
   "yakebitai": {
     "icon": "❄️",
-    "temp": "-6°C",
-    "wind": "↘ 2 m/s",
+    "temp": "-7°C",
+    "wind": "↘ 3 m/s",
     "snow": "-- cm",
-    "snowfall": "4 cm"
+    "snowfall": "3 cm"
   },
   "ichinose": {
     "icon": "❄️",
-    "temp": "-6°C",
+    "temp": "-7°C",
     "wind": "↘ 4 m/s",
     "snow": "-- cm",
-    "snowfall": "4 cm"
+    "snowfall": "3 cm"
   },
   "hasuike": {
     "icon": "❄️",
-    "temp": "-4°C",
-    "wind": "↘ 3 m/s",
+    "temp": "-5°C",
+    "wind": "↘ 4 m/s",
     "snow": "-- cm",
-    "snowfall": "4 cm"
+    "snowfall": "2 cm"
   },
   "yokoteyama": {
     "icon": "❄️",
-    "temp": "-7°C",
+    "temp": "-8°C",
     "wind": "↘ 5 m/s",
-    "snow": "15 cm",
-    "snowfall": "4 cm"
+    "snow": "40 cm",
+    "snowfall": "2 cm"
   },
   "lift_status": {
     "第一區": [
@@ -217,7 +217,7 @@
       {
         "resort": "熊之湯",
         "lift": "熊の湯第2ペアＡ線",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "熊之湯",
