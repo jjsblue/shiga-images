@@ -1,33 +1,33 @@
 {
-  "last_checked": "2026-11-30 22:40 JST",
+  "last_checked": "2026-12-01 18:57 JST",
   "night_ski": [
     "無"
   ],
   "yakebitai": {
-    "icon": "☀️",
-    "temp": "-3°C",
-    "wind": "↗ 2 m/s",
+    "icon": "☁️",
+    "temp": "3°C",
+    "wind": "↘ 1 m/s",
     "snow": "-- cm",
     "snowfall": "0 cm"
   },
   "ichinose": {
-    "icon": "☀️",
-    "temp": "-4°C",
-    "wind": "↗ 2 m/s",
+    "icon": "☁️",
+    "temp": "3°C",
+    "wind": "↘ 2 m/s",
     "snow": "-- cm",
     "snowfall": "0 cm"
   },
   "hasuike": {
-    "icon": "☀️",
-    "temp": "1°C",
-    "wind": "↑ 1 m/s",
+    "icon": "⛅",
+    "temp": "4°C",
+    "wind": "↘ 1 m/s",
     "snow": "-- cm",
     "snowfall": "0 cm"
   },
   "yokoteyama": {
-    "icon": "☀️",
-    "temp": "-2°C",
-    "wind": "↗ 1 m/s",
+    "icon": "☁️",
+    "temp": "3°C",
+    "wind": "↘ 3 m/s",
     "snow": "40 cm",
     "snowfall": "0 cm"
   },
@@ -217,12 +217,12 @@
       {
         "resort": "熊之湯",
         "lift": "熊の湯第2ペアＡ線",
-        "status": "運行中"
+        "status": "運行休止"
       },
       {
         "resort": "熊之湯",
         "lift": "熊の湯第2ペアB線",
-        "status": "天候暫停"
+        "status": "運行休止"
       },
       {
         "resort": "熊之湯",
@@ -257,7 +257,7 @@
       {
         "resort": "橫手山",
         "lift": "横手山第4ペア",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "橫手山",
