@@ -1,34 +1,34 @@
 {
-  "last_checked": "2026-12-02 16:59 JST",
+  "last_checked": "2026-12-03 19:15 JST",
   "night_ski": [
     "無"
   ],
   "yakebitai": {
-    "icon": "☀️",
-    "temp": "2°C",
-    "wind": "↗ 2 m/s",
-    "snow": "-- cm",
-    "snowfall": "0 cm"
-  },
-  "ichinose": {
-    "icon": "☀️",
-    "temp": "2°C",
+    "icon": "🌧️",
+    "temp": "4°C",
     "wind": "↗ 3 m/s",
     "snow": "-- cm",
     "snowfall": "0 cm"
   },
+  "ichinose": {
+    "icon": "🌧️",
+    "temp": "5°C",
+    "wind": "↗ 4 m/s",
+    "snow": "-- cm",
+    "snowfall": "0 cm"
+  },
   "hasuike": {
-    "icon": "☀️",
-    "temp": "4°C",
-    "wind": "↑ 1 m/s",
+    "icon": "🌧️",
+    "temp": "7°C",
+    "wind": "↗ 2 m/s",
     "snow": "-- cm",
     "snowfall": "0 cm"
   },
   "yokoteyama": {
-    "icon": "☀️",
-    "temp": "2°C",
+    "icon": "🌧️",
+    "temp": "5°C",
     "wind": "↗ 2 m/s",
-    "snow": "20 cm",
+    "snow": "40 cm",
     "snowfall": "0 cm"
   },
   "lift_status": {
@@ -257,7 +257,7 @@
       {
         "resort": "橫手山",
         "lift": "横手山第4ペア",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "橫手山",
