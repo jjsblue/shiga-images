@@ -1,33 +1,33 @@
 {
-  "last_checked": "2026-12-05 02:00 JST",
+  "last_checked": "2026-12-05 11:55 JST",
   "night_ski": [
     "無"
   ],
   "yakebitai": {
     "icon": "☀️",
-    "temp": "3°C",
-    "wind": "↗ 1 m/s",
+    "temp": "1°C",
+    "wind": "→ 1 m/s",
     "snow": "30 cm",
     "snowfall": "0 cm"
   },
   "ichinose": {
     "icon": "☀️",
     "temp": "2°C",
-    "wind": "↗ 1 m/s",
+    "wind": "→ 3 m/s",
     "snow": "20 cm",
     "snowfall": "0 cm"
   },
   "hasuike": {
     "icon": "☀️",
-    "temp": "3°C",
-    "wind": "↗ 0 m/s",
+    "temp": "10°C",
+    "wind": "↘ 2 m/s",
     "snow": "-- cm",
     "snowfall": "0 cm"
   },
   "yokoteyama": {
     "icon": "☀️",
-    "temp": "3°C",
-    "wind": "↘ 0 m/s",
+    "temp": "7°C",
+    "wind": "↘ 2 m/s",
     "snow": "20 cm",
     "snowfall": "0 cm"
   },
@@ -56,7 +56,7 @@
       {
         "resort": "燒額山",
         "lift": "焼額山第4ロマンス",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "奧志賀高原",
@@ -108,7 +108,7 @@
       {
         "resort": "高天原猛獁",
         "lift": "21B 高天ヶ原第2トリプル",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "高天原猛獁",
@@ -138,7 +138,7 @@
       {
         "resort": "一之瀨家庭",
         "lift": "一の瀬第2ペアB線",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "一之瀨家庭",
@@ -217,7 +217,7 @@
       {
         "resort": "熊之湯",
         "lift": "熊の湯第2ペアＡ線",
-        "status": "運行休止"
+        "status": "運行中"
       },
       {
         "resort": "熊之湯",
@@ -237,7 +237,7 @@
       {
         "resort": "橫手山",
         "lift": "横手山第1スカイA線",
-        "status": "運行休止"
+        "status": "運行中"
       },
       {
         "resort": "橫手山",
@@ -257,7 +257,7 @@
       {
         "resort": "橫手山",
         "lift": "横手山第4ペア",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "橫手山",
