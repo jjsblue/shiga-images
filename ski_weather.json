@@ -1,33 +1,33 @@
 {
-  "last_checked": "2026-12-06 20:54 JST",
+  "last_checked": "2026-12-07 05:30 JST",
   "night_ski": [
     "無"
   ],
   "yakebitai": {
-    "icon": "☁️",
-    "temp": "5°C",
-    "wind": "↘ 0 m/s",
+    "icon": "🌧️",
+    "temp": "4°C",
+    "wind": "↗ 1 m/s",
     "snow": "30 cm",
     "snowfall": "0 cm"
   },
   "ichinose": {
-    "icon": "☁️",
-    "temp": "5°C",
+    "icon": "🌧️",
+    "temp": "4°C",
     "wind": "↗ 1 m/s",
     "snow": "20 cm",
     "snowfall": "0 cm"
   },
   "hasuike": {
-    "icon": "☁️",
-    "temp": "7°C",
-    "wind": "↓ 0 m/s",
+    "icon": "🌧️",
+    "temp": "5°C",
+    "wind": "↙ 0 m/s",
     "snow": "-- cm",
     "snowfall": "0 cm"
   },
   "yokoteyama": {
-    "icon": "☁️",
-    "temp": "5°C",
-    "wind": "↘ 0 m/s",
+    "icon": "🌧️",
+    "temp": "4°C",
+    "wind": "↗ 1 m/s",
     "snow": "20 cm",
     "snowfall": "0 cm"
   },
