@@ -1,33 +1,33 @@
 {
-  "last_checked": "2026-12-07 05:30 JST",
+  "last_checked": "2026-12-07 11:33 JST",
   "night_ski": [
     "無"
   ],
   "yakebitai": {
-    "icon": "🌧️",
+    "icon": "☁️",
     "temp": "4°C",
-    "wind": "↗ 1 m/s",
+    "wind": "↗ 2 m/s",
     "snow": "30 cm",
     "snowfall": "0 cm"
   },
   "ichinose": {
-    "icon": "🌧️",
-    "temp": "4°C",
-    "wind": "↗ 1 m/s",
+    "icon": "☁️",
+    "temp": "3°C",
+    "wind": "↗ 2 m/s",
     "snow": "20 cm",
     "snowfall": "0 cm"
   },
   "hasuike": {
-    "icon": "🌧️",
+    "icon": "☁️",
     "temp": "5°C",
-    "wind": "↙ 0 m/s",
+    "wind": "↗ 0 m/s",
     "snow": "-- cm",
     "snowfall": "0 cm"
   },
   "yokoteyama": {
-    "icon": "🌧️",
-    "temp": "4°C",
-    "wind": "↗ 1 m/s",
+    "icon": "☁️",
+    "temp": "3°C",
+    "wind": "↑ 1 m/s",
     "snow": "20 cm",
     "snowfall": "0 cm"
   },
@@ -56,7 +56,7 @@
       {
         "resort": "燒額山",
         "lift": "焼額山第4ロマンス",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "奧志賀高原",
@@ -108,7 +108,7 @@
       {
         "resort": "高天原猛獁",
         "lift": "21B 高天ヶ原第2トリプル",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "高天原猛獁",
@@ -217,7 +217,7 @@
       {
         "resort": "熊之湯",
         "lift": "熊の湯第2ペアＡ線",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "熊之湯",
@@ -242,32 +242,32 @@
       {
         "resort": "橫手山",
         "lift": "横手山第1スカイＢ線",
-        "status": "天候暫停"
+        "status": "運行休止"
       },
       {
         "resort": "橫手山",
         "lift": "横手山第2スカイ",
-        "status": "天候暫停"
+        "status": "運行休止"
       },
       {
         "resort": "橫手山",
         "lift": "横手山第3スカイ",
-        "status": "天候暫停"
+        "status": "運行休止"
       },
       {
         "resort": "橫手山",
         "lift": "横手山第4ペア",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "橫手山",
         "lift": "横手山第5",
-        "status": "天候暫停"
+        "status": "運行休止"
       },
       {
         "resort": "橫手山",
         "lift": "横手山第6",
-        "status": "天候暫停"
+        "status": "運行休止"
       },
       {
         "resort": "橫手山",
