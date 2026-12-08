@@ -1,33 +1,33 @@
 {
-  "last_checked": "2026-12-07 22:24 JST",
+  "last_checked": "2026-12-08 16:07 JST",
   "night_ski": [
     "無"
   ],
   "yakebitai": {
-    "icon": "⛅",
-    "temp": "4°C",
-    "wind": "↑ 3 m/s",
+    "icon": "☁️",
+    "temp": "3°C",
+    "wind": "↘ 2 m/s",
     "snow": "30 cm",
     "snowfall": "0 cm"
   },
   "ichinose": {
     "icon": "⛅",
-    "temp": "4°C",
-    "wind": "↑ 3 m/s",
+    "temp": "3°C",
+    "wind": "↘ 3 m/s",
     "snow": "20 cm",
     "snowfall": "0 cm"
   },
   "hasuike": {
     "icon": "⛅",
-    "temp": "5°C",
-    "wind": "↖ 2 m/s",
+    "temp": "4°C",
+    "wind": "↘ 3 m/s",
     "snow": "-- cm",
     "snowfall": "0 cm"
   },
   "yokoteyama": {
     "icon": "⛅",
-    "temp": "3°C",
-    "wind": "↑ 2 m/s",
+    "temp": "2°C",
+    "wind": "↘ 3 m/s",
     "snow": "20 cm",
     "snowfall": "0 cm"
   },
@@ -133,12 +133,12 @@
       {
         "resort": "一之瀨家庭",
         "lift": "一の瀬第2ペアA線",
-        "status": "運行休止"
+        "status": "運行中"
       },
       {
         "resort": "一之瀨家庭",
         "lift": "一の瀬第2ペアB線",
-        "status": "運行中"
+        "status": "運行休止"
       },
       {
         "resort": "一之瀨家庭",
