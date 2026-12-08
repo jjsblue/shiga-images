@@ -1385,10 +1385,10 @@ window.addEventListener('popstate', () => {
 });
 
 // ==========================================
-// 2. 纜車地圖編號與大志賀回數券點數對照表
+// 2. 纜車地圖編號與大志賀回數券點數對照表（已對齊全區編號 1～74）
 // ==========================================
 const LIFT_MAP_INFO = {
-    // --- 第一區：燒額山 & 奧志賀高原 ---
+    // --- 第一區：燒額山 & 奧志賀高原 (36 ~ 52) ---
     "焼額山第1ゴンドラ": { no: "36", pts: 8 },
     "焼額山第2ゴンドラ": { no: "37", pts: 8 },
     "焼額山第2高速": { no: "39", pts: 4 },
@@ -1401,13 +1401,7 @@ const LIFT_MAP_INFO = {
     "奥志賀高原第4ペア": { no: "51", pts: 2 },
     "奥志賀高原第6ペア": { no: "52", pts: 3 },
 
-    // --- 第二區 & 第三區：中央區 & 門戶玄關區 ---
-    "法坂第1クワッド": { no: "1", pts: 3 },
-    "丸池第1トリプル": { no: "5", pts: 2 },
-    "丸池第2ペア": { no: "6", pts: 2 },
-    "蓮池トリプル": { no: "7", pts: 2 },
-    "志賀高原リゾートゴンドラ": { no: "11", pts: 4 },
-    "ジャイアントペア": { no: "12", pts: 4 },
+    // --- 第二區：中央區 & 西館山 (15 ~ 34) ---
     "ブナ平ゴンドラ": { no: "15", pts: 4 },
     "東館山ゴンドラ": { no: "16", pts: 6 },
     "西館山クワッド": { no: "17", pts: 3 },
@@ -1427,20 +1421,28 @@ const LIFT_MAP_INFO = {
     "寺小屋クワッド": { no: "33", pts: 3 },
     "寺小屋第1ペア": { no: "34", pts: 2 },
 
-    // --- 第四區：橫手山・涉峠 & 熊之湯 ---
-    "横手山第1スカイリフトA線": { no: "横1", pts: 4 },
-    "横手山第1スカイリフトB線": { no: "横1", pts: 4 },
-    "横手山第2スカイリフト": { no: "横2", pts: 4 },
-    "横手山第3スカイリフト": { no: "横3", pts: 2 },
-    "横手山第4ペアリフト": { no: "横4", pts: 2 },
-    "横手山第5リフト": { no: "横5", pts: 2 },
-    "横手山第6リフト": { no: "横6", pts: 3 },
-    "渋峠第1ロマンスリフト": { no: "横7", pts: 4 },
-    "熊の湯第1ペア": { no: "熊1", pts: 2 },
-    "熊の湯第2ペアA線": { no: "熊2A", pts: 4 },
-    "熊の湯第2ペアB線": { no: "熊2B", pts: 4 },
-    "熊の湯第3クワッド": { no: "熊3", pts: 4 },
-    "熊の湯第4ペア": { no: "熊4", pts: 3 }
+    // --- 第三區：門戶玄關區 (1 ~ 12) ---
+    "法坂第1クワッド": { no: "1", pts: 3 },
+    "丸池第1トリプル": { no: "5", pts: 2 },
+    "丸池第2ペア": { no: "6", pts: 2 },
+    "蓮池トリプル": { no: "7", pts: 2 },
+    "志賀高原リゾートゴンドラ": { no: "11", pts: 4 },
+    "ジャイアントペア": { no: "12", pts: 4 },
+
+    // --- 第四區：熊之湯 & 橫手山・涉峠 (60 ~ 74，對齊官網 04 區清單) ---
+    "熊の湯第1ペア": { no: "60", pts: 2 },
+    "熊の湯第2ペアA線": { no: "61", pts: 4 },
+    "熊の湯第2ペアB線": { no: "62", pts: 4 },
+    "熊の湯第3クワッド": { no: "64", pts: 4 },
+    "熊の湯第4ペア": { no: "65", pts: 3 },
+    "横手山第1スカイA線": { no: "68", pts: 4 },
+    "横手山第1スカイB線": { no: "68", pts: 4 },
+    "横手山第2スカイ": { no: "69", pts: 4 },
+    "横手山第3スカイ": { no: "70", pts: 2 },
+    "横手山第4ペア": { no: "71", pts: 2 },
+    "横手山第5": { no: "72", pts: 2 },
+    "横手山第6": { no: "73", pts: 3 },
+    "渋峠第1ロマンス": { no: "74", pts: 4 }
 };
 
 let cachedLiftStatus = null;
@@ -1476,12 +1478,13 @@ const areaData = {
             "高天ヶ原マンモススキー場",
             "寺小屋スキー場",
             "東館山スキー場",
+            "西館山スキー場",
             "発哺ブナ平スキー場"
         ],
         transport: "<strong>🚗 交通方式：</strong> 絕佳的滑行樞紐！可直接透過雪道與纜車連通第一區 (北) 與第三區 (門戶)。",
         elevation: "2,060m", slope: "約 36°", distance: "依路線變換", chart: [40, 40, 20],
         images: [
-          "https://github.com/jjsblue/shiga-images/blob/main/MAP_02.jpeg?raw=true",  
+            "https://github.com/jjsblue/shiga-images/blob/main/MAP_02.jpeg?raw=true",
             "https://raw.githubusercontent.com/jjsblue/shiga-images/main/%E4%B8%80%E4%B9%8B%E7%80%A8.png",
             "https://raw.githubusercontent.com/jjsblue/shiga-images/main/%E9%AB%98%E5%A4%A9%E5%8E%9F.jpg",
             "https://raw.githubusercontent.com/jjsblue/shiga-images/main/%E6%9D%B1%E9%A4%A8%E5%B1%B1.png"
@@ -1492,7 +1495,6 @@ const areaData = {
         title: "門戶玄關區",
         enSub: "Sunvalley / Maruike / Hasuike / Giant Area",
         resorts: [
-            "西館山スキー場",
             "ジャイアントスキー場",
             "蓮池スキー場",
             "丸池スキー場",
@@ -1500,7 +1502,10 @@ const areaData = {
         ],
         transport: "<strong>🚗 交通方式：</strong> 從外部搭乘巴士抵達的第一站。可透過雪道輕鬆滑行至中央區。",
         elevation: "約 1,500m", slope: "約 26°", distance: "中短距離", chart: [60, 30, 10],
-        images: ["https://github.com/jjsblue/shiga-images/blob/main/MAP_03.png?raw=true", "https://raw.githubusercontent.com/jjsblue/shiga-images/main/%E4%B8%B8%E6%B1%A0%E8%93%AE%E6%B1%A0.jpg"]
+        images: [
+            "https://github.com/jjsblue/shiga-images/blob/main/MAP_03.png?raw=true",
+            "https://raw.githubusercontent.com/jjsblue/shiga-images/main/%E4%B8%B8%E6%B1%A0%E8%93%AE%E6%B1%A0.jpg"
+        ]
     },
     area4: {
         num: "04",
@@ -1510,7 +1515,7 @@ const areaData = {
         transport: "<strong>⚠️ 交通注意：</strong> 地理位置完全獨立！無法透過雪道滑行至其他區，<strong>必須</strong>依賴免費接駁巴士往返中央區或山之駅。",
         elevation: "2,307m (最高)", slope: "約 30°", distance: "4,000m", chart: [30, 50, 20],
         images: [
-            "https://github.com/jjsblue/shiga-images/blob/main/MAP_04.jpeg?raw=true", 
+            "https://github.com/jjsblue/shiga-images/blob/main/MAP_04.jpeg?raw=true",
             "https://raw.githubusercontent.com/jjsblue/shiga-images/main/%E6%A9%AB%E6%89%8B%E5%B1%B1%E3%83%BB%E6%B8%8B%E5%B3%A0%E6%BB%91%E9%9B%AA%E5%A0%B4%E5%9C%B0%E5%9C%96.png",
             "https://raw.githubusercontent.com/jjsblue/shiga-images/main/%E7%86%8A%E4%B9%8B%E6%B9%AF%E6%BB%91%E9%9B%AA%E5%A0%B4%E5%9C%B0%E5%9C%96.png"
         ]
@@ -1540,19 +1545,71 @@ function renderLinearDifficultyBar(chartArr) {
     `).join('');
 }
 
+// 輔助函式：去除空白與「リフト」後進行比對，並將編號轉為可排序數值
+function lookupLiftMeta(rawLiftName) {
+    const clean = rawLiftName.replace(/^\d+[A-Z]?\s*/, '').replace(/\s+/g, '').replace(/リフト$/, '');
+    for (const [keyName, info] of Object.entries(LIFT_MAP_INFO)) {
+        const cleanKey = keyName.replace(/\s+/g, '').replace(/リフト$/, '');
+        if (clean === cleanKey || clean.includes(cleanKey) || cleanKey.includes(clean)) {
+            return info;
+        }
+    }
+    return { no: "--", pts: null };
+}
+
+function getLiftSortOrder(noStr) {
+    if (!noStr || noStr === "--") return 9999;
+    const match = String(noStr).match(/^(\d+)([A-Z]?)$/);
+    if (!match) return 9998;
+    const num = parseInt(match[1], 10);
+    const suffix = match[2] ? (match[2].charCodeAt(0) - 64) * 0.1 : 0; // 例如 21B -> 21.2
+    return num + suffix;
+}
+
 function renderAreaSpecificLifts(areaKey) {
     const grid = document.getElementById('area-specific-lifts');
     if (!grid) return;
 
     const zoneMap = { area1: "第一區", area2: "第二區", area3: "第三區", area4: "第四區" };
-    const targetItems = (cachedLiftStatus && zoneMap[areaKey]) ? (cachedLiftStatus[zoneMap[areaKey]] || []) : [];
+    let targetItems = [];
+
+    if (cachedLiftStatus && zoneMap[areaKey]) {
+        const rawZoneItems = [...(cachedLiftStatus[zoneMap[areaKey]] || [])];
+
+        if (areaKey === 'area2') {
+            // 第二區：自動併入原本在第三區的「西館山」纜車（17、18、19）
+            const thirdZoneItems = cachedLiftStatus["第三區"] || [];
+            thirdZoneItems.forEach(item => {
+                if (item.resort.includes("西館山") || item.lift.includes("西館山")) {
+                    if (!rawZoneItems.some(existing => existing.lift === item.lift)) {
+                        rawZoneItems.push(item);
+                    }
+                }
+            });
+            targetItems = rawZoneItems;
+        } else if (areaKey === 'area3') {
+            // 第三區：過濾掉「西館山」纜車
+            targetItems = rawZoneItems.filter(
+                item => !item.resort.includes("西館山") && !item.lift.includes("西館山")
+            );
+        } else {
+            targetItems = rawZoneItems;
+        }
+    }
 
     if (targetItems.length === 0) {
         grid.innerHTML = `<div style="color: #64748b; font-size: 0.9em; grid-column: 1 / -1;">目前無即時運行資料（或全數運休中）</div>`;
         return;
     }
 
-    grid.innerHTML = targetItems.map(item => {
+    // 查詢編號與點數，並依地圖編號由小到大排序
+    const enrichedItems = targetItems.map(item => ({
+        ...item,
+        meta: lookupLiftMeta(item.lift)
+    }));
+    enrichedItems.sort((a, b) => getLiftSortOrder(a.meta.no) - getLiftSortOrder(b.meta.no));
+
+    grid.innerHTML = enrichedItems.map(item => {
         let stClass = "st-box-stop";
         if (item.status.includes("運行中") || item.status.includes("営業")) {
             stClass = "st-box-run";
@@ -1560,16 +1617,8 @@ function renderAreaSpecificLifts(areaKey) {
             stClass = "st-box-prep";
         }
 
-        const cleanName = item.lift.replace(/^\d+[A-Z]?\s*/, '').trim();
-        let numText = "--";
-        let ptHtml = "";
-        for (const [k, info] of Object.entries(LIFT_MAP_INFO)) {
-            if (cleanName.includes(k) || k.includes(cleanName)) {
-                numText = info.no || "--";
-                if (info.pts) ptHtml = `<span class="lift-pt-tag">${info.pts}點</span>`;
-                break;
-            }
-        }
+        const numText = item.meta.no || "--";
+        const ptHtml = item.meta.pts ? `<span class="lift-pt-tag">${item.meta.pts}點</span>` : "";
 
         return `
             <div class="official-lift-row">
