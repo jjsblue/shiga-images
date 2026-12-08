@@ -45,12 +45,10 @@ def get_wind_arrow(wind_raw):
     if not wind_raw:
         return "➤"
 
-    raw_lower = str(wind_raw).lower()
-
-    # 解析 wind_0_13.png 結尾的 0~15 氣象風向編號 (0=北風↓, 4=東風←, 8=南風↑, 12=西風→)
-    m_wn = re.search(r"wind_\d+_(\d{1,2})\.(?:png|svg|gif|jpg)", raw_lower)
+    m_wn = re.search(r"wind_\d+_(\d{1,2})\.(?:png|svg|gif|jpg)", str(wind_raw).lower())
     if m_wn:
         idx16 = int(m_wn.group(1)) % 16
+        # 0=北風(↓), 4=東風(←), 8=南風(↑), 12=西風(→)
         arrows16 = [
             "↓",  # 0: N
             "↙",  # 1: NNE
@@ -75,7 +73,7 @@ def get_wind_arrow(wind_raw):
 
 
 def parse_weathernews_spot(page, spot_key, url):
-    """直接從畫面可見 DOM 擷取「現在の積雪」以及預報表第一欄的 天気/気温/風/降雪"""
+    """擷取 Weathernews 的 現在の積雪(snow) 以及逐時預報 天気/気温/風/降雪(snowfall)"""
     spot_data = {
         "icon": "⛅",
         "temp": "--°C",
@@ -87,142 +85,79 @@ def parse_weathernews_spot(page, spot_key, url):
         page.goto(url, wait_until="domcontentloaded", timeout=30000)
         page.wait_for_timeout(4000)
 
-        scraped = page.evaluate("""() => {
-            const isVisible = (el) => {
-                if (!el) return false;
-                const rect = el.getBoundingClientRect();
-                const style = window.getComputedStyle(el);
-                return rect.width > 0 && rect.height > 0 && style.display !== 'none' && style.visibility !== 'hidden';
-            };
-
-            const allLeaves = Array.from(document.querySelectorAll('*'))
-                .filter(el => el.children.length === 0 && isVisible(el));
-
-            // 1. 擷取畫面上方的「現在の積雪」
-            let currentSnow = '';
-            const snowTitle = allLeaves.find(el => el.textContent.trim() === '現在の積雪');
-            if (snowTitle && snowTitle.parentElement) {
-                const parentText = snowTitle.parentElement.innerText || '';
-                const m = parentText.match(/現在の積雪\\s*(\\d+(?:\\.\\d+)?)/);
-                if (m) currentSnow = m[1];
-            }
-
-            // 2. 鎖定「スキー場の天気」區塊內的可見預報表
-            const titleEl = allLeaves.find(el => el.textContent.trim() === 'スキー場の天気');
+        # 1. 僅抓取「スキー場の天気」區塊內：第一格天氣方塊底色 + 第一張 wind_X_Y.png 圖檔網址
+        visual_info = page.evaluate("""() => {
+            const headings = Array.from(document.querySelectorAll('h2, h3, div, p'));
+            const titleEl = headings.find(el => el.textContent.trim() === 'スキー場の天気');
             const container = titleEl ? titleEl.parentElement : document.body;
-            const leaves = Array.from(container.querySelectorAll('*'))
-                .filter(el => el.children.length === 0 && isVisible(el));
 
-            // 依左側標題列（天気、気温、風、降雪）的垂直 Y 座標，抓取同一水平列最左側的第一格可見元素
-            const findRowFirstElements = (labelText) => {
-                const label = leaves.find(el => el.textContent.trim() === labelText);
-                if (!label) return [];
-                const lRect = label.getBoundingClientRect();
-                const midY = lRect.top + lRect.height / 2;
-
-                let rowBox = label.parentElement;
-                for (let i = 0; i < 4 && rowBox; i++) {
-                    if (rowBox.getBoundingClientRect().width > 200) break;
-                    rowBox = rowBox.parentElement;
-                }
-                if (!rowBox) return [];
-
-                const candidates = Array.from(rowBox.querySelectorAll('*')).filter(el => {
-                    if (!isVisible(el)) return false;
-                    const r = el.getBoundingClientRect();
-                    const cy = r.top + r.height / 2;
-                    return r.left > lRect.right + 4 && Math.abs(cy - midY) <= 18;
-                });
-
-                candidates.sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left);
-                return candidates;
-            };
-
-            // 取得「天気」第一格背景色與圖示
-            let weatherBg = '';
-            let weatherImg = '';
-            const weatherEls = findRowFirstElements('天気');
-            for (const el of weatherEls) {
-                const bg = window.getComputedStyle(el).backgroundColor;
-                if (bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'rgb(255, 255, 255)' && bg !== 'rgb(245, 245, 245)' && bg !== 'rgb(240, 240, 240)') {
-                    weatherBg = bg;
-                    const img = el.tagName === 'IMG' ? el : el.querySelector('img');
-                    if (img) weatherImg = (img.src || '') + ' ' + (img.alt || '');
-                    break;
+            // 抓取第一個天氣方塊的底色 (排除白色與淺灰背景)
+            let firstWeatherBg = '';
+            const boxes = Array.from(container.querySelectorAll('div, td, span'));
+            for (const b of boxes) {
+                const rect = b.getBoundingClientRect();
+                if (rect.width >= 20 && rect.width <= 90 && rect.height >= 20 && rect.height <= 90) {
+                    const bg = window.getComputedStyle(b).backgroundColor;
+                    if (bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'rgb(255, 255, 255)' && bg !== 'rgb(245, 245, 245)' && bg !== 'rgb(240, 240, 240)') {
+                        firstWeatherBg = bg;
+                        break;
+                    }
                 }
             }
 
-            // 取得「気温」第一格數值
-            let tempText = '';
-            const tempEls = findRowFirstElements('気温');
-            for (const el of tempEls) {
-                const t = el.textContent.trim().replace('−', '-');
-                if (/^[\\-+]?\\d+(?:\\.\\d+)?$/.test(t)) {
-                    tempText = t;
-                    break;
-                }
-            }
-
-            // 取得「風」第一格風速數字與風向圖檔
-            let windSpeed = '';
-            let windImgSrc = '';
-            const windEls = findRowFirstElements('風');
-            for (const el of windEls) {
-                const t = el.textContent.trim();
-                if (!windSpeed && /^\\d+(?:\\.\\d+)?$/.test(t)) {
-                    windSpeed = t;
-                }
-                const img = el.tagName === 'IMG' ? el : el.querySelector('img');
-                if (!windImgSrc && img && (img.src || '').includes('wind')) {
-                    windImgSrc = img.src;
-                }
-                if (windSpeed && windImgSrc) break;
-            }
-
-            // 取得「降雪」第一格數值
-            let snowfallText = '';
-            const snowEls = findRowFirstElements('降雪');
-            for (const el of snowEls) {
-                const t = el.textContent.trim();
-                if (/^\\d+(?:\\.\\d+)?$/.test(t)) {
-                    snowfallText = t;
-                    break;
-                }
-            }
+            // 直接鎖定第一個風向圖檔 img[src*="wind"]
+            const firstWindImg = container.querySelector('img[src*="wind"]');
+            const windSrc = firstWindImg ? firstWindImg.src : '';
 
             return {
-                currentSnow,
-                weatherBg,
-                weatherImg,
-                tempText,
-                windSpeed,
-                windImgSrc,
-                snowfallText
+                bgColor: firstWeatherBg,
+                windSrc: windSrc
             };
         }""")
 
-        print(f"[{spot_key}] DOM 原始擷取: {scraped}")
+        print(f"[{spot_key}] 視覺偵測: 底色={visual_info.get('bgColor')} | 風向圖={visual_info.get('windSrc')}")
 
-        if scraped.get("currentSnow"):
-            spot_data["snow"] = f"{scraped['currentSnow']} cm"
+        visible_text = page.inner_text("body")
+        lines = [line.strip() for line in visible_text.splitlines() if line.strip()]
 
-        if scraped.get("tempText"):
-            spot_data["temp"] = f"{scraped['tempText']}°C"
+        # 2. 擷取畫面上方的「現在の積雪」 -> 存入 snow
+        m_snow_block = re.search(r"現在の積雪\s*([^\n\r]{1,20})", visible_text)
+        if m_snow_block:
+            raw_depth = m_snow_block.group(1).strip()
+            m_num = re.search(r"(\d+(?:\.\d+)?)", raw_depth)
+            if m_num:
+                spot_data["snow"] = f"{m_num.group(1)} cm"
 
-        if scraped.get("windSpeed"):
-            arrow = get_wind_arrow(scraped.get("windImgSrc", ""))
-            spot_data["wind"] = f"{arrow} {scraped['windSpeed']} m/s"
+        # 3. 保留原本可正常運作的逐時預報文字解析邏輯 (気温 / 風 / 降雪)
+        start_idx = -1
+        for i in range(len(lines) - 1):
+            if lines[i] == "降雪" and lines[i + 1] == "cm":
+                start_idx = i + 2
+                break
 
         snowfall_num = 0.0
-        if scraped.get("snowfallText"):
-            spot_data["snowfall"] = f"{scraped['snowfallText']} cm"
-            snowfall_num = float(scraped["snowfallText"])
+        if start_idx != -1 and start_idx + 4 < len(lines):
+            curr = start_idx
+            if "日(" in lines[curr] or "日（" in lines[curr]:
+                curr += 1
 
-        # 優先依據「天気」第一格方塊背景色判定圖示 (橘=晴、淺藍=雪、深藍=雨、灰=陰)
+            if curr + 3 < len(lines):
+                temp_val = lines[curr + 1].replace("−", "-")
+                wind_val = lines[curr + 2]
+                snowfall_val = lines[curr + 3]
+
+                if re.match(r"^[\-+]?\d+(?:\.\d+)?$", temp_val):
+                    spot_data["temp"] = f"{temp_val}°C"
+                if re.match(r"^\d+(?:\.\d+)?$", wind_val):
+                    arrow = get_wind_arrow(visual_info.get("windSrc", "") if visual_info else "")
+                    spot_data["wind"] = f"{arrow} {wind_val} m/s"
+                if re.match(r"^\d+(?:\.\d+)?$", snowfall_val):
+                    spot_data["snowfall"] = f"{snowfall_val} cm"
+                    snowfall_num = float(snowfall_val)
+
+        # 4. 依據天氣方塊底色判定圖示 (橘=晴、淺藍=雪、深藍=雨、灰=陰)
         icon_found = ""
-        bg = scraped.get("weatherBg", "")
-        w_img = scraped.get("weatherImg", "").lower()
-
+        bg = visual_info.get("bgColor", "") if visual_info else ""
         if bg:
             m_rgb = re.search(r"rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)", bg)
             if m_rgb:
@@ -235,16 +170,6 @@ def parse_weathernews_spot(page, spot_key, url):
                     icon_found = "🌧️"
                 elif abs(r - g) < 25 and abs(g - b) < 25 and 90 < r < 220:
                     icon_found = "☁️"
-
-        if not icon_found and w_img:
-            if any(k in w_img for k in ["晴", "sun", "clear", "/100", "_100", "101"]):
-                icon_found = "☀️"
-            elif any(k in w_img for k in ["雪", "snow", "/400", "_400", "401", "402"]):
-                icon_found = "❄️"
-            elif any(k in w_img for k in ["曇", "cloud", "/200", "_200", "201"]):
-                icon_found = "☁️"
-            elif any(k in w_img for k in ["雨", "rain", "/300", "_300"]):
-                icon_found = "🌧️"
 
         if icon_found:
             spot_data["icon"] = icon_found
