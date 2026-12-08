@@ -13,7 +13,6 @@ WEATHERNEWS_SPOTS = {
 
 SHIGA_LIFT_URL = "https://www.shigakogen-ski.or.jp/lift/index.php"
 
-# 嚴格依照指定列表直接對應 1 ~ 4 區
 ZONE_RESORTS = [
     # 第一區
     ("第一區", "燒額山", "焼額山スキー場"),
@@ -73,7 +72,7 @@ def get_wind_arrow(wind_raw):
 
 
 def parse_weathernews_spot(page, spot_key, url):
-    """擷取 Weathernews 的 現在の積雪(snow) 以及逐時預報 天気/気温/風/降雪(snowfall)"""
+    """直接擷取 Weathernews 的 telop 天氣圖檔網址、wind 風向圖檔，以及文字數值"""
     spot_data = {
         "icon": "⛅",
         "temp": "--°C",
@@ -85,37 +84,25 @@ def parse_weathernews_spot(page, spot_key, url):
         page.goto(url, wait_until="domcontentloaded", timeout=30000)
         page.wait_for_timeout(4000)
 
-        # 1. 僅抓取「スキー場の天気」區塊內：第一格天氣方塊底色 + 第一張 wind_X_Y.png 圖檔網址
-        visual_info = page.evaluate("""() => {
+        # 1. 直接抓取預報表裡第一張 /telop/ 天氣圖網址與第一張 wind 風向圖網址
+        media_info = page.evaluate("""() => {
             const headings = Array.from(document.querySelectorAll('h2, h3, div, p'));
             const titleEl = headings.find(el => el.textContent.trim() === 'スキー場の天気');
             const container = titleEl ? titleEl.parentElement : document.body;
 
-            // 抓取第一個天氣方塊的底色 (排除白色與淺灰背景)
-            let firstWeatherBg = '';
-            const boxes = Array.from(container.querySelectorAll('div, td, span'));
-            for (const b of boxes) {
-                const rect = b.getBoundingClientRect();
-                if (rect.width >= 20 && rect.width <= 90 && rect.height >= 20 && rect.height <= 90) {
-                    const bg = window.getComputedStyle(b).backgroundColor;
-                    if (bg && bg !== 'rgba(0, 0, 0, 0)' && bg !== 'rgb(255, 255, 255)' && bg !== 'rgb(245, 245, 245)' && bg !== 'rgb(240, 240, 240)') {
-                        firstWeatherBg = bg;
-                        break;
-                    }
-                }
-            }
-
-            // 直接鎖定第一個風向圖檔 img[src*="wind"]
-            const firstWindImg = container.querySelector('img[src*="wind"]');
-            const windSrc = firstWindImg ? firstWindImg.src : '';
+            const telopImg = container.querySelector('img[src*="/telop/"]') || document.querySelector('img[src*="/telop/"]');
+            const windImg = container.querySelector('img[src*="wind"]') || document.querySelector('img[src*="wind"]');
 
             return {
-                bgColor: firstWeatherBg,
-                windSrc: windSrc
+                telopSrc: telopImg ? telopImg.src : '',
+                windSrc: windImg ? windImg.src : ''
             };
         }""")
 
-        print(f"[{spot_key}] 視覺偵測: 底色={visual_info.get('bgColor')} | 風向圖={visual_info.get('windSrc')}")
+        print(f"[{spot_key}] 圖片抓取結果: telop={media_info.get('telopSrc')} | wind={media_info.get('windSrc')}")
+
+        if media_info and media_info.get("telopSrc"):
+            spot_data["icon"] = media_info["telopSrc"]
 
         visible_text = page.inner_text("body")
         lines = [line.strip() for line in visible_text.splitlines() if line.strip()]
@@ -128,14 +115,13 @@ def parse_weathernews_spot(page, spot_key, url):
             if m_num:
                 spot_data["snow"] = f"{m_num.group(1)} cm"
 
-        # 3. 保留原本可正常運作的逐時預報文字解析邏輯 (気温 / 風 / 降雪)
+        # 3. 擷取逐時預報表的 気温 / 風 / 降雪
         start_idx = -1
         for i in range(len(lines) - 1):
             if lines[i] == "降雪" and lines[i + 1] == "cm":
                 start_idx = i + 2
                 break
 
-        snowfall_num = 0.0
         if start_idx != -1 and start_idx + 4 < len(lines):
             curr = start_idx
             if "日(" in lines[curr] or "日（" in lines[curr]:
@@ -149,34 +135,10 @@ def parse_weathernews_spot(page, spot_key, url):
                 if re.match(r"^[\-+]?\d+(?:\.\d+)?$", temp_val):
                     spot_data["temp"] = f"{temp_val}°C"
                 if re.match(r"^\d+(?:\.\d+)?$", wind_val):
-                    arrow = get_wind_arrow(visual_info.get("windSrc", "") if visual_info else "")
+                    arrow = get_wind_arrow(media_info.get("windSrc", "") if media_info else "")
                     spot_data["wind"] = f"{arrow} {wind_val} m/s"
                 if re.match(r"^\d+(?:\.\d+)?$", snowfall_val):
                     spot_data["snowfall"] = f"{snowfall_val} cm"
-                    snowfall_num = float(snowfall_val)
-
-        # 4. 依據天氣方塊底色判定圖示 (橘=晴、淺藍=雪、深藍=雨、灰=陰)
-        icon_found = ""
-        bg = visual_info.get("bgColor", "") if visual_info else ""
-        if bg:
-            m_rgb = re.search(r"rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)", bg)
-            if m_rgb:
-                r, g, b = int(m_rgb.group(1)), int(m_rgb.group(2)), int(m_rgb.group(3))
-                if r > 200 and g > 80 and b < 90:
-                    icon_found = "☀️"
-                elif b > 180 and r >= 95 and g >= 145:
-                    icon_found = "❄️"
-                elif b > 180 and r < 95:
-                    icon_found = "🌧️"
-                elif abs(r - g) < 25 and abs(g - b) < 25 and 90 < r < 220:
-                    icon_found = "☁️"
-
-        if icon_found:
-            spot_data["icon"] = icon_found
-        elif snowfall_num > 0:
-            spot_data["icon"] = "❄️"
-        else:
-            spot_data["icon"] = "⛅"
 
     except Exception as e:
         print(f"抓取 {spot_key} ({url}) 異常: {e}")
