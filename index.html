@@ -1691,7 +1691,34 @@ function renderCurrentRealTime() {
     if (timeEl) timeEl.innerText = `${month}月${day}日 ${ampm} ${hours}:${minutes}`;
 }
 
-// 3. 渲染「當日纜車運行狀況」欄框 (依第一區～第四區分類)
+// 纜車地圖編號與大志賀回數券點數對照表
+const LIFT_POINT_MAP = {
+    "法坂第1クワッド": { no: "1", pts: 3 },
+    "丸池第1トリプル": { no: "5", pts: 2 },
+    "丸池第2ペア": { no: "6", pts: 2 },
+    "蓮池トリプル": { no: "7", pts: 2 },
+    "志賀高原リゾートゴンドラ": { no: "11", pts: 4 },
+    "ジャイアントペア": { no: "12", pts: 4 },
+    "ブナ平ゴンドラ": { no: "15", pts: 4 },
+    "東館山ゴンドラ": { no: "16", pts: 6 },
+    "西館山クワッド": { no: "17", pts: 3 },
+    "西館第1フーディクワッド": { no: "18", pts: 4 },
+    "西館第2トリプル": { no: "19", pts: 2 },
+    "高天ヶ原クワッド": { no: "20", pts: 4 },
+    "高天ヶ原第2トリプル": { no: "21B", pts: 2 },
+    "高天ヶ原第3ペア": { no: "22", pts: 2 },
+    "一の瀬クワッド": { no: "23", pts: 5 },
+    "一の瀬第2ペアA線": { no: "24", pts: 2 },
+    "一の瀬第2ペアB線": { no: "25", pts: 2 },
+    "一の瀬第3クワッド": { no: "26", pts: 5 },
+    "一の瀬第8クワッド": { no: "28", pts: 2 },
+    "一の瀬ダイヤモンドペア": { no: "29", pts: 2 },
+    "一の瀬ダイヤモンドクワッド": { no: "30", pts: 2 },
+    "一の瀬山の神第2": { no: "32", pts: 3 },
+    "寺小屋クワッド": { no: "33", pts: 3 },
+    "寺小屋第1ペア": { no: "34", pts: 2 }
+};
+
 function renderLiftStatusBox(liftStatusData) {
     const container = document.getElementById('lift-zones-container');
     if (!container) return;
@@ -1719,9 +1746,21 @@ function renderLiftStatusBox(liftStatusData) {
                     badgeClass = "st-pause";
                 }
 
+                // 比對纜車名稱並產生黃底「編號・點數」徽章
+                const cleanLiftName = item.lift.replace(/^\d+[A-Z]?\s*/, '').trim();
+                let metaBadgeHtml = "";
+                for (const [keyName, info] of Object.entries(LIFT_POINT_MAP)) {
+                    if (cleanLiftName.includes(keyName) || keyName.includes(cleanLiftName)) {
+                        metaBadgeHtml = `<span style="display:inline-block; background:#fef9c3; color:#854d0e; border:1px solid #fde047; font-size:0.78em; font-weight:700; padding:1px 6px; border-radius:4px; margin-left:6px; white-space:nowrap;">No.${info.no}・${info.pts}點</span>`;
+                        break;
+                    }
+                }
+
                 return `
-                    <div class="lift-line">
-                        <span><strong>${item.resort}</strong> ${item.lift}</span>
+                    <div class="lift-line" style="gap: 8px;">
+                        <span style="flex: 1; min-width: 0;">
+                            <strong>${item.resort}</strong> ${item.lift}${metaBadgeHtml}
+                        </span>
                         <span class="status-badge ${badgeClass}">${item.status}</span>
                     </div>
                 `;
@@ -1738,7 +1777,6 @@ function renderLiftStatusBox(liftStatusData) {
 
     container.innerHTML = html;
 }
-
 // 4. 網頁載入後執行：啟動即時時鐘並讀取 ski_weather.json
 document.addEventListener("DOMContentLoaded", function() {
     renderCurrentRealTime();
