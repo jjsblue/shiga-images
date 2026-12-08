@@ -152,6 +152,91 @@
     .night-title { font-size: 0.95em; font-weight: bold; color: #1e3a8a; margin-bottom: 4px; }
     .night-list { font-size: 0.9em; color: #334155; font-weight: 600; line-height: 1.4; }
 
+    .lift-status-box {
+        background: #f8fafc;
+        border: 2px solid #cbd5e1;
+        border-radius: 12px;
+        padding: 14px 18px;
+        margin-bottom: 20px;
+    }
+    .lift-box-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-weight: 800;
+        color: #1e293b;
+        font-size: 0.98em;
+        border-bottom: 1.5px solid #e2e8f0;
+        padding-bottom: 8px;
+        margin-bottom: 10px;
+        gap: 8px;
+    }
+    .lift-box-header a {
+        font-size: 0.8em;
+        color: #0284c7;
+        text-decoration: none;
+        font-weight: normal;
+        flex-shrink: 0;
+    }
+    .lift-zones-container {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        max-height: 240px;
+        overflow-y: auto;
+        padding-right: 4px;
+    }
+    .lift-zone-group {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 6px 8px;
+        background: #ffffff;
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+        font-size: 0.88em;
+    }
+    .zone-tag {
+        flex-shrink: 0;
+        padding: 2px 8px;
+        border-radius: 6px;
+        font-weight: bold;
+        color: #fff;
+        font-size: 0.85em;
+        margin-top: 1px;
+    }
+    .zone-tag-1 { background: #3498db; }
+    .zone-tag-2 { background: #e67e22; }
+    .zone-tag-3 { background: #2ecc71; }
+    .zone-tag-4 { background: #9b59b6; }
+
+    .zone-items {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        width: 100%;
+    }
+    .lift-line {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #334155;
+        border-bottom: 1px dashed #f1f5f9;
+        padding-bottom: 2px;
+        gap: 8px;
+    }
+    .lift-line:last-child { border-bottom: none; padding-bottom: 0; }
+    .status-badge {
+        font-size: 0.85em;
+        font-weight: bold;
+        padding: 1px 7px;
+        border-radius: 4px;
+        flex-shrink: 0;
+    }
+    .st-run { background: #dcfce7; color: #15803d; }
+    .st-pause { background: #fef9c3; color: #a16207; }
+    .st-stop { background: #fee2e2; color: #b91c1c; }
+
     .weather-cards-grid {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
@@ -217,6 +302,7 @@
     @media (max-width: 600px) {
         .weather-status-banner { flex-direction: column; padding: 12px; }
         .banner-divider { width: 80%; height: 1.5px; }
+        .lift-zone-group { flex-direction: column; gap: 6px; }
         #weather .info-card { padding: 16px 10px; }
         .weather-cards-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -247,6 +333,18 @@
     .official-header {
         text-align: center;
         margin-bottom: 14px;
+    }
+    .official-header .en-title {
+        font-size: 1.65em;
+        font-weight: 700;
+        color: #0284c7;
+        letter-spacing: 0.5px;
+        margin: 0;
+    }
+    .official-header .jp-sub {
+        font-size: 0.85em;
+        color: #475569;
+        margin-top: 2px;
     }
 
     /* 互動總覽輪廓地圖（點擊該區亮起水藍色） */
@@ -286,6 +384,13 @@
         stroke-width: 2;
         transition: all 0.3s ease;
     }
+    .zone-shape .shape-label {
+        fill: #475569;
+        font-size: 13px;
+        font-weight: 800;
+        pointer-events: none;
+        transition: all 0.3s ease;
+    }
     .zone-shape:hover .shape-fill {
         fill: #7dd3fc;
         stroke: #0284c7;
@@ -295,6 +400,10 @@
         stroke: #0369a1;
         stroke-width: 2.5;
         filter: drop-shadow(0 4px 8px rgba(0, 153, 204, 0.35));
+    }
+    .zone-shape.active .shape-label {
+        fill: #0077b6;
+        font-size: 14px;
     }
 
     /* 01 ~ 04 縱向選單 */
@@ -328,7 +437,6 @@
     .area-num-btn .btn-texts {
         display: flex;
         flex-direction: column;
-        text-align: left;
     }
     .area-num-btn .label {
         font-size: 0.95em;
@@ -467,6 +575,34 @@
         border-top: 1.5px solid #e2e8f0;
     }
 
+    .resort-list-box {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 12px 16px;
+        margin-bottom: 14px;
+    }
+    .resort-list-title {
+        font-size: 0.85em;
+        font-weight: 700;
+        color: #475569;
+        margin-bottom: 8px;
+    }
+    .resort-tags-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+    .resort-pill {
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        color: #1e293b;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 0.88em;
+        font-weight: 600;
+    }
+
     .data-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
@@ -529,7 +665,7 @@
     .diff-seg-red   { background: #e74c3c; transition: width 0.4s ease; }
     .diff-seg-black { background: #34495e; transition: width 0.4s ease; }
 
-    /* 該區纜車運行列表（雙欄式） */
+    /* 最下方：該區纜車運行列表（雙欄式） */
     .bottom-lift-panel {
         background: #f1f5f9;
         border: 1px solid #cbd5e1;
@@ -678,7 +814,7 @@
 
 <div class="container">
  
-<!-- 1. 🌤️ 雪場天氣分頁 -->
+<!-- 1. 🌤️ 雪場天氣與纜車運行狀況分頁 -->
 <div id="weather" class="tab-content">
     <div class="info-card" style="max-width: 850px; margin: 0 auto;">
         <div style="text-align: center; margin-bottom: 16px;">
@@ -699,8 +835,7 @@
                 <div class="night-list" id="night-ski-list">載入中...</div>
             </div>
         </div>
-
-        <div class="weather-cards-grid">
+<div class="weather-cards-grid">
             <div class="weather-spot-card card-zone1" onclick="goToTrailMap('area1')">
                 <div class="spot-header">
                     <div class="spot-name">燒額山</div>
@@ -763,32 +898,35 @@
     </div>
 </div>
 
-<!-- 2. 🗺️ 雪道地圖分頁 -->
+<!-- 2. 🗺️ 雪道地圖分頁（互動高亮縮圖 + 整合式地圖與區域資訊 + 雙欄纜車列表） -->
 <div id="trailmap" class="tab-content">
     <div class="shiga-official-map-box">
+        <div class="official-header">
+        </div>
+
         <div class="overview-selector-layout">
             <!-- 左側：志賀高原全區地理相對位置輪廓圖 -->
             <div class="silhouette-map-wrapper">
                 <svg viewBox="0 0 360 190" class="shiga-silhouette-svg" aria-label="志賀高原分區互動位置圖">
-                    <line x1="95" y1="68" x2="145" y2="85" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,4"/>
-                    <line x1="175" y1="115" x2="195" y2="145" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,4"/>
+    <line x1="95" y1="68" x2="145" y2="85" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,4"/>
+    <line x1="175" y1="115" x2="195" y2="145" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,4"/>
 
-                    <g class="zone-shape map-node" data-target="area1">
-                        <path class="shape-fill" d="M22,38 L38,26 L56,48 L72,22 L92,35 L108,58 L95,82 L75,78 L58,92 L35,76 L18,52 Z"/>
-                    </g>
+    <g class="zone-shape map-node" data-target="area1">
+        <path class="shape-fill" d="M22,38 L38,26 L56,48 L72,22 L92,35 L108,58 L95,82 L75,78 L58,92 L35,76 L18,52 Z"/>
+    </g>
 
-                    <g class="zone-shape map-node active" data-target="area2">
-                        <path class="shape-fill" d="M122,55 L155,38 L182,52 L175,82 L195,98 L185,124 L152,118 L132,96 L115,82 Z"/>
-                    </g>
+    <g class="zone-shape map-node active" data-target="area2">
+        <path class="shape-fill" d="M122,55 L155,38 L182,52 L175,82 L195,98 L185,124 L152,118 L132,96 L115,82 Z"/>
+    </g>
 
-                    <g class="zone-shape map-node" data-target="area3">
-                        <path class="shape-fill" d="M188,132 L215,128 L226,152 L212,182 L192,175 L186,152 Z"/>
-                    </g>
+    <g class="zone-shape map-node" data-target="area3">
+        <path class="shape-fill" d="M188,132 L215,128 L226,152 L212,182 L192,175 L186,152 Z"/>
+    </g>
 
-                    <g class="zone-shape map-node" data-target="area4">
-                        <path class="shape-fill" d="M298,42 L322,32 L332,58 L318,95 L328,125 L302,148 L278,132 L285,95 L292,65 Z"/>
-                    </g>
-                </svg>
+    <g class="zone-shape map-node" data-target="area4">
+        <path class="shape-fill" d="M298,42 L322,32 L332,58 L318,95 L328,125 L302,148 L278,132 L285,95 L292,65 Z"/>
+    </g>
+</svg>
                 <span style="font-size: 0.75em; color: #64748b; margin-top: 4px;">👆 點擊色塊可切換對應區域（04區需搭接駁車）</span>
             </div>
 
@@ -825,18 +963,18 @@
             </div>
         </div>
 
-        <!-- 整合區塊：標題 + 左右滑動雪道地圖 + 該區纜車資訊 + 交通/數據 + 橫向難易度條 -->
+        <!-- 整合區塊：02 中央區標題 + 左右滑動雪道地圖 + 該區雪場清單 + 交通/數據 + 橫向難易度條 -->
         <div class="top-trail-gallery">
             <div class="top-trail-gallery-header" style="border-bottom: 1.5px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 14px;">
-                <div style="display: flex; align-items: center; gap: 14px; text-align: left;">
-                    <span id="area-big-num" style="font-size: 2.3em; font-weight: 300; color: #94a3b8; line-height: 1; flex-shrink: 0;">02</span>
-                    <div style="text-align: left;">
-                        <h3 id="area-title" style="margin: 0; font-size: 1.25em; color: #0f172a;">中央區</h3>
-                        <span id="area-en-sub" style="font-size: 0.82em; color: #64748b; font-weight: 600;">Shiga Kogen Central Area</span>
-                    </div>
-                </div>
-                <span style="font-size: 0.82em; color: #0284c7; font-weight: bold;">🔍 點擊放大</span>
-            </div>
+    <div style="display: flex; align-items: center; gap: 14px; text-align: left;">
+        <span id="area-big-num" style="font-size: 2.3em; font-weight: 300; color: #94a3b8; line-height: 1; flex-shrink: 0;">02</span>
+        <div style="text-align: left;">
+            <h3 id="area-title" style="margin: 0; font-size: 1.25em; color: #0f172a;">中央區</h3>
+            <span id="area-en-sub" style="font-size: 0.82em; color: #64748b; font-weight: 600;">Shiga Kogen Central Area</span>
+        </div>
+    </div>
+    <span style="font-size: 0.82em; color: #0284c7; font-weight: bold;">🔍 點擊放大</span>
+</div>
 
             <!-- 左右滑動雪道地圖 -->
             <div class="gallery-carousel-wrapper">
@@ -846,52 +984,52 @@
             </div>
             <div class="gallery-dots" id="gallery-dots"></div>
 
-            <!-- 併入的區域資訊區 -->
-            <div class="integrated-area-details">
-                <!-- 1. 該區纜車資訊 -->
-                <div class="bottom-lift-panel" style="margin-bottom: 16px; padding: 16px 18px; box-shadow: none;">
-                    <div class="official-lift-title">
-                        <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px;">
-                            <span>🚡 該區纜車資訊（左側方框為地圖編號）</span>
-                            <span style="display: inline-block; background: #fef9c3; color: #854d0e; border: 1px solid #fde047; font-size: 0.78em; font-weight: 700; padding: 1px 6px; border-radius: 4px;">回數券點數</span>
-                        </div>
-                        <a href="https://www.shigakogen-ski.or.jp/lift/index.php" target="_blank" rel="noopener noreferrer" style="font-size: 0.85em; color: #0284c7; text-decoration: none; font-weight: normal; flex-shrink: 0;">
-                            官網來源 ↗
-                        </a>
-                    </div>
-                    <div class="official-lift-grid" id="area-specific-lifts">
-                        <div style="color: #64748b; font-size: 0.9em;">載入該區纜車運行狀態中...</div>
-                    </div>
-                </div>
-
-                <!-- 2. 交通提醒 -->
-                <div class="highlight-transport" id="area-transport">
-                    <strong>🚗 交通方式：</strong> 絕佳的滑行樞紐！可直接透過雪道與纜車連通第一區 (北) 與第三區 (門戶)。
-                </div>
-
-                <!-- 3. 三項數據卡片 -->
-                <div class="data-grid">
-                    <div class="data-card">
-                        <h4>最高海拔</h4>
-                        <p id="data-elevation">2,060m</p>
-                    </div>
-                    <div class="data-card">
-                        <h4>最大斜度</h4>
-                        <p id="data-slope">約 36°</p>
-                    </div>
-                    <div class="data-card">
-                        <h4>最長滑走距離</h4>
-                        <p id="data-distance">依路線變換</p>
-                    </div>
-                </div>
-
-                <!-- 4. 橫向一直線雪道難易度比例條 -->
-                <div class="difficulty-linear-box">
-                    <div class="difficulty-linear-title">📊 雪道難易度比例</div>
-                    <div class="diff-labels-row" id="diff-labels-row"></div>
-                    <div class="diff-bar-track" id="diff-bar-track"></div>
-                </div>
+           <!-- 併入的區域資訊區 -->
+<div class="integrated-area-details">
+    <!-- 1. 原本「該區包含雪場」的位置，改放「該區纜車資訊」 -->
+    <div class="bottom-lift-panel" style="margin-bottom: 16px; padding: 16px 18px; box-shadow: none;">
+        <div class="official-lift-title">
+            <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px;">
+                <span>🚡 該區纜車資訊（左側方框為地圖編號）</span>
+                <span style="display: inline-block; background: #fef9c3; color: #854d0e; border: 1px solid #fde047; font-size: 0.78em; font-weight: 700; padding: 1px 6px; border-radius: 4px;">回數券點數</span>
             </div>
+            <a href="https://www.shigakogen-ski.or.jp/lift/index.php" target="_blank" rel="noopener noreferrer" style="font-size: 0.85em; color: #0284c7; text-decoration: none; font-weight: normal; flex-shrink: 0;">
+                官網來源 ↗
+            </a>
+        </div>
+        <div class="official-lift-grid" id="area-specific-lifts">
+            <div style="color: #64748b; font-size: 0.9em;">載入該區纜車運行狀態中...</div>
+        </div>
+    </div>
+
+    <!-- 2. 交通提醒 -->
+    <div class="highlight-transport" id="area-transport">
+        <strong>🚗 交通方式：</strong> 絕佳的滑行樞紐！可直接透過雪道與纜車連通第一區 (北) 與第三區 (門戶)。
+    </div>
+
+    <!-- 3. 三項數據卡片 -->
+    <div class="data-grid">
+        <div class="data-card">
+            <h4>最高海拔</h4>
+            <p id="data-elevation">2,060m</p>
+        </div>
+        <div class="data-card">
+            <h4>最大斜度</h4>
+            <p id="data-slope">約 36°</p>
+        </div>
+        <div class="data-card">
+            <h4>最長滑走距離</h4>
+            <p id="data-distance">依路線變換</p>
+        </div>
+    </div>
+
+    <!-- 4. 橫向一直線雪道難易度比例條 -->
+    <div class="difficulty-linear-box">
+        <div class="difficulty-linear-title">📊 雪道難易度比例</div>
+        <div class="diff-labels-row" id="diff-labels-row"></div>
+        <div class="diff-bar-track" id="diff-bar-track"></div>
+    </div>
+</div>
         </div> 
     </div> 
 </div>
@@ -1111,7 +1249,25 @@
                 時刻表中的 <span style="border: 1.5px solid #1e5696; padding: 1px 6px; border-radius: 4px; color: #1e5696; font-weight: bold;">藍色框區塊</span> 為免費接駁時間。<br>
                 若是從山下「湯田中站」往返，或是搭乘「藍色框以外」區間，一定要記得抽取整理券並支付車資（例如：湯田中 ➔ 奧志賀高原 單程 ¥1,100）。
             </p>
+            <!-- 已隱藏原本的 PDF 按鈕與 iframe 預覽
+            <a href="https://www.shigakogen.gr.jp/manage/wp-content/uploads/2026/10/26-27-Winter-Bus-Timetable_to.pdf" target="_blank" rel="noopener noreferrer" style="display: inline-block; background: #f06d06; color: #fff; padding: 8px 16px; text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 0.9em; margin-top: 5px;">
+                📱 點此全螢幕開啟 / 下載官方 PDF
+            </a>
+            -->
         </div>
+
+        <!-- 已隱藏原本的 PDF 預覽視窗
+        <div style="margin-top: 20px; border-radius: 8px; overflow: hidden; border: 1px solid #ddd; height: 60vh; min-height: 500px; position: relative;">
+            <iframe
+                src="./pdf-viewer.html"
+                width="100%"
+                height="100%"
+                style="border: none;"
+                title="Shiga Kogen Shuttle Bus Timetable"
+                loading="lazy">
+            </iframe>
+        </div>
+        -->
 
         <!-- 改用兩張時刻表圖片（支援點擊放大） -->
         <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 20px;">
@@ -1292,7 +1448,7 @@ let cachedLiftStatus = null;
 let currentSelectedArea = 'area2';
 
 // ==========================================
-// 3. 雪道地圖與整合儀表板邏輯
+// 3. 雪道地圖與整合儀表板邏輯（防呆版）
 // ==========================================
 const areaData = {
     area1: {
@@ -1388,19 +1544,14 @@ function renderLinearDifficultyBar(chartArr) {
     `).join('');
 }
 
-// 輔助函式：自動將全形英數字（ＡＢ１）與全形空白轉成半形後比對
+// 輔助函式：去除空白與「リフト」後進行比對，並將編號轉為可排序數值
 function lookupLiftMeta(rawLiftName) {
     const clean = rawLiftName
-        .normalize('NFKC')
         .replace(/^\d+[A-Z]?\s*/, '')
-        .replace(/\s+/g, '')
+        .replace(/[\s\u3000]+/g, '')
         .replace(/リフト$/, '');
-
     for (const [keyName, info] of Object.entries(LIFT_MAP_INFO)) {
-        const cleanKey = keyName
-            .normalize('NFKC')
-            .replace(/\s+/g, '')
-            .replace(/リフト$/, '');
+        const cleanKey = keyName.replace(/[\s\u3000]+/g, '').replace(/リフト$/, '');
         if (clean === cleanKey || clean.includes(cleanKey) || cleanKey.includes(clean)) {
             return info;
         }
@@ -1446,8 +1597,8 @@ function renderAreaSpecificLifts(areaKey) {
         } else if (areaKey === 'area4') {
             // 第四區：過濾掉魔毯與重複的横手山第1スカイA線，對齊 60~74 清單
             targetItems = rawZoneItems.filter(item => {
-                const norm = item.lift.normalize('NFKC').replace(/\s+/g, '');
-                return !norm.includes("スカイレーター") && !norm.includes("横手山第1スカイA線");
+                const noSpace = item.lift.replace(/[\s\u3000]+/g, '');
+                return !noSpace.includes("スカイレーター") && !noSpace.includes("横手山第1スカイA線");
             });
         } else {
             targetItems = rawZoneItems;
@@ -1502,7 +1653,7 @@ function updateDashboard(areaKey) {
         node.classList.toggle('active', node.getAttribute('data-target') === areaKey);
     });
 
-    // 1. 更新標題：02 + 中央區 + 英文副標
+    // 1. 更新標題：02 + 中央區 + 英文副標（安全防呆）
     const bigNumEl = document.getElementById('area-big-num');
     const titleEl = document.getElementById('area-title');
     const enSubEl = document.getElementById('area-en-sub');
@@ -1561,7 +1712,15 @@ function updateDashboard(areaKey) {
         };
     }
 
-    // 3. 更新交通方式與三項數據
+    // 3. 更新該區所有雪場膠囊清單
+    const resortListEl = document.getElementById('area-resorts-list');
+    if (resortListEl) {
+        resortListEl.innerHTML = (data.resorts || [])
+            .map(name => `<span class="resort-pill">${name}</span>`)
+            .join('');
+    }
+
+    // 4. 更新交通方式與三項數據
     const transportBox = document.getElementById('area-transport');
     if (transportBox) {
         transportBox.innerHTML = data.transport;
@@ -1583,10 +1742,10 @@ function updateDashboard(areaKey) {
     if (slopeEl) slopeEl.innerText = data.slope;
     if (distEl) distEl.innerText = data.distance;
 
-    // 4. 更新一直線難易度比例條
+    // 5. 更新一直線難易度比例條
     renderLinearDifficultyBar(data.chart);
 
-    // 5. 更新該區纜車運行列表
+    // 6. 更新最下方該區纜車運行列表
     renderAreaSpecificLifts(areaKey);
 }
 
@@ -1671,6 +1830,69 @@ function renderCurrentRealTime() {
     if (timeEl) timeEl.innerText = `${month}月${day}日 ${ampm} ${hours}:${minutes}`;
 }
 
+function renderLiftStatusBox(liftStatusData) {
+    const container = document.getElementById('lift-zones-container');
+    if (!container) return;
+
+    const zones = [
+        { key: "第一區", tagClass: "zone-tag-1" },
+        { key: "第二區", tagClass: "zone-tag-2" },
+        { key: "第三區", tagClass: "zone-tag-3" },
+        { key: "第四區", tagClass: "zone-tag-4" }
+    ];
+
+    let html = "";
+    zones.forEach(z => {
+        const items = (liftStatusData && liftStatusData[z.key]) ? liftStatusData[z.key] : [];
+        let linesHtml = "";
+
+        if (items.length === 0) {
+            linesHtml = `<div class="lift-line" style="color: #94a3b8;">無即時運行資訊（休止中）</div>`;
+        } else {
+            linesHtml = items.map(item => {
+                let badgeClass = "st-stop";
+                if (item.status.includes("運行中") || item.status.includes("営業")) {
+                    badgeClass = "st-run";
+                } else if (item.status.includes("暫停") || item.status.includes("見合わせ")) {
+                    badgeClass = "st-pause";
+                }
+
+                const cleanLiftName = item.lift.replace(/^\d+[A-Z]?\s*/, '').trim();
+                let metaBadgeHtml = "";
+                for (const [keyName, info] of Object.entries(LIFT_MAP_INFO)) {
+                    if (cleanLiftName.includes(keyName) || keyName.includes(cleanLiftName)) {
+                        const parts = [];
+                        if (info.no) parts.push(`No.${info.no}`);
+                        if (info.pts) parts.push(`${info.pts}點`);
+                        if (parts.length > 0) {
+                            metaBadgeHtml = `<span style="display:inline-block; background:#fef9c3; color:#854d0e; border:1px solid #fde047; font-size:0.78em; font-weight:700; padding:1px 6px; border-radius:4px; margin-left:6px; white-space:nowrap;">${parts.join('・')}</span>`;
+                        }
+                        break;
+                    }
+                }
+
+                return `
+                    <div class="lift-line">
+                        <span style="flex: 1; min-width: 0;">
+                            <strong>${item.resort}</strong> ${item.lift}${metaBadgeHtml}
+                        </span>
+                        <span class="status-badge ${badgeClass}">${item.status}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        html += `
+            <div class="lift-zone-group">
+                <span class="zone-tag ${z.tagClass}">${z.key}</span>
+                <div class="zone-items">${linesHtml}</div>
+            </div>
+        `;
+    });
+
+    container.innerHTML = html;
+}
+
 document.addEventListener("DOMContentLoaded", function() {
     renderCurrentRealTime();
     setInterval(renderCurrentRealTime, 1000);
@@ -1682,6 +1904,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
             if (!data) {
                 if (nightEl) nightEl.innerText = "無";
+                renderLiftStatusBox(null);
                 return;
             }
 
@@ -1692,6 +1915,7 @@ document.addEventListener("DOMContentLoaded", function() {
             }
 
             cachedLiftStatus = data.lift_status || null;
+            renderLiftStatusBox(cachedLiftStatus);
             renderAreaSpecificLifts(currentSelectedArea);
 
             const spots = ['yakebitai', 'ichinose', 'hasuike', 'yokoteyama'];
@@ -1704,7 +1928,13 @@ document.addEventListener("DOMContentLoaded", function() {
                     const snowEl = document.getElementById(`w-${spotKey}-snow`);
                     const snowfallEl = document.getElementById(`w-${spotKey}-snowfall`);
 
-                    if (iconEl && spotData.icon) iconEl.innerText = spotData.icon;
+                    if (iconEl && spotData.icon) {
+                        if (spotData.icon.startsWith('http')) {
+                            iconEl.innerHTML = `<img src="${spotData.icon}" alt="天氣" style="width: 24px; height: 24px; border-radius: 4px; vertical-align: middle;">`;
+                        } else {
+                            iconEl.innerText = spotData.icon;
+                        }
+                    }
                     if (tempEl && spotData.temp) tempEl.innerText = spotData.temp;
                     if (windEl && spotData.wind) windEl.innerText = spotData.wind;
                     if (snowEl && spotData.snow) snowEl.innerText = spotData.snow;
@@ -1716,6 +1946,7 @@ document.addEventListener("DOMContentLoaded", function() {
             console.warn("讀取資料失敗:", err);
             const nightEl = document.getElementById('night-ski-list');
             if (nightEl) nightEl.innerText = "無";
+            renderLiftStatusBox(null);
         });
 });
 
