@@ -1388,20 +1388,20 @@ window.addEventListener('popstate', () => {
 // 2. 纜車地圖編號與大志賀回數券點數對照表
 // ==========================================
 const LIFT_MAP_INFO = {
-    // 第一區（奧志賀・燒額山）
-    "焼額山第1ゴンドラ": { no: "36", pts: null },
-    "焼額山第2ゴンドラ": { no: "37", pts: null },
-    "焼額山第2高速": { no: "39", pts: null },
-    "焼額山第3高速": { no: "40", pts: null },
-    "焼額山第4ロマンス": { no: "45", pts: null },
+    // --- 第一區：燒額山 & 奧志賀高原 ---
+    "焼額山第1ゴンドラ": { no: "36", pts: 8 },
+    "焼額山第2ゴンドラ": { no: "37", pts: 8 },
+    "焼額山第2高速": { no: "39", pts: 4 },
+    "焼額山第3高速": { no: "40", pts: 4 },
+    "焼額山第4ロマンス": { no: "45", pts: 4 },
     "奥志賀高原ゴンドラ": { no: "47", pts: 9 },
-    "奥志賀高原第1ペア": { no: "48", pts: null },
-    "奥志賀高原第2高速ペア": { no: "49", pts: null },
-    "奥志賀高原第3高速ペア": { no: "50", pts: null },
-    "奥志賀高原第4ペア": { no: "51", pts: null },
-    "奥志賀高原第6ペア": { no: null, pts: 3 },
+    "奥志賀高原第1ペア": { no: "48", pts: 3 },
+    "奥志賀高原第2高速ペア": { no: "49", pts: 6 },
+    "奥志賀高原第3高速ペア": { no: "50", pts: 3 },
+    "奥志賀高原第4ペア": { no: "51", pts: 2 },
+    "奥志賀高原第6ペア": { no: "52", pts: 3 },
 
-    // 第二區 & 第三區（中央・門戶區）
+    // --- 第二區 & 第三區：中央區 & 門戶玄關區 ---
     "法坂第1クワッド": { no: "1", pts: 3 },
     "丸池第1トリプル": { no: "5", pts: 2 },
     "丸池第2ペア": { no: "6", pts: 2 },
@@ -1411,8 +1411,8 @@ const LIFT_MAP_INFO = {
     "ブナ平ゴンドラ": { no: "15", pts: 4 },
     "東館山ゴンドラ": { no: "16", pts: 6 },
     "西館山クワッド": { no: "17", pts: 3 },
-    "西館第1フーディクワッド": { no: "18", pts: 4 },
-    "西館第2トリプル": { no: "19", pts: 2 },
+    "西館山第1フーディクワッド": { no: "18", pts: 4 },
+    "西館山第2トリプル": { no: "19", pts: 2 },
     "高天ヶ原クワッド": { no: "20", pts: 4 },
     "高天ヶ原第2トリプル": { no: "21B", pts: 2 },
     "高天ヶ原第3ペア": { no: "22", pts: 2 },
@@ -1427,14 +1427,20 @@ const LIFT_MAP_INFO = {
     "寺小屋クワッド": { no: "33", pts: 3 },
     "寺小屋第1ペア": { no: "34", pts: 2 },
 
-    // 第四區（熊之湯・橫手山）
-    "熊の湯第1ペア": { no: null, pts: 2 },
-    "熊の湯第2ペアA線": { no: null, pts: 4 },
-    "熊の湯第2ペアB線": { no: null, pts: 4 },
-    "熊の湯第3クワッド": { no: null, pts: 4 },
-    "熊の湯第4ペア": { no: null, pts: 3 },
-    "横手山第1スカイリフトA線": { no: null, pts: 4 },
-    "横手山第1スカイリフトB線": { no: null, pts: 4 }
+    // --- 第四區：橫手山・涉峠 & 熊之湯 ---
+    "横手山第1スカイリフトA線": { no: "横1", pts: 4 },
+    "横手山第1スカイリフトB線": { no: "横1", pts: 4 },
+    "横手山第2スカイリフト": { no: "横2", pts: 4 },
+    "横手山第3スカイリフト": { no: "横3", pts: 2 },
+    "横手山第4ペアリフト": { no: "横4", pts: 2 },
+    "横手山第5リフト": { no: "横5", pts: 2 },
+    "横手山第6リフト": { no: "横6", pts: 3 },
+    "渋峠第1ロマンスリフト": { no: "横7", pts: 4 },
+    "熊の湯第1ペア": { no: "熊1", pts: 2 },
+    "熊の湯第2ペアA線": { no: "熊2A", pts: 4 },
+    "熊の湯第2ペアB線": { no: "熊2B", pts: 4 },
+    "熊の湯第3クワッド": { no: "熊3", pts: 4 },
+    "熊の湯第4ペア": { no: "熊4", pts: 3 }
 };
 
 let cachedLiftStatus = null;
@@ -1473,7 +1479,7 @@ const areaData = {
             "発哺ブナ平スキー場"
         ],
         transport: "<strong>🚗 交通方式：</strong> 絕佳的滑行樞紐！可直接透過雪道與纜車連通第一區 (北) 與第三區 (門戶)。",
-        elevation: "2,060m", slope: "約 36°", distance: "約 1,500m～3,000m", chart: [40, 40, 20],
+        elevation: "2,060m", slope: "約 36°", distance: "依路線變換", chart: [40, 40, 20],
         images: [
           "https://github.com/jjsblue/shiga-images/blob/main/MAP_02.jpeg?raw=true",  
             "https://raw.githubusercontent.com/jjsblue/shiga-images/main/%E4%B8%80%E4%B9%8B%E7%80%A8.png",
@@ -1493,7 +1499,7 @@ const areaData = {
             "サンバレースキー場"
         ],
         transport: "<strong>🚗 交通方式：</strong> 從外部搭乘巴士抵達的第一站。可透過雪道輕鬆滑行至中央區。",
-        elevation: "約 1,500m", slope: "約 26°", distance: "約 1,000m～1,500m", chart: [60, 30, 10],
+        elevation: "約 1,500m", slope: "約 26°", distance: "中短距離", chart: [60, 30, 10],
         images: ["https://github.com/jjsblue/shiga-images/blob/main/MAP_03.png?raw=true", "https://raw.githubusercontent.com/jjsblue/shiga-images/main/%E4%B8%B8%E6%B1%A0%E8%93%AE%E6%B1%A0.jpg"]
     },
     area4: {
