@@ -1,35 +1,35 @@
 {
-  "last_checked": "2026-12-08 16:07 JST",
+  "last_checked": "2026-12-08 22:27 JST",
   "night_ski": [
     "無"
   ],
   "yakebitai": {
-    "icon": "☁️",
-    "temp": "3°C",
-    "wind": "↘ 2 m/s",
+    "icon": "❄️",
+    "temp": "--°C",
+    "wind": "-- m/s",
     "snow": "30 cm",
-    "snowfall": "0 cm"
+    "snowfall": "-- cm"
   },
   "ichinose": {
-    "icon": "⛅",
-    "temp": "3°C",
-    "wind": "↘ 3 m/s",
+    "icon": "❄️",
+    "temp": "--°C",
+    "wind": "-- m/s",
     "snow": "20 cm",
-    "snowfall": "0 cm"
+    "snowfall": "-- cm"
   },
   "hasuike": {
-    "icon": "⛅",
-    "temp": "4°C",
-    "wind": "↘ 3 m/s",
+    "icon": "❄️",
+    "temp": "--°C",
+    "wind": "-- m/s",
     "snow": "-- cm",
-    "snowfall": "0 cm"
+    "snowfall": "-- cm"
   },
   "yokoteyama": {
-    "icon": "⛅",
-    "temp": "2°C",
-    "wind": "↘ 3 m/s",
+    "icon": "❄️",
+    "temp": "--°C",
+    "wind": "-- m/s",
     "snow": "20 cm",
-    "snowfall": "0 cm"
+    "snowfall": "-- cm"
   },
   "lift_status": {
     "第一區": [
@@ -91,6 +91,21 @@
         "status": "運行休止"
       },
       {
+        "resort": "西館山",
+        "lift": "西館山クワッド",
+        "status": "運行休止"
+      },
+      {
+        "resort": "西館山",
+        "lift": "西館山第1フーディクワッド",
+        "status": "運行休止"
+      },
+      {
+        "resort": "西館山",
+        "lift": "西館山第2トリプル",
+        "status": "運行休止"
+      },
+      {
         "resort": "東館山",
         "lift": "東館山ゴンドラ",
         "status": "運行休止"
@@ -108,7 +123,7 @@
       {
         "resort": "高天原猛獁",
         "lift": "21B 高天ヶ原第2トリプル",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "高天原猛獁",
@@ -190,21 +205,6 @@
       {
         "resort": "巨人 (Giant)",
         "lift": "ジャイアントペア",
-        "status": "運行休止"
-      },
-      {
-        "resort": "西館山",
-        "lift": "西館山クワッド",
-        "status": "運行休止"
-      },
-      {
-        "resort": "西館山",
-        "lift": "西館山第1フーディクワッド",
-        "status": "運行休止"
-      },
-      {
-        "resort": "西館山",
-        "lift": "西館山第2トリプル",
         "status": "運行休止"
       }
     ],
