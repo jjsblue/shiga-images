@@ -13,11 +13,12 @@ WEATHERNEWS_SPOTS = {
 
 SHIGA_LIFT_URL = "https://www.shigakogen-ski.or.jp/lift/index.php"
 
+# 嚴格依照指定列表直接對應 1 ~ 4 區（已將西館山歸入第二區）
 ZONE_RESORTS = [
     # 第一區
     ("第一區", "燒額山", "焼額山スキー場"),
     ("第一區", "奧志賀高原", "奥志賀高原スキー場"),
-    # 第二區（已將西館山移入第二區）
+    # 第二區
     ("第二區", "一之瀨山神", "一の瀬山の神スキー場"),
     ("第二區", "一之瀨鑽石", "一の瀬ダイヤモンドスキー場"),
     ("第二區", "一之瀨家庭", "一の瀬ファミリースキー場"),
@@ -72,7 +73,7 @@ def get_wind_arrow(wind_raw):
 
 
 def parse_weathernews_spot(page, spot_key, url):
-    """直接擷取 Weathernews 的 telop 天氣圖檔網址、wind 風向圖檔，以及文字數值"""
+    """擷取 Weathernews 的 現在の積雪(snow) 以及逐時預報 天気/気温/風/降雪(snowfall)"""
     spot_data = {
         "icon": "⛅",
         "temp": "--°C",
@@ -84,7 +85,7 @@ def parse_weathernews_spot(page, spot_key, url):
         page.goto(url, wait_until="domcontentloaded", timeout=30000)
         page.wait_for_timeout(4000)
 
-        # 1. 僅抓取畫面上「實際可見」的第一張 /telop/ 天氣圖與第一張 wind 風向圖 (排除隱藏分頁)
+        # 1. 僅抓取畫面上「實際可見」的第一張 /telop/ 天氣圖與第一張 wind 風向圖
         media_info = page.evaluate("""() => {
             const isVisible = (el) => {
                 if (!el) return false;
@@ -97,7 +98,6 @@ def parse_weathernews_spot(page, spot_key, url):
             const titleEl = headings.find(el => el.textContent.trim() === 'スキー場の天気');
             const container = titleEl ? titleEl.parentElement : document.body;
 
-            // 找出「天気」標籤的位置，只抓它右側第一個可見的 /telop/ 圖片
             const leaves = Array.from(container.querySelectorAll('*')).filter(el => el.children.length === 0 && isVisible(el));
             const weatherLabel = leaves.find(el => el.textContent.trim() === '天気');
             const minLeft = weatherLabel ? weatherLabel.getBoundingClientRect().right : 0;
@@ -118,23 +118,23 @@ def parse_weathernews_spot(page, spot_key, url):
             };
         }""")
 
-        print(f"[{spot_key}] 圖片抓取結果: telop={media_info.get('telopSrc')} | wind={media_info.get('windSrc')}")
-
         if media_info and media_info.get("telopSrc"):
             spot_data["icon"] = media_info["telopSrc"]
 
         visible_text = page.inner_text("body")
         lines = [line.strip() for line in visible_text.splitlines() if line.strip()]
 
-        # 2. 擷取畫面上方的「現在の積雪」 -> 存入 snow
-        m_snow_block = re.search(r"現在の積雪\s*([^\n\r]{1,20})", visible_text)
-        if m_snow_block:
-            raw_depth = m_snow_block.group(1).strip()
-            m_num = re.search(r"(\d+(?:\.\d+)?)", raw_depth)
-            if m_num:
-                spot_data["snow"] = f"{m_num.group(1)} cm"
+        # 2. 擷取畫面上方的「現在の積雪」 -> 存入 snow (原版邏輯)
+        for i in range(len(lines) - 1):
+            if lines[i] == "現在の積雪":
+                raw_depth = lines[i + 1].strip()
+                if re.match(r"^\d+(?:\.\d+)?$", raw_depth):
+                    spot_data["snow"] = f"{raw_depth} cm"
+                else:
+                    spot_data["snow"] = "-- cm"
+                break
 
-        # 3. 擷取逐時預報表的 気温 / 風 / 降雪
+        # 3. 擷取逐時預報表的 気温 / 風 / 降雪 -> 降雪存入 snowfall (原版邏輯)
         start_idx = -1
         for i in range(len(lines) - 1):
             if lines[i] == "降雪" and lines[i + 1] == "cm":
@@ -167,7 +167,7 @@ def parse_weathernews_spot(page, spot_key, url):
 
 
 def parse_shiga_lifts_and_night(page):
-    """直接依指定雪場全名對照表，逐行歸類 1~4 區纜車與夜滑狀態"""
+    """原版逐行掃描邏輯：依指定雪場全名對照表，逐行歸類 1~4 區纜車與夜滑狀態"""
     night_ski = ["無"]
     lift_status = {
         "第一區": [],
