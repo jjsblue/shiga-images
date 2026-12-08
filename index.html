@@ -532,9 +532,12 @@
         <!-- 2. 新增欄框：當日全區纜車運行狀況 (依第一區～第四區分類) -->
         <div class="lift-status-box">
             <div class="lift-box-header">
-                <span>🚡 當日纜車運行狀況（依 1～4 區分類）</span>
-                <a href="https://www.shigakogen-ski.or.jp/lift/index.php" target="_blank" rel="noopener noreferrer">官網來源 ↗</a>
+            <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px;">
+               <span>🚡 當日纜車運行狀況（依 1～4 區分類）</span>
+               <span style="display: inline-block; background: #fef9c3; color: #854d0e; border: 1px solid #fde047; font-size: 0.78em; font-weight: 700; padding: 1px 7px; border-radius: 4px; white-space: nowrap;">地圖編號・纜車點數</span>
             </div>
+            <a href="https://www.shigakogen-ski.or.jp/lift/index.php" target="_blank" rel="noopener noreferrer" style="flex-shrink: 0;">官網來源 ↗</a>
+        </div>
             <div class="lift-zones-container" id="lift-zones-container">
                 <div style="text-align: center; color: #64748b; font-size: 0.9em; padding: 10px;">
                     載入纜車運行資訊中...
