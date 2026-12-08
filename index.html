@@ -1547,11 +1547,16 @@ function renderLinearDifficultyBar(chartArr) {
 // 輔助函式：去除空白與「リフト」後進行比對，並將編號轉為可排序數值
 function lookupLiftMeta(rawLiftName) {
     const clean = rawLiftName
+        .normalize('NFKC')
         .replace(/^\d+[A-Z]?\s*/, '')
         .replace(/[\s\u3000]+/g, '')
         .replace(/リフト$/, '');
+
     for (const [keyName, info] of Object.entries(LIFT_MAP_INFO)) {
-        const cleanKey = keyName.replace(/[\s\u3000]+/g, '').replace(/リフト$/, '');
+        const cleanKey = keyName
+            .normalize('NFKC')
+            .replace(/[\s\u3000]+/g, '')
+            .replace(/リフト$/, '');
         if (clean === cleanKey || clean.includes(cleanKey) || cleanKey.includes(clean)) {
             return info;
         }
