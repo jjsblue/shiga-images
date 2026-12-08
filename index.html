@@ -7,7 +7,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>2027 志賀高原滑雪攻略手冊</title>
     <link rel="icon" href="https://github.com/jjsblue/shiga-images/blob/main/favicon.png?raw=true">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
     :root {
         --primary-color: #2c3e50;
@@ -30,97 +29,85 @@
     }
 
     /* 主導航框架 (支援電腦版橫排 + 手機版點擊展開/收合) */
-.main-nav {
-    width: 100%;
-    background: linear-gradient(180deg, #1e5696 0%, #4dafe8 100%);
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
-    border-radius: 0 0 20px 20px; /* 呼應你截圖中的圓弧底部造型 */
-    transition: all 0.3s ease;
-}
-
-.nav-tabs {
-    display: flex;
-    justify-content: center;
-    max-width: 1000px;
-    margin: 0 auto;
-    list-style: none;
-    padding: 0;
-    flex-wrap: wrap;
-}
-
-.nav-item {
-    padding: 15px 20px;
-    color: #cbd5e1;
-    cursor: pointer;
-    font-weight: bold;
-    transition: all 0.25s;
-    border-bottom: 4px solid transparent;
-    white-space: nowrap;
-}
-
-.nav-item:hover { color: white; }
-
-.nav-item.active {
-    color: white;
-    border-bottom: 4px solid #38bdf8;
-    background: rgba(255,255,255,0.12);
-}
-
-/* 📱 手機版專屬：預設只顯示當前頁籤，點擊整塊頂部再往下彈出全部頁籤 */
-@media (max-width: 768px) {
     .main-nav {
-        padding: 4px 0;
-    }
-
-    /* 未展開狀態：只顯示 active 的那一顆頁籤 */
-    .main-nav:not(.nav-expanded) .nav-item {
-        display: none;
-    }
-
-    .main-nav:not(.nav-expanded) .nav-item.active {
-        display: flex;
-        align-items: center;
-        justify-content: center;
         width: 100%;
-        padding: 12px 16px;
-        font-size: 1.05em;
-        border-bottom: none;
-        background: transparent;
+        background: linear-gradient(180deg, #1e5696 0%, #4dafe8 100%);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+        border-radius: 0 0 20px 20px;
+        transition: all 0.3s ease;
     }
 
-    /* 在收合狀態的當前頁籤右側加上「▼ 切換分頁」小提示 */
-    .main-nav:not(.nav-expanded) .nav-item.active::after {
-        content: "  ▼";
-        font-size: 0.75em;
-        margin-left: 8px;
-        opacity: 0.85;
+    .nav-tabs {
+        display: flex;
+        justify-content: center;
+        max-width: 1000px;
+        margin: 0 auto;
+        list-style: none;
+        padding: 0;
+        flex-wrap: wrap;
     }
 
-    /* 點擊展開後的狀態：2 欄整齊排列全部頁籤 */
-    .main-nav.nav-expanded .nav-tabs {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        padding: 8px 12px 14px 12px;
-        gap: 6px;
+    .nav-item {
+        padding: 15px 20px;
+        color: #cbd5e1;
+        cursor: pointer;
+        font-weight: bold;
+        transition: all 0.25s;
+        border-bottom: 4px solid transparent;
+        white-space: nowrap;
     }
 
-    .main-nav.nav-expanded .nav-item {
-        display: block;
-        text-align: center;
-        padding: 11px 8px;
-        border-radius: 10px;
-        border-bottom: none;
-        font-size: 0.95em;
+    .nav-item:hover { color: white; }
+
+    .nav-item.active {
+        color: white;
+        border-bottom: 4px solid #38bdf8;
+        background: rgba(255,255,255,0.12);
     }
 
-    .main-nav.nav-expanded .nav-item.active {
-        background: rgba(255, 255, 255, 0.2);
-        border: 1px solid rgba(255, 255, 255, 0.4);
+    /* 📱 手機版專屬：預設只顯示當前頁籤，點擊整塊頂部再往下彈出全部頁籤 */
+    @media (max-width: 768px) {
+        .main-nav { padding: 4px 0; }
+        .main-nav:not(.nav-expanded) .nav-item { display: none; }
+        .main-nav:not(.nav-expanded) .nav-item.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 1.05em;
+            border-bottom: none;
+            background: transparent;
+        }
+        .main-nav:not(.nav-expanded) .nav-item.active::after {
+            content: "  ▼";
+            font-size: 0.75em;
+            margin-left: 8px;
+            opacity: 0.85;
+        }
+        .main-nav.nav-expanded .nav-tabs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            padding: 8px 12px 14px 12px;
+            gap: 6px;
+        }
+        .main-nav.nav-expanded .nav-item {
+            display: block;
+            text-align: center;
+            padding: 11px 8px;
+            border-radius: 10px;
+            border-bottom: none;
+            font-size: 0.95em;
+        }
+        .main-nav.nav-expanded .nav-item.active {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
     }
-}
+
     .container {
         max-width: 1000px;
         width: 95%;
@@ -135,7 +122,6 @@
         to { opacity: 1; transform: translateY(0); }
     }
 
-    /* 一般資訊卡片樣式 */
     .info-card {
         background: white;
         border-radius: 12px;
@@ -143,527 +129,10 @@
         margin-bottom: 20px;
         box-shadow: 0 4px 6px rgba(0,0,0,0.05);
     }
-    table {
-        width: 100%;
-        border-collapse: collapse;
-        margin-top: 15px;
-    }
-    th, td {
-        text-align: left;
-        padding: 12px;
-        border-bottom: 1px solid #eee;
-    }
-    th { background: #f8f9fa; color: var(--primary-color); }
-    .price-tag { color: #e74c3c; font-weight: bold; font-size: 1.1em; }
-/* 四張卡片的共用基礎樣式 */
-    /* 電腦與手機皆維持 2x2 雙欄並排 */
-.weather-cards-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-}
-
-@media (max-width: 600px) {
-    /* 縮小外層 info-card 左右留白，讓雙欄卡片有更充裕的寬度 */
-    #weather .info-card {
-        padding: 16px 12px;
-    }
-
-    .weather-cards-grid {
-        grid-template-columns: repeat(2, 1fr); /* 強制手機版維持一排 2 張卡片 */
-        gap: 10px;
-    }
-
-    .weather-spot-card {
-        padding: 14px 10px 12px 10px;
-        border-radius: 12px;
-    }
-
-    /* 精簡右上角提示字，避免與標題重疊 */
-    .weather-spot-card::after {
-        content: "雪道圖 ↗";
-        top: 6px;
-        right: 8px;
-        font-size: 0.65em;
-    }
-
-    .spot-header {
-        padding-bottom: 8px;
-        margin-bottom: 10px;
-        margin-top: 6px;
-    }
-
-    .spot-name {
-        font-size: 1.15em;
-    }
-
-    .spot-zone {
-        font-size: 0.78em;
-    }
-
-    .spot-metrics {
-        gap: 8px;
-        padding: 0 4px;
-    }
-
-    .metric-row {
-        font-size: 0.9em;
-    }
-
-    .weather-icon {
-        font-size: 1.1em;
-    }
-
-    .snow-highlight {
-        font-size: 1em;
-    }
-}
-.weather-spot-card {
-    border: 2px solid #e2e8f0;
-    border-radius: 14px;
-    padding: 18px 20px;
-    cursor: pointer;
-    transition: all 0.25s ease;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-    position: relative;
-}
-
-.weather-spot-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.12);
-}
-
-/* 第 1 張卡片：燒額山（第一區 - 清爽天空藍漸層） */
-.weather-cards-grid .weather-spot-card:nth-child(1) {
-    background: linear-gradient(180deg, #ffffff 0%, #ffffff 45%, #bae6fd 100%);
-    border-color: #7dd3fc;
-}
-.weather-cards-grid .weather-spot-card:nth-child(1):hover {
-    border-color: #3498db;
-}
-
-/* 第 2 張卡片：一之瀨（第二區 - 溫暖夕陽橘漸層） */
-.weather-cards-grid .weather-spot-card:nth-child(2) {
-    background: linear-gradient(180deg, #ffffff 0%, #ffffff 45%, #fed7aa 100%);
-    border-color: #fdba74;
-}
-.weather-cards-grid .weather-spot-card:nth-child(2):hover {
-    border-color: #e67e22;
-}
-
-/* 第 3 張卡片：蓮池（第三區 - 森林薄荷綠漸層） */
-.weather-cards-grid .weather-spot-card:nth-child(3) {
-    background: linear-gradient(180deg, #ffffff 0%, #ffffff 45%, #bbf7d0 100%);
-    border-color: #86efac;
-}
-.weather-cards-grid .weather-spot-card:nth-child(3):hover {
-    border-color: #2ecc71;
-}
-
-/* 第 4 張卡片：橫手山（第四區 - 雲海薰衣草紫漸層） */
-.weather-cards-grid .weather-spot-card:nth-child(4) {
-    background: linear-gradient(180deg, #ffffff 0%, #ffffff 45%, #e9d5ff 100%);
-    border-color: #d8b4fe;
-}
-.weather-cards-grid .weather-spot-card:nth-child(4):hover {
-    border-color: #9b59b6;
-}
-    /* 雪道地圖樣式 */
-    .map-container {
-        position: relative;
-        width: 100%;
-        height: 350px;
-        background: #e2e8f0;
-        border-bottom: 2px solid #cbd5e1;
-        border-radius: 12px 12px 0 0;
-        overflow: hidden;
-    }
-    .map-title {
-        position: absolute;
-        top: 10px;
-        left: 15px;
-        color: #7f8c8d;
-        font-weight: bold;
-        z-index: 10;
-    }
-    .map-node {
-        position: absolute;
-        padding: 12px 20px;
-        background: white;
-        border: 3px solid;
-        border-radius: 8px;
-        font-weight: bold;
-        cursor: pointer;
-        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        transition: all 0.2s ease;
-        z-index: 5;
-        text-align: center;
-    }
-    .map-node:hover {
-        transform: translateY(-5px) scale(1.05);
-        box-shadow: 0 8px 15px rgba(0,0,0,0.2);
-    }
-    .map-node.active {
-        background-color: var(--secondary-color);
-        color: white;
-        border-color: var(--primary-color) !important;
-    }
-    
-    .node-total { top: 15px; right: 15px; border-color: #7f8c8d; background: #f8f9fa; font-size: 0.9em; padding: 8px 15px;}
-    .node-1 { top: 25%; left: 15%; border-color: #3498db; }
-    .node-2 { top: 25%; left: 45%; border-color: #e67e22; }
-    .node-3 { top: 60%; left: 65%; border-color: #2ecc71; }
-    .node-4 { top: 25%; right: 5%; border-color: #9b59b6; }
-
-    .dashboard-content {
-        padding: 30px;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 20px;
-        background: white;
-        border-radius: 0 0 12px 12px;
-        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-    }
-    .info-section { flex: 1 1 300px; }
-    .chart-section { flex: 1 1 250px; display: flex; flex-direction: column; align-items: center; }
-    .info-section h2 {
-        color: var(--primary-color);
-        border-bottom: 2px solid var(--secondary-color);
-        padding-bottom: 10px;
-        margin-top: 0;
-    }
-    .data-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-        gap: 15px;
-        margin-top: 20px;
-    }
-    .data-card {
-        background: #f8f9fa;
-        padding: 15px;
-        border-radius: 8px;
-        text-align: center;
-    }
-    .data-card h4 { margin: 0 0 5px 0; color: #7f8c8d; font-size: 14px; }
-    .data-card p { margin: 0; font-size: 18px; font-weight: bold; color: var(--primary-color); }
-    .highlight-transport {
-        background-color: #fff3cd;
-        border-left: 5px solid #ffc107;
-        padding: 15px;
-        margin: 20px 0;
-        border-radius: 4px;
-    }
-    .map-gallery { margin-top: 20px; }
-    .map-gallery h3 { margin-top: 0; color: var(--primary-color); }
-    .gallery-images { display: flex; flex-direction: column; gap: 15px; }
-    .gallery-images img { width: 100%; border-radius: 8px; border: 1px solid #bdc3c7; }
-
-    /* 機票矩陣與互動樣式 */
-    .flight-matrix {
-        width: 100%; border-collapse: collapse; text-align: center; font-size: 12px; min-width: 2500px;
-    }
-    .flight-matrix th, .flight-matrix td {
-        padding: 10px 5px; border: 1px solid #eee; white-space: nowrap;
-    }
-    .flight-matrix thead th {
-        position: sticky; top: 0; background-color: #263238; color: white; z-index: 3;
-    }
-    .flight-matrix tbody td.dep-date-col {
-        position: sticky; left: 0; background-color: #e8f5e9; font-weight: bold; z-index: 2;
-        color: #2e7d32; cursor: pointer; border-right: 2px solid #2e7d32;
-    }
-    .flight-matrix tbody td.dep-date-col:hover {
-        background-color: #a5d6a7; color: white;
-    }
-    .flight-matrix thead th.sticky-corner {
-        position: sticky; top: 0; left: 0; z-index: 4; background-color: #1a237e;
-    }
-    .price-cell { cursor: pointer; transition: 0.2s; background-color: #fff; color: #007bff; text-decoration: underline;}
-    .price-cell:hover { 
-        background-color: #e3f2fd !important; 
-        transform: scale(1.05); 
-        z-index: 10; 
-        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-        text-decoration: none;
-        color: #0d47a1;
-        font-weight: bold;
-    }
-    .low-price { color: #28a745; font-weight: bold; background-color: #e8f5e9; }
-    .expensive-price { color: #d32f2f; }
-    
-    @keyframes recommend-pulse {
-        0% { background-color: #fb8c00; color: white; transform: scale(1); }
-        50% { background-color: #ffe0b2; color: #e65100; transform: scale(1.1); }
-        100% { background-color: #fb8c00; color: white; transform: scale(1); }
-    }
-    .best-recommend {
-        animation: recommend-pulse 1s infinite;
-        z-index: 5 !important;
-        font-weight: bold !important;
-        border: 2px solid #ef6c00 !important;
-        text-decoration: none !important;
-    }
-
-    @media (max-width: 768px) {
-        .map-container {
-            height: 450px; 
-        }
-        .map-node {
-            padding: 8px 12px; 
-            font-size: 0.9em;  
-        }
-        .node-1 { top: 15%; left: 5%; }
-        .node-2 { top: 30%; left: 45%; }
-        .node-3 { top: 50%; left: 45%; }
-        .node-4 { top: 70%; right: 5%; bottom: auto; } 
-        
-        .map-container > div[style*="e74c3c"] {
-            top: auto !important;
-            bottom: 10px !important;
-            right: 10px !important;
-            text-align: right !important;
-        }
-        .map-container svg {
-            display: none;
-        }
-    }
 
     /* =========================================
-       點擊放大圖片 (Lightbox / Modal) 完整專用樣式
+       天氣面板與 4 張雪場卡片樣式
        ========================================= */
-    .modal {
-        display: none; 
-        position: fixed;
-        z-index: 9999;
-        left: 0;
-        top: 0;
-        width: 100%;
-        height: 100%;
-        background-color: rgba(0, 0, 0, 0.85);
-        backdrop-filter: blur(3px); 
-    }
-
-    .modal-content {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        max-width: 90vw;
-        max-height: 90vh;
-        border-radius: 8px;
-        box-shadow: 0 4px 20px rgba(0,0,0,0.5);
-        object-fit: contain;
-    }
-
-    .close-btn {
-        position: absolute;
-        top: 20px;
-        right: 30px;
-        color: #f1f1f1;
-        font-size: 45px;
-        font-weight: bold;
-        cursor: pointer;
-        z-index: 10000;
-        transition: color 0.3s;
-    }
-
-    .close-btn:hover {
-        color: #e74c3c; 
-    }
-  /* 預設給電腦版：限制最大寬度並置中，避免太大張 */
-.responsive-img {
-    display: block;
-    width: 100%;
-    max-width: 550px; /* 電腦版最寬限制，覺得還太大可調成 450px */
-    height: auto;
-    margin: 15px auto 0 auto; /* 上方留白，左右 auto 自動置中 */
-    border-radius: 8px;
-}
-
-/* 手機版（螢幕 <= 768px）：解除像素限制，維持原本 100% 滿版舒適度 */
-@media (max-width: 768px) {
-    .responsive-img {
-        max-width: 100%;
-    }
-}
-</style>
-  </head>
-<body>
-
-<nav class="main-nav">
-    <ul class="nav-tabs">
-        <li class="nav-item" data-tab="weather" onclick="switchMainTab('weather')">🌤️ 雪場天氣</li>
-        <li class="nav-item" data-tab="trailmap" onclick="switchMainTab('trailmap')">🗺️ 雪道地圖</li>
-        <li class="nav-item" data-tab="tickets" onclick="switchMainTab('tickets')">🎫 雪票購買</li>
-        <li class="nav-item" data-tab="hotels" onclick="switchMainTab('hotels')">🏨 旅館資訊</li>
-        <li class="nav-item" data-tab="transport" onclick="switchMainTab('transport')">🚌 交通資訊</li>
-        <li class="nav-item" data-tab="flights" onclick="switchMainTab('flights')">✈️ 出入境資訊</li>
-    </ul>
-</nav>
-
-
-<div class="container">
- 
-<!-- 🌤️ 雪場天氣與纜車運行狀況分頁 -->
-<div id="weather" class="tab-content">
-    <div class="info-card" style="max-width: 850px; margin: 0 auto;">
-        
-        <!-- 頂部標題 -->
-        <div style="text-align: center; margin-bottom: 16px;">
-            <h2 style="margin: 0 0 6px 0; color: #1e293b; font-size: 1.6em;">❄️ 志賀高原雪場天氣</h2>
-            <p style="margin: 0; color: #e74c3c; font-size: 0.9em; font-weight: bold;">
-                ＊點擊下方雪場面板可連結至雪道地圖
-            </p>
-        </div>
-
-        <!-- 1. 真實時間 & 本日夜滑開放橫幅 -->
-        <div class="weather-status-banner">
-            <div class="banner-time">
-                <span class="year" id="weather-year">----年</span>
-                <span class="datetime" id="weather-update-time">載入時間中...</span>
-            </div>
-            <div class="banner-divider"></div>
-            <div class="banner-night-ski">
-                <div class="night-title">🌙 本日夜滑開放</div>
-                <div class="night-list" id="night-ski-list">載入中...</div>
-            </div>
-        </div>
-
-        <!-- 2. 新增欄框：當日全區纜車運行狀況 (依第一區～第四區分類) -->
-        <div class="lift-status-box">
-            <div class="lift-box-header">
-            <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px;">
-               <span>🚡 當日纜車運行狀況（依 1～4 區分類）</span>
-               <span style="display: inline-block; background: #fef9c3; color: #854d0e; border: 1px solid #fde047; font-size: 0.78em; font-weight: 700; padding: 1px 7px; border-radius: 4px; white-space: nowrap;">地圖編號・纜車點數</span>
-            </div>
-            <a href="https://www.shigakogen-ski.or.jp/lift/index.php" target="_blank" rel="noopener noreferrer" style="flex-shrink: 0;">官網來源 ↗</a>
-        </div>
-            <div class="lift-zones-container" id="lift-zones-container">
-                <div style="text-align: center; color: #64748b; font-size: 0.9em; padding: 10px;">
-                    載入纜車運行資訊中...
-                </div>
-            </div>
-        </div>
-
-        <!-- 3. 原本的 4 個雪場按鈕卡片 (2x2 排列) -->
-        <div class="weather-cards-grid">
-            
-<!-- 1. 第一區：燒額山 -->
-<div class="weather-spot-card card-zone1" onclick="goToTrailMap('area1')">
-    <div class="spot-header">
-        <div class="spot-name">燒額山</div>
-        <div class="spot-zone">(第一區)</div>
-    </div>
-    <div class="spot-metrics">
-        <div class="metric-row">
-            <span class="metric-label">氣溫</span>
-            <span class="metric-val"><span id="w-yakebitai-icon" class="weather-icon">--</span> <span id="w-yakebitai-temp">--°C</span></span>
-        </div>
-        <div class="metric-row">
-            <span class="metric-label">風速</span>
-            <span id="w-yakebitai-wind" class="metric-val">-- m/s</span>
-        </div>
-        <div class="metric-row">
-            <span class="metric-label">積雪</span>
-            <span id="w-yakebitai-snow" class="metric-val snow-highlight">-- cm</span>
-        </div>
-        <div class="metric-row">
-            <span class="metric-label">降雪</span>
-            <span id="w-yakebitai-snowfall" class="metric-val" style="color: #0284c7;">-- cm</span>
-        </div>
-    </div>
-</div>
-
-<!-- 2. 第二區：一之瀨 -->
-<div class="weather-spot-card card-zone2" onclick="goToTrailMap('area2')">
-    <div class="spot-header">
-        <div class="spot-name">一之瀨</div>
-        <div class="spot-zone">(第二區)</div>
-    </div>
-    <div class="spot-metrics">
-        <div class="metric-row">
-            <span class="metric-label">氣溫</span>
-            <span class="metric-val"><span id="w-ichinose-icon" class="weather-icon">--</span> <span id="w-ichinose-temp">--°C</span></span>
-        </div>
-        <div class="metric-row">
-            <span class="metric-label">風速</span>
-            <span id="w-ichinose-wind" class="metric-val">-- m/s</span>
-        </div>
-        <div class="metric-row">
-            <span class="metric-label">積雪</span>
-            <span id="w-ichinose-snow" class="metric-val snow-highlight">-- cm</span>
-        </div>
-        <div class="metric-row">
-            <span class="metric-label">降雪</span>
-            <span id="w-ichinose-snowfall" class="metric-val" style="color: #0284c7;">-- cm</span>
-        </div>
-    </div>
-</div>
-
-<!-- 3. 第三區：蓮池 -->
-<div class="weather-spot-card card-zone3" onclick="goToTrailMap('area3')">
-    <div class="spot-header">
-        <div class="spot-name">蓮池</div>
-        <div class="spot-zone">(第三區)</div>
-    </div>
-    <div class="spot-metrics">
-        <div class="metric-row">
-            <span class="metric-label">氣溫</span>
-            <span class="metric-val"><span id="w-hasuike-icon" class="weather-icon">--</span> <span id="w-hasuike-temp">--°C</span></span>
-        </div>
-        <div class="metric-row">
-            <span class="metric-label">風速</span>
-            <span id="w-hasuike-wind" class="metric-val">-- m/s</span>
-        </div>
-        <div class="metric-row">
-            <span class="metric-label">積雪</span>
-            <span id="w-hasuike-snow" class="metric-val snow-highlight">-- cm</span>
-        </div>
-        <div class="metric-row">
-            <span class="metric-label">降雪</span>
-            <span id="w-hasuike-snowfall" class="metric-val" style="color: #0284c7;">-- cm</span>
-        </div>
-    </div>
-</div>
-
-<!-- 4. 第四區：橫手山 -->
-<div class="weather-spot-card card-zone4" onclick="goToTrailMap('area4')">
-    <div class="spot-header">
-        <div class="spot-name">橫手山</div>
-        <div class="spot-zone">(第四區)</div>
-    </div>
-    <div class="spot-metrics">
-        <div class="metric-row">
-            <span class="metric-label">氣溫</span>
-            <span class="metric-val"><span id="w-yokoteyama-icon" class="weather-icon">--</span> <span id="w-yokoteyama-temp">--°C</span></span>
-        </div>
-        <div class="metric-row">
-            <span class="metric-label">風速</span>
-            <span id="w-yokoteyama-wind" class="metric-val">-- m/s</span>
-        </div>
-        <div class="metric-row">
-            <span class="metric-label">積雪</span>
-            <span id="w-yokoteyama-snow" class="metric-val snow-highlight">-- cm</span>
-        </div>
-        <div class="metric-row">
-            <span class="metric-label">降雪</span>
-            <span id="w-yokoteyama-snowfall" class="metric-val" style="color: #0284c7;">-- cm</span>
-        </div>
-    </div>
-</div>
-<!-- 👇 加在 4 張卡片最下面 -->
-<div style="grid-column: 1 / -1; text-align: center; margin-top: 8px; font-size: 0.85em; color: #64748b;">
-    天氣資料來源：
-    <a href="https://weathernews.jp/ski/area/shigak/" target="_blank" rel="noopener noreferrer" style="color: #0284c7; text-decoration: none; font-weight: bold;">
-        Weathernews 志賀高原エリア ↗
-    </a>
-</div>
-        </div>
-    </div>
-</div>
-
-<style>
-    /* 1. 頂部時間與夜滑橫幅 */
     .weather-status-banner {
         display: flex;
         align-items: center;
@@ -683,7 +152,6 @@
     .night-title { font-size: 0.95em; font-weight: bold; color: #1e3a8a; margin-bottom: 4px; }
     .night-list { font-size: 0.9em; color: #334155; font-weight: 600; line-height: 1.4; }
 
-    /* 2. 新增：纜車運行狀況欄框 */
     .lift-status-box {
         background: #f8fafc;
         border: 2px solid #cbd5e1;
@@ -701,12 +169,14 @@
         border-bottom: 1.5px solid #e2e8f0;
         padding-bottom: 8px;
         margin-bottom: 10px;
+        gap: 8px;
     }
     .lift-box-header a {
         font-size: 0.8em;
         color: #0284c7;
         text-decoration: none;
         font-weight: normal;
+        flex-shrink: 0;
     }
     .lift-zones-container {
         display: flex;
@@ -753,6 +223,7 @@
         color: #334155;
         border-bottom: 1px dashed #f1f5f9;
         padding-bottom: 2px;
+        gap: 8px;
     }
     .lift-line:last-child { border-bottom: none; padding-bottom: 0; }
     .status-badge {
@@ -762,18 +233,16 @@
         border-radius: 4px;
         flex-shrink: 0;
     }
-    .st-run { background: #dcfce7; color: #15803d; }    /* 運行中 */
-    .st-pause { background: #fef9c3; color: #a16207; }  /* 天候暫停 */
-    .st-stop { background: #fee2e2; color: #b91c1c; }   /* 運行休止 */
+    .st-run { background: #dcfce7; color: #15803d; }
+    .st-pause { background: #fef9c3; color: #a16207; }
+    .st-stop { background: #fee2e2; color: #b91c1c; }
 
-    /* 3. 原 4 張雪場按鈕卡片 (2x2) */
     .weather-cards-grid {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
         gap: 18px;
     }
     .weather-spot-card {
-        background: #ffffff;
         border: 2px solid #e2e8f0;
         border-radius: 14px;
         padding: 18px 20px;
@@ -784,9 +253,7 @@
     }
     .weather-spot-card:hover {
         transform: translateY(-4px);
-        border-color: #38bdf8;
-        box-shadow: 0 10px 15px -3px rgba(56, 189, 248, 0.2);
-        background: #f8fafc;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.12);
     }
     .weather-spot-card::after {
         content: "點擊查看雪道圖 ↗";
@@ -797,257 +264,790 @@
         color: #94a3b8;
     }
     .weather-spot-card:hover::after { color: #0284c7; font-weight: bold; }
+
+    .weather-cards-grid .weather-spot-card:nth-child(1) {
+        background: linear-gradient(180deg, #ffffff 0%, #ffffff 45%, #bae6fd 100%);
+        border-color: #7dd3fc;
+    }
+    .weather-cards-grid .weather-spot-card:nth-child(1):hover { border-color: #3498db; }
+
+    .weather-cards-grid .weather-spot-card:nth-child(2) {
+        background: linear-gradient(180deg, #ffffff 0%, #ffffff 45%, #fed7aa 100%);
+        border-color: #fdba74;
+    }
+    .weather-cards-grid .weather-spot-card:nth-child(2):hover { border-color: #e67e22; }
+
+    .weather-cards-grid .weather-spot-card:nth-child(3) {
+        background: linear-gradient(180deg, #ffffff 0%, #ffffff 45%, #bbf7d0 100%);
+        border-color: #86efac;
+    }
+    .weather-cards-grid .weather-spot-card:nth-child(3):hover { border-color: #2ecc71; }
+
+    .weather-cards-grid .weather-spot-card:nth-child(4) {
+        background: linear-gradient(180deg, #ffffff 0%, #ffffff 45%, #e9d5ff 100%);
+        border-color: #d8b4fe;
+    }
+    .weather-cards-grid .weather-spot-card:nth-child(4):hover { border-color: #9b59b6; }
+
     .spot-header { text-align: center; border-bottom: 1.5px dashed #e2e8f0; padding-bottom: 12px; margin-bottom: 14px; }
     .spot-name { font-size: 1.4em; font-weight: 800; color: #0f172a; }
     .spot-zone { font-size: 0.85em; color: #64748b; margin-top: 2px; }
     .spot-metrics { display: flex; flex-direction: column; gap: 12px; padding: 0 10px; }
     .metric-row { display: flex; justify-content: space-between; align-items: center; font-size: 1.05em; }
     .metric-label { color: #475569; font-weight: 600; }
-    .metric-value { font-weight: 700; color: #1e293b; display: flex; align-items: center; gap: 6px; }
+    .metric-val { font-weight: 700; color: #1e293b; display: flex; align-items: center; gap: 6px; }
     .weather-icon { font-size: 1.25em; }
     .snow-highlight { color: #0284c7; font-size: 1.15em; font-weight: 800; }
 
-@media (max-width: 600px) {
-    .weather-status-banner { flex-direction: column; padding: 12px; }
-    .banner-divider { width: 80%; height: 1.5px; }
-    .lift-zone-group { flex-direction: column; gap: 6px; }
-    
-    /* 縮小外層留白，讓雙欄卡片有更充裕的寬度 */
-    #weather .info-card { padding: 16px 10px; }
-    
-    /* 強制手機版維持一排 2 張卡片 */
-    .weather-cards-grid { 
-        grid-template-columns: repeat(2, minmax(0, 1fr)); 
-        gap: 8px; 
+    @media (max-width: 600px) {
+        .weather-status-banner { flex-direction: column; padding: 12px; }
+        .banner-divider { width: 80%; height: 1.5px; }
+        .lift-zone-group { flex-direction: column; gap: 6px; }
+        #weather .info-card { padding: 16px 10px; }
+        .weather-cards-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+        .weather-spot-card { padding: 12px 8px 10px 8px; min-width: 0; }
+        .weather-spot-card::after { content: "雪道圖 ↗"; top: 5px; right: 6px; font-size: 0.62em; }
+        .spot-header { margin-top: 8px; margin-bottom: 8px; padding-bottom: 6px; }
+        .spot-name { font-size: 1.05em; }
+        .spot-zone { font-size: 0.72em; }
+        .spot-metrics { gap: 6px; padding: 0 2px; }
+        .metric-row { font-size: 0.85em; }
+        .weather-icon { font-size: 1em; }
+        .snow-highlight { font-size: 0.95em; }
     }
-    .weather-spot-card { 
-        padding: 12px 8px 10px 8px; 
-        min-width: 0; 
+
+    /* =========================================
+       官網風格：Lift map by area（互動總覽縮圖 + 01~04 區域切換 + 整合版地圖與資訊卡片）
+       ========================================= */
+    .shiga-official-map-box {
+        background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+        border-radius: 12px;
+        padding: 22px 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.05);
     }
-    .weather-spot-card::after { 
-        content: "雪道圖 ↗"; 
-        top: 5px; 
-        right: 6px; 
-        font-size: 0.62em; 
+
+    .official-header {
+        text-align: center;
+        margin-bottom: 14px;
     }
-    .spot-header { margin-top: 8px; margin-bottom: 8px; padding-bottom: 6px; }
-    .spot-name { font-size: 1.05em; }
-    .spot-zone { font-size: 0.72em; }
-    .spot-metrics { gap: 6px; padding: 0 2px; }
-    .metric-row { font-size: 0.85em; }
-    .weather-icon { font-size: 1em; }
-    .snow-highlight { font-size: 0.95em; }
-}
+    .official-header .en-title {
+        font-size: 1.65em;
+        font-weight: 700;
+        color: #0284c7;
+        letter-spacing: 0.5px;
+        margin: 0;
+    }
+    .official-header .jp-sub {
+        font-size: 0.85em;
+        color: #475569;
+        margin-top: 2px;
+    }
+
+    /* 互動總覽輪廓地圖（點擊該區亮起水藍色） */
+    .overview-selector-layout {
+        display: grid;
+        grid-template-columns: 1fr 1.15fr;
+        gap: 20px;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.75);
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 18px;
+    }
+
+    .silhouette-map-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+    }
+
+    .shiga-silhouette-svg {
+        width: 100%;
+        max-width: 360px;
+        height: auto;
+        overflow: visible;
+    }
+
+    .zone-shape {
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    .zone-shape .shape-fill {
+        fill: #cbd5e1;
+        stroke: #94a3b8;
+        stroke-width: 2;
+        transition: all 0.3s ease;
+    }
+    .zone-shape .shape-label {
+        fill: #475569;
+        font-size: 13px;
+        font-weight: 800;
+        pointer-events: none;
+        transition: all 0.3s ease;
+    }
+    .zone-shape:hover .shape-fill {
+        fill: #7dd3fc;
+        stroke: #0284c7;
+    }
+    .zone-shape.active .shape-fill {
+        fill: #0099cc;
+        stroke: #0369a1;
+        stroke-width: 2.5;
+        filter: drop-shadow(0 4px 8px rgba(0, 153, 204, 0.35));
+    }
+    .zone-shape.active .shape-label {
+        fill: #0077b6;
+        font-size: 14px;
+    }
+
+    /* 01 ~ 04 縱向選單 */
+    .area-vertical-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .area-num-btn {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 11px 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        background: transparent;
+    }
+    .area-num-btn:hover {
+        background: rgba(0, 153, 204, 0.08);
+    }
+    .area-num-btn .num {
+        font-size: 1.55em;
+        font-weight: 500;
+        color: #1e293b;
+        line-height: 1;
+        flex-shrink: 0;
+        width: 34px;
+    }
+    .area-num-btn .btn-texts {
+        display: flex;
+        flex-direction: column;
+    }
+    .area-num-btn .label {
+        font-size: 0.95em;
+        font-weight: 700;
+        color: #1e293b;
+        line-height: 1.3;
+    }
+    .area-num-btn .en-label {
+        font-size: 0.75em;
+        color: #64748b;
+        margin-top: 2px;
+    }
+
+    .area-num-btn.active {
+        background: linear-gradient(90deg, #00b4d8 0%, #0077b6 100%);
+        box-shadow: 0 4px 10px rgba(0, 119, 182, 0.22);
+    }
+    .area-num-btn.active .num,
+    .area-num-btn.active .label,
+    .area-num-btn.active .en-label {
+        color: #ffffff;
+    }
+
+    /* 上方雪道地圖 + 整合區域資訊展示區 */
+    .top-trail-gallery {
+        background: #ffffff;
+        border-radius: 10px;
+        padding: 20px;
+        margin-top: 10px;
+    }
+    .top-trail-gallery-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 14px;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    /* 雪道地圖橫向左右滑動軌道 (零間距無殘影) */
+    .gallery-carousel-wrapper {
+        position: relative;
+        width: 100%;
+    }
+
+    .gallery-images {
+        display: flex;
+        flex-direction: row;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        gap: 0;
+        width: 100%;
+        border-radius: 8px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+    .gallery-images::-webkit-scrollbar {
+        display: none;
+    }
+
+    .gallery-slide {
+        flex: 0 0 100%;
+        width: 100%;
+        box-sizing: border-box;
+        scroll-snap-align: start;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .gallery-slide img,
+    .gallery-images img {
+        width: 100%;
+        height: auto;
+        max-height: 560px;
+        box-sizing: border-box;
+        object-fit: contain;
+        border-radius: 8px;
+        border: 1px solid #cbd5e1;
+        background: #f8fafc;
+        display: block;
+    }
+
+    .gallery-nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: none;
+        background: rgba(15, 23, 42, 0.65);
+        color: #ffffff;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.2s;
+    }
+    .gallery-nav-btn:hover {
+        background: rgba(2, 132, 199, 0.9);
+    }
+    .gallery-prev-btn { left: 10px; }
+    .gallery-next-btn { right: 10px; }
+
+    .gallery-dots {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        margin-top: 12px;
+    }
+    .gallery-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: #cbd5e1;
+        cursor: pointer;
+        transition: all 0.25s;
+    }
+    .gallery-dot.active {
+        width: 22px;
+        border-radius: 5px;
+        background: #0284c7;
+    }
+
+    /* 整合版區域資訊與橫向難易度比例條 */
+    .integrated-area-details {
+        margin-top: 20px;
+        padding-top: 18px;
+        border-top: 1.5px solid #e2e8f0;
+    }
+
+    .resort-list-box {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 12px 16px;
+        margin-bottom: 14px;
+    }
+    .resort-list-title {
+        font-size: 0.85em;
+        font-weight: 700;
+        color: #475569;
+        margin-bottom: 8px;
+    }
+    .resort-tags-wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+    .resort-pill {
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        color: #1e293b;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 0.88em;
+        font-weight: 600;
+    }
+
+    .data-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+        gap: 15px;
+        margin-top: 16px;
+    }
+    .data-card {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 8px;
+        text-align: center;
+    }
+    .data-card h4 { margin: 0 0 5px 0; color: #7f8c8d; font-size: 14px; }
+    .data-card p { margin: 0; font-size: 18px; font-weight: bold; color: var(--primary-color); }
+    .highlight-transport {
+        background-color: #fff3cd;
+        border-left: 5px solid #ffc107;
+        padding: 15px;
+        margin: 14px 0;
+        border-radius: 4px;
+        line-height: 1.6;
+    }
+
+    /* 橫向雪道難易度比例長條（一直線 + 色塊上方標註等級） */
+    .difficulty-linear-box {
+        margin-top: 18px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 14px 18px;
+    }
+    .difficulty-linear-title {
+        font-size: 0.9em;
+        font-weight: 700;
+        color: #334155;
+        margin-bottom: 10px;
+    }
+    .diff-labels-row {
+        display: flex;
+        width: 100%;
+        margin-bottom: 6px;
+    }
+    .diff-label-item {
+        text-align: center;
+        font-size: 0.82em;
+        font-weight: 700;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .diff-bar-track {
+        display: flex;
+        width: 100%;
+        height: 14px;
+        border-radius: 999px;
+        overflow: hidden;
+        background: #e2e8f0;
+    }
+    .diff-seg-green { background: #2ecc71; transition: width 0.4s ease; }
+    .diff-seg-red   { background: #e74c3c; transition: width 0.4s ease; }
+    .diff-seg-black { background: #34495e; transition: width 0.4s ease; }
+
+    /* 最下方：該區纜車運行列表（雙欄式） */
+    .bottom-lift-panel {
+        background: #f1f5f9;
+        border: 1px solid #cbd5e1;
+        border-radius: 12px;
+        padding: 20px 24px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.04);
+    }
+    .official-lift-title {
+        font-size: 1em;
+        font-weight: 700;
+        color: #334155;
+        padding-bottom: 12px;
+        margin-bottom: 14px;
+        border-bottom: 1px solid #cbd5e1;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .official-lift-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px 28px;
+    }
+
+    .official-lift-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 7px 0;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 0.92em;
+        gap: 8px;
+    }
+
+    .lift-left-info {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+    }
+
+    .lift-num-square {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 26px;
+        height: 24px;
+        padding: 0 4px;
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        color: #475569;
+        font-weight: 700;
+        font-size: 0.85em;
+        border-radius: 3px;
+        flex-shrink: 0;
+    }
+
+    .lift-pt-tag {
+        background: #fef9c3;
+        color: #854d0e;
+        border: 1px solid #fde047;
+        font-size: 0.75em;
+        font-weight: 700;
+        padding: 0 5px;
+        border-radius: 3px;
+        flex-shrink: 0;
+    }
+
+    .st-box-run { background: #16a34a; color: #fff; padding: 2px 8px; font-size: 0.8em; font-weight: bold; border-radius: 2px; flex-shrink: 0; }
+    .st-box-prep { background: #f97316; color: #fff; padding: 2px 8px; font-size: 0.8em; font-weight: bold; border-radius: 2px; flex-shrink: 0; }
+    .st-box-stop { background: #94a3b8; color: #fff; padding: 2px 8px; font-size: 0.8em; font-weight: bold; border-radius: 2px; flex-shrink: 0; }
+
+    @media (max-width: 768px) {
+        .overview-selector-layout { grid-template-columns: 1fr; gap: 12px; padding: 12px; }
+        .official-lift-grid { grid-template-columns: 1fr; }
+        .bottom-lift-panel { padding: 16px; }
+    }
+
+    /* =========================================
+       點擊放大圖片 (Lightbox / Modal) 完整專用樣式
+       ========================================= */
+    .modal {
+        display: none; 
+        position: fixed;
+        z-index: 9999;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.85);
+        backdrop-filter: blur(3px); 
+    }
+    .modal-content {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        max-width: 90vw;
+        max-height: 90vh;
+        border-radius: 8px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        object-fit: contain;
+    }
+    .close-btn {
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        color: #f1f1f1;
+        font-size: 45px;
+        font-weight: bold;
+        cursor: pointer;
+        z-index: 10000;
+        transition: color 0.3s;
+    }
+    .close-btn:hover { color: #e74c3c; }
+
+    .responsive-img {
+        display: block;
+        width: 100%;
+        max-width: 550px;
+        height: auto;
+        margin: 15px auto 0 auto;
+        border-radius: 8px;
+    }
+    @media (max-width: 768px) {
+        .responsive-img { max-width: 100%; }
+    }
 </style>
+</head>
+<body>
 
-    <div id="flights" class="tab-content">
-                <div style="text-align: center;">
-            <div class="info-card"style="background-color: #c2f3ff;">
-            <h2 style="margin-top:0;"> <a href="https://services.digital.go.jp/zh-cmn-hant/visit-japan-web/" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;">日本入境網站VJW ↗ </a></h2>
-           <p style="font-size: 0.9em; color: #666"> 行動電源攜帶上限2顆 / 出發前填寫VJW，並把 QR Code 截圖保存到手機裡加速通關
-         </p>
-           </div>
-           <div class="info-card"style="background-color: #9ccdd9;">
-           <h2 style="margin-top:0;">日本退稅新制</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-top: 20px;">
-    <!-- 加上 cursor: pointer 讓滑鼠移過去變手指，onclick 觸發放大功能 -->
-    <img src="https://github.com/jjsblue/shiga-images/blob/main/taxrefund_1103.jpg?raw=true" 
-         alt="日本退稅新制" 
-         class="responsive-img"
-         style="cursor: pointer; transition: 0.3s;" 
-         onclick="openModal(this.src)"
-         onmouseover="this.style.opacity='0.8'" 
-         onmouseout="this.style.opacity='1'">
-</div> 
-           </div> 
-           </div>
-      <!--
-        <div class="info-card" style="margin-bottom: 20px; border-left: 5px solid #fb8c00; background-color: #fff8e1;">  
-            <h3 style="margin-top: 0; color: #e65100;">💡 智慧選票功能已啟用</h3>
-            <p style="margin-bottom: 0;"><strong>使用方式：</strong> 點擊下方表格「綠色出發日期」，系統將自動為您找出<strong>停留超過 5 天</strong>且<strong>最便宜</strong>的回程組合！<br>點擊<strong>價格欄位</strong>自動計算天數，再點擊<strong>確認</strong>可連接Google Flight實時價格</p>
+<nav class="main-nav">
+    <ul class="nav-tabs">
+        <li class="nav-item" data-tab="weather" onclick="switchMainTab('weather')">🌤️ 雪場天氣</li>
+        <li class="nav-item" data-tab="trailmap" onclick="switchMainTab('trailmap')">🗺️ 雪道地圖</li>
+        <li class="nav-item" data-tab="tickets" onclick="switchMainTab('tickets')">🎫 雪票購買</li>
+        <li class="nav-item" data-tab="hotels" onclick="switchMainTab('hotels')">🏨 旅館資訊</li>
+        <li class="nav-item" data-tab="transport" onclick="switchMainTab('transport')">🚌 交通資訊</li>
+        <li class="nav-item" data-tab="flights" onclick="switchMainTab('flights')">✈️ 出入境資訊</li>
+    </ul>
+</nav>
+
+<div class="container">
+ 
+<!-- 1. 🌤️ 雪場天氣與纜車運行狀況分頁 -->
+<div id="weather" class="tab-content">
+    <div class="info-card" style="max-width: 850px; margin: 0 auto;">
+        <div style="text-align: center; margin-bottom: 16px;">
+            <h2 style="margin: 0 0 6px 0; color: #1e293b; font-size: 1.6em;">❄️ 志賀高原雪場天氣</h2>
+            <p style="margin: 0; color: #e74c3c; font-size: 0.9em; font-weight: bold;">
+                ＊點擊下方雪場面板可連結至雪道地圖
+            </p>
         </div>
 
-        <div class="info-card">
-            <h2 style="margin-top:0;">📅 台北 - 東京 航班來回總價</h2>
-            <p style="font-size: 0.9em; color: #666; margin-bottom: 15px;">\每周日0時自動參考時價更新價格，表格價格非即時/
-         </p>
-            <div id="matrix-wrapper" style="overflow: auto; max-height: 500px; width: 100%; border-radius: 8px; box-shadow: inset 0 0 10px rgba(0,0,0,0.05);">
-                </div>
-        </div>
-
-        <div class="info-card">
-            <h2>✈️ 航空公司預估票價區間 (非具體日期)</h2>
-            <p>如需選擇特定航空公司，請參考以下平時觀測之價格區間：</p>
-            <le>
-                <tr><th>航空公司</th><th>服務類型</th><th>預估票價 (來回)</th><th>備註</th></tr>
-                <tr><td>中華航空 / 長榮航空</td><td>傳統航空</td><td>NT$ 15,000+</td><td>含行李、餐飲</td></tr>
-                <tr><td>日本航空 (JAL)</td><td>傳統航空</td><td>NT$ 14,775+</td><td>服務口碑極佳</td></tr>
-                <tr><td>星宇航空</td><td>精品航空</td><td>NT$ 16,500+</td><td>硬體設備新穎</td></tr>
-                <tr><td>樂桃 / 酷航 / 捷星</td><td>廉價航空 (LCC)</td><td>NT$ 7,000 - 9,500</td><td>行李與餐飲需另購</td></tr>
-            </le>-->
-        </div>
-    </div>
-
-    <div id="trailmap" class="tab-content">
-        <div class="map-container">
-            <div class="map-title">📍 點擊下方地圖板塊查看詳情</div>
-           <svg style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none;">
-                <!-- 第一區連第二區 (水平線，對齊按鈕垂直置中) -->
-                <line x1="29%" y1="33%" x2="44%" y2="33%" stroke="#7f8c8d" stroke-width="4" stroke-dasharray="8,8" opacity="0.6"/>
-                <text x="30%" y="29%" fill="#7f8c8d" font-size="12" font-weight="bold">雪道/纜車可互通</text>
-                
-                <!-- 第二區連第三區 (斜線，從第二區底部連至第三區左上) -->
-                <line x1="52%" y1="43%" x2="68%" y2="60%" stroke="#7f8c8d" stroke-width="4" stroke-dasharray="8,8" opacity="0.6"/>
-            </svg>
-            <div style="position: absolute; top: 47%; right: 5%; color: #e74c3c; font-size: 12px; font-weight: bold; text-align: center; line-height: 1.4; pointer-events: none; z-index: 10;">
-    ⚠️ 需搭接駁巴士<br>無法滑行
-</div>
-
-            <div class="map-node node-1" data-target="area1">第一區<br><span style="font-size:12px;font-weight:normal;">(奧志賀/燒額山)</span></div>
-            <div class="map-node node-2 active" data-target="area2">第二區<br><span style="font-size:12px;font-weight:normal;">(中央區)</span></div>
-            <div class="map-node node-3" data-target="area3">第三區<br><span style="font-size:12px;font-weight:normal;">(門戶玄關區)</span></div>
-            <div class="map-node node-4" data-target="area4">第四區<br><span style="font-size:12px;font-weight:normal;">(橫手山/熊之湯)</span></div>
-            <div class="map-node node-total" data-target="total">📊 全區總覽</div>
-        </div>
-
-        <div class="dashboard-content">
-            <div class="info-section">
-                <h2 id="area-title">第二區 (中央區：一之瀨、高天原等)</h2>
-                <p id="area-desc">志賀高原的核心地帶，雪場最密集、路線最複雜，包含一之瀨、高天原、東館山等。設施完善，是最熱鬧的區域。</p>
-                <div class="highlight-transport" id="area-transport">
-                    <strong>🚗 交通方式：</strong> 絕佳的滑行樞紐！可直接透過雪道與纜車連通第一區 (北) 與第三區 (門戶)。
-                </div>
-                <div class="data-grid">
-                    <div class="data-card">
-                        <h4>最高海拔</h4>
-                        <p id="data-elevation">2,060m</p>
-                    </div>
-                    <div class="data-card">
-                        <h4>最大斜度</h4>
-                        <p id="data-slope">約 36°</p>
-                    </div>
-                    <div class="data-card">
-                        <h4>最長滑走距離</h4>
-                        <p id="data-distance">多條短中路線</p>
-                    </div>
-                </div>
+        <div class="weather-status-banner">
+            <div class="banner-time">
+                <span class="year" id="weather-year">----年</span>
+                <span class="datetime" id="weather-update-time">載入時間中...</span>
             </div>
-            
-            <div class="chart-section">
-                <h3 style="color: #2c3e50; margin-bottom: 10px;">雪道難易度比例</h3>
-                <div style="width: 100%; max-width: 250px;">
-                    <canvas id="difficultyChart"></canvas>
-                </div>
+            <div class="banner-divider"></div>
+            <div class="banner-night-ski">
+                <div class="night-title">🌙 本日夜滑開放</div>
+                <div class="night-list" id="night-ski-list">載入中...</div>
             </div>
         </div>
-
-        <div class="info-card map-gallery">
-            <h3>🗺️ <span id="gallery-title">第二區</span> 雪道地圖</h3>
-            <div class="gallery-images" id="gallery-container">
+<div class="weather-cards-grid">
+            <div class="weather-spot-card card-zone1" onclick="goToTrailMap('area1')">
+                <div class="spot-header">
+                    <div class="spot-name">燒額山</div>
+                    <div class="spot-zone">(第一區)</div>
+                </div>
+                <div class="spot-metrics">
+                    <div class="metric-row"><span class="metric-label">氣溫</span><span class="metric-val"><span id="w-yakebitai-icon" class="weather-icon">--</span> <span id="w-yakebitai-temp">--°C</span></span></div>
+                    <div class="metric-row"><span class="metric-label">風速</span><span class="metric-val"><span id="w-yakebitai-wind">-- m/s</span></span></div>
+                    <div class="metric-row"><span class="metric-label">積雪</span><span class="metric-val snow-highlight"><span id="w-yakebitai-snow">-- cm</span></span></div>
+                    <div class="metric-row"><span class="metric-label">降雪</span><span class="metric-val" style="color: #0284c7;"><span id="w-yakebitai-snowfall">-- cm</span></span></div>
+                </div>
             </div>
-        </div>
-    </div>
 
-   <div id="hotels" class="tab-content">
-    <div class="info-card" style="margin-bottom: 25px;">
-        <div style="text-align: center;">
-    <h2>🗼 東京住宿資訊</h2>
-    
-    <div class="data-grid" style="margin-top: 15px;">
-        <div class="data-card" style="text-align:center">
-            <strong style="color:var(--secondary-color)">
-                <a href="https://maps.app.goo.gl/khVpJZ55s6QzvxAc8" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;">
-                    SuperHotel上野入谷口 ↗
+            <div class="weather-spot-card card-zone2" onclick="goToTrailMap('area2')">
+                <div class="spot-header">
+                    <div class="spot-name">一之瀨</div>
+                    <div class="spot-zone">(第二區)</div>
+                </div>
+                <div class="spot-metrics">
+                    <div class="metric-row"><span class="metric-label">氣溫</span><span class="metric-val"><span id="w-ichinose-icon" class="weather-icon">--</span> <span id="w-ichinose-temp">--°C</span></span></div>
+                    <div class="metric-row"><span class="metric-label">風速</span><span class="metric-val"><span id="w-ichinose-wind">-- m/s</span></span></div>
+                    <div class="metric-row"><span class="metric-label">積雪</span><span class="metric-val snow-highlight"><span id="w-ichinose-snow">-- cm</span></span></div>
+                    <div class="metric-row"><span class="metric-label">降雪</span><span class="metric-val" style="color: #0284c7;"><span id="w-ichinose-snowfall">-- cm</span></span></div>
+                </div>
+            </div>
+
+            <div class="weather-spot-card card-zone3" onclick="goToTrailMap('area3')">
+                <div class="spot-header">
+                    <div class="spot-name">蓮池</div>
+                    <div class="spot-zone">(第三區)</div>
+                </div>
+                <div class="spot-metrics">
+                    <div class="metric-row"><span class="metric-label">氣溫</span><span class="metric-val"><span id="w-hasuike-icon" class="weather-icon">--</span> <span id="w-hasuike-temp">--°C</span></span></div>
+                    <div class="metric-row"><span class="metric-label">風速</span><span class="metric-val"><span id="w-hasuike-wind">-- m/s</span></span></div>
+                    <div class="metric-row"><span class="metric-label">積雪</span><span class="metric-val snow-highlight"><span id="w-hasuike-snow">-- cm</span></span></div>
+                    <div class="metric-row"><span class="metric-label">降雪</span><span class="metric-val" style="color: #0284c7;"><span id="w-hasuike-snowfall">-- cm</span></span></div>
+                </div>
+            </div>
+
+            <div class="weather-spot-card card-zone4" onclick="goToTrailMap('area4')">
+                <div class="spot-header">
+                    <div class="spot-name">橫手山</div>
+                    <div class="spot-zone">(第四區)</div>
+                </div>
+                <div class="spot-metrics">
+                    <div class="metric-row"><span class="metric-label">氣溫</span><span class="metric-val"><span id="w-yokoteyama-icon" class="weather-icon">--</span> <span id="w-yokoteyama-temp">--°C</span></span></div>
+                    <div class="metric-row"><span class="metric-label">風速</span><span class="metric-val"><span id="w-yokoteyama-wind">-- m/s</span></span></div>
+                    <div class="metric-row"><span class="metric-label">積雪</span><span class="metric-val snow-highlight"><span id="w-yokoteyama-snow">-- cm</span></span></div>
+                    <div class="metric-row"><span class="metric-label">降雪</span><span class="metric-val" style="color: #0284c7;"><span id="w-yokoteyama-snowfall">-- cm</span></span></div>
+                </div>
+            </div>
+
+            <div style="grid-column: 1 / -1; text-align: center; margin-top: 8px; font-size: 0.85em; color: #64748b;">
+                天氣資料來源：
+                <a href="https://weathernews.jp/ski/area/shigak/" target="_blank" rel="noopener noreferrer" style="color: #0284c7; text-decoration: none; font-weight: bold;">
+                    Weathernews 志賀高原エリア ↗
                 </a>
-            </strong><br>スーパーホテルJR上野入谷口</br><br>東京都台東区上野7-9-14</br>
-<br>
-03-3841-9000
-</br>
-            <br>步行至JR上野5分鐘。 </br>
- <br>方案含免費早餐(7:00~9:00)，有多種枕頭可選擇 & 時間限定(17:00~21:00)的免費迎賓飲料。
- </br>
-        </div>
-        
-    </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-top: 20px;">
-    <!-- 加上 cursor: pointer 讓滑鼠移過去變手指，onclick 觸發放大功能 -->
-    <img src="https://github.com/jjsblue/shiga-images/blob/main/SUPERHOTEL%E4%B8%8A%E9%87%8E%E5%85%A5%E8%B0%B7%E5%8F%A3%E5%82%99%E5%93%81.png?raw=true" 
-         alt="東京住宿備品"
-         class="responsive-img"
-         style="cursor: pointer; transition: 0.3s;" 
-         onclick="openModal(this.src)"
-         onmouseover="this.style.opacity='0.8'" 
-         onmouseout="this.style.opacity='1'" 
->
-</div>
-        
-    </div>
-</div>
-    <div class="info-card">
-                <div style="text-align: center;">
-        <h2>❄️ 志賀高原住宿</h2></div>
-       
-        <div class="data-grid" style="margin-top: 15px;">
-            <div class="data-card" style="text-align:center">
-                <strong style="color:var(--secondary-color)">
-                <a href=" https://www.shiga-skyland.com/accommodation/" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;">スカイランドホテル ↗</strong></br></a>
-              <br>〒381-0401
-長野県下高井郡山ノ内町
-志賀高原一の瀬</br>
-<br>
-0269-34-3555
-</br>
-<br>入住時間：下午2:00</br>
-<span>
-退房時間：上午10:00</span><br>
-預約名稱:三浦 (MIURA)
-</br><br> 4泊8食 ５２，８００円 /人</br>
-<span>早餐7:30 晚餐18:00-19:00</span></br>
-                <div style="background-color: #e0f2fe; border: 2px solid #0284c7; border-left: 6px solid #0284c7; border-radius: 10px; padding: 14px 18px; margin: 16px auto; max-width: 600px; text-align: left; box-shadow: 0 2px 6px rgba(2, 132, 199, 0.12);">
-    <h3 style="margin: 0 0 8px 0; color: #0369a1; font-size: 1.15em;">📦 雪板寄送須知：</h3>
-    <p style="margin: 0; color: #1e293b; font-size: 0.95em; line-height: 1.6;">
-        請同時寫上"你的名字"+"三浦"+"1/16宿泊"
-        <br>並請盡量在1/13後送達旅館</br>
-    </p>
-</div>
-<br>▼ 旅館內雪具租借價格參考 ▼
-<br>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-top: 20px;">
-    <!-- 加上 cursor: pointer 讓滑鼠移過去變手指，onclick 觸發放大功能 -->
-    <img src="https://github.com/jjsblue/shiga-images/blob/main/hotel_rental.png?raw=true" 
-         alt="旅館內雪具租用價格" 
-         class="responsive-img"
-         style="cursor: pointer; transition: 0.3s;" 
-         onclick="openModal(this.src)"
-         onmouseover="this.style.opacity='0.8'" 
-         onmouseout="this.style.opacity='1'">
-</div>
-</br>        
-</div>
-        
+            </div>
         </div>
     </div>
 </div>
 
-   <div id="tickets" class="tab-content">
-        <div class="info-card">
-            <div style="text-align: center;">
-                <h2>
-     
-                        🎫 志賀高原全山共通卷 11/1開賣
-                    </a>
-                </h2>
-<div style="background:#e8f4fd; padding:15px; border-radius:8px; margin-bottom:15px; border-left: 5px solid #3498db;">
+<!-- 2. 🗺️ 雪道地圖分頁（互動高亮縮圖 + 整合式地圖與區域資訊 + 雙欄纜車列表） -->
+<div id="trailmap" class="tab-content">
+    <div class="shiga-official-map-box">
+        <div class="official-header">
+        </div>
+
+        <div class="overview-selector-layout">
+            <!-- 左側：志賀高原全區地理相對位置輪廓圖 -->
+            <div class="silhouette-map-wrapper">
+                <svg viewBox="0 0 360 190" class="shiga-silhouette-svg" aria-label="志賀高原分區互動位置圖">
+    <line x1="95" y1="68" x2="145" y2="85" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,4"/>
+    <line x1="175" y1="115" x2="195" y2="145" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,4"/>
+
+    <g class="zone-shape map-node" data-target="area1">
+        <path class="shape-fill" d="M22,38 L38,26 L56,48 L72,22 L92,35 L108,58 L95,82 L75,78 L58,92 L35,76 L18,52 Z"/>
+    </g>
+
+    <g class="zone-shape map-node active" data-target="area2">
+        <path class="shape-fill" d="M122,55 L155,38 L182,52 L175,82 L195,98 L185,124 L152,118 L132,96 L115,82 Z"/>
+    </g>
+
+    <g class="zone-shape map-node" data-target="area3">
+        <path class="shape-fill" d="M188,132 L215,128 L226,152 L212,182 L192,175 L186,152 Z"/>
+    </g>
+
+    <g class="zone-shape map-node" data-target="area4">
+        <path class="shape-fill" d="M298,42 L322,32 L332,58 L318,95 L328,125 L302,148 L278,132 L285,95 L292,65 Z"/>
+    </g>
+</svg>
+                <span style="font-size: 0.75em; color: #64748b; margin-top: 4px;">👆 點擊色塊可切換對應區域（04區需搭接駁車）</span>
+            </div>
+
+            <!-- 右側：01 ~ 04 區域選擇列 -->
+            <div class="area-vertical-list">
+                <div class="area-num-btn map-node" data-target="area1">
+                    <span class="num">01</span>
+                    <div class="btn-texts">
+                        <span class="label">奧志賀・燒額山區域</span>
+                        <span class="en-label">Okushiga / Yakebitai Area</span>
+                    </div>
+                </div>
+                <div class="area-num-btn map-node active" data-target="area2">
+                    <span class="num">02</span>
+                    <div class="btn-texts">
+                        <span class="label">一之瀨・高天原・東館山・西館山・發哺・寺小屋</span>
+                        <span class="en-label">Shiga Kogen Central Area</span>
+                    </div>
+                </div>
+                <div class="area-num-btn map-node" data-target="area3">
+                    <span class="num">03</span>
+                    <div class="btn-texts">
+                        <span class="label">太陽谷・丸池・蓮池・Giant 門戶區</span>
+                        <span class="en-label">Sunvalley / Maruike / Hasuike / Giant Area</span>
+                    </div>
+                </div>
+                <div class="area-num-btn map-node" data-target="area4">
+                    <span class="num">04</span>
+                    <div class="btn-texts">
+                        <span class="label">熊之湯・橫手山・涉峠區域</span>
+                        <span class="en-label">Kumanoyu / Yokoteyama / Shibutoge Area</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 整合區塊：02 中央區標題 + 左右滑動雪道地圖 + 該區雪場清單 + 交通/數據 + 橫向難易度條 -->
+        <div class="top-trail-gallery">
+            <div class="top-trail-gallery-header" style="border-bottom: 1.5px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 14px;">
+    <div style="display: flex; align-items: center; gap: 14px; text-align: left;">
+        <span id="area-big-num" style="font-size: 2.3em; font-weight: 300; color: #94a3b8; line-height: 1; flex-shrink: 0;">02</span>
+        <div style="text-align: left;">
+            <h3 id="area-title" style="margin: 0; font-size: 1.25em; color: #0f172a;">中央區</h3>
+            <span id="area-en-sub" style="font-size: 0.82em; color: #64748b; font-weight: 600;">Shiga Kogen Central Area</span>
+        </div>
+    </div>
+    <span style="font-size: 0.82em; color: #0284c7; font-weight: bold;">🔍 點擊放大</span>
+</div>
+
+            <!-- 左右滑動雪道地圖 -->
+            <div class="gallery-carousel-wrapper">
+                <button type="button" class="gallery-nav-btn gallery-prev-btn" id="gallery-prev" onclick="scrollGallery(-1)" aria-label="上一張">‹</button>
+                <div class="gallery-images" id="gallery-container"></div>
+                <button type="button" class="gallery-nav-btn gallery-next-btn" id="gallery-next" onclick="scrollGallery(1)" aria-label="下一張">›</button>
+            </div>
+            <div class="gallery-dots" id="gallery-dots"></div>
+
+           <!-- 併入的區域資訊區 -->
+<div class="integrated-area-details">
+    <!-- 1. 原本「該區包含雪場」的位置，改放「該區纜車資訊」 -->
+    <div class="bottom-lift-panel" style="margin-bottom: 16px; padding: 16px 18px; box-shadow: none;">
+        <div class="official-lift-title">
+            <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px;">
+                <span>🚡 該區纜車資訊（左側方框為地圖編號）</span>
+                <span style="display: inline-block; background: #fef9c3; color: #854d0e; border: 1px solid #fde047; font-size: 0.78em; font-weight: 700; padding: 1px 6px; border-radius: 4px;">回數券點數</span>
+            </div>
+            <a href="https://www.shigakogen-ski.or.jp/lift/index.php" target="_blank" rel="noopener noreferrer" style="font-size: 0.85em; color: #0284c7; text-decoration: none; font-weight: normal; flex-shrink: 0;">
+                官網來源 ↗
+            </a>
+        </div>
+        <div class="official-lift-grid" id="area-specific-lifts">
+            <div style="color: #64748b; font-size: 0.9em;">載入該區纜車運行狀態中...</div>
+        </div>
+    </div>
+
+    <!-- 2. 交通提醒 -->
+    <div class="highlight-transport" id="area-transport">
+        <strong>🚗 交通方式：</strong> 絕佳的滑行樞紐！可直接透過雪道與纜車連通第一區 (北) 與第三區 (門戶)。
+    </div>
+
+    <!-- 3. 三項數據卡片 -->
+    <div class="data-grid">
+        <div class="data-card">
+            <h4>最高海拔</h4>
+            <p id="data-elevation">2,060m</p>
+        </div>
+        <div class="data-card">
+            <h4>最大斜度</h4>
+            <p id="data-slope">約 36°</p>
+        </div>
+        <div class="data-card">
+            <h4>最長滑走距離</h4>
+            <p id="data-distance">依路線變換</p>
+        </div>
+    </div>
+
+    <!-- 4. 橫向一直線雪道難易度比例條 -->
+    <div class="difficulty-linear-box">
+        <div class="difficulty-linear-title">📊 雪道難易度比例</div>
+        <div class="diff-labels-row" id="diff-labels-row"></div>
+        <div class="diff-bar-track" id="diff-bar-track"></div>
+    </div>
+</div>
+        </div> 
+    </div> 
+</div>
+  
+<!-- 3. 🎫 雪票購買分頁 -->
+<div id="tickets" class="tab-content">
+    <div class="info-card">
+        <div style="text-align: center;">
+            <h2>🎫 志賀高原全山共通卷 11/1開賣</h2>
+            <div style="background:#e8f4fd; padding:15px; border-radius:8px; margin-bottom:15px; border-left: 5px solid #3498db;">
                 <span style="font-size: 0.85em; color: #666;"> 志賀26-27全山雪票購買說明 (SKIOSK為自助售票機) </span><br>  
                 <span style="font-size: 0.85em; color: #666;">（註：如不會離開中央區雪場，全山券並不划算，可參考下方中央雪券）</span>
                 
-                <!-- 票券購買管道按鈕區塊 -->
                 <div class="ticket-purchase-section" style="max-width: 900px; margin: 25px auto 30px auto; padding: 0 10px;">
-                    <!-- 第一區塊：日數券 (QR碼/窗口・SKIOSK対応) -->
                     <div style="text-align: center; margin-bottom: 25px;">
                         <h3 style="margin: 0 0 8px 0; font-size: 1.1em; font-weight: bold; line-height: 1.5;">
                             <span style="color: #0099cc;">日数券</span>
-                            <span style="color: #0099cc; font-size: 0.95em;">（QR碼 / 窗口・自助機台對應））</span>
+                            <span style="color: #0099cc; font-size: 0.95em;">（QR碼 / 窗口・自助機台對應）</span>
                             <span style="color: #888888; font-size: 0.85em; font-weight: normal; margin-left: 5px;">Multi-Day Pass</span>
                         </h3>
                         <p style="margin: 0 0 15px 0; font-size: 0.88em; color: #333; line-height: 1.6;">
@@ -1076,11 +1076,9 @@
                         </div>
                     </div>
 
-                    <!-- 第二區塊：日數券 (電子チケット/窓口対応) -->
                     <div style="text-align: center; margin-bottom: 25px;">
                         <h3 style="margin: 0 0 8px 0; font-size: 1.1em; font-weight: bold; line-height: 1.5;">
                             <span style="color: #0099cc;">日数券（電子票券 / 窗口對應）</span>
-                            <span style="color: #0099cc; font-size: 0.95em;"></span>
                             <span style="color: #888888; font-size: 0.85em; font-weight: normal; margin-left: 5px;">Multi-Day Pass</span>
                         </h3>
                         <p style="margin: 0 0 15px 0; font-size: 0.88em; color: #333; line-height: 1.6;">
@@ -1097,34 +1095,30 @@
                     </div>
                 </div>
 
-                <!-- 說明圖片（全山券） -->
-<div style="display: flex; justify-content: center; margin-top: 20px;">
-    <img src="https://github.com/jjsblue/shiga-images/blob/main/26-27shiga_rift.png?raw=true" 
-         alt="26-27志賀全山券價格" 
-         class="responsive-img"
-         style="cursor: pointer; transition: 0.3s;" 
-         onclick="openModal(this.src)"
-         onmouseover="this.style.opacity='0.8'" 
-         onmouseout="this.style.opacity='1'">
-</div>
-</div>
-<hr style="border: 0; height: 1px; background: #eee; margin: 35px 0;">
-                <!-- 中央區雪券區塊 -->
-                <h2>
+                <div style="display: flex; justify-content: center; margin-top: 20px;">
+                    <img src="https://github.com/jjsblue/shiga-images/blob/main/26-27shiga_rift.png?raw=true" 
+                         alt="26-27志賀全山券價格" 
+                         class="responsive-img"
+                         style="cursor: pointer; transition: 0.3s;" 
+                         onclick="openModal(this.src)"
+                         onmouseover="this.style.opacity='0.8'" 
+                         onmouseout="this.style.opacity='1'">
+                </div>
+            </div>
 
-                        🎫 志賀高原中央區雪券
-                    </a>
-                </h2>
-<div style="background:#e8f4fd; padding:15px; border-radius:8px; margin-bottom:15px; border-left: 5px solid #3498db;">
+            <hr style="border: 0; height: 1px; background: #eee; margin: 35px 0;">
+
+            <h2>🎫 志賀高原中央區雪券</h2>
+            <div style="background:#e8f4fd; padding:15px; border-radius:8px; margin-bottom:15px; border-left: 5px solid #3498db;">
                 <span style="font-size: 0.85em; color: #666;">（註：如果預計坐很少趟纜車，可以當天再買點數券）</span>  
-                <div style="display: flex; justify-content: center;">
-                            <a href="https://jp.wamazing.com/snow/resorts/shiga-kogen-chuo/partner_ec/items?utm_medium=referral&utm_source=shiga-kogen-chuo&utm_campaign=ec" 
-                            target="_blank" rel="noopener noreferrer" 
-                               style="width: 100%; max-width: 440px; padding: 12px 15px; background: linear-gradient(90deg, #0096c7 0%, #0077b6 100%); color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: bold; font-size: 0.9em; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1); transition: 0.2s;"
-                               onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">
-                                【QR碼】志賀高原中央地區限定1日券 ↗
-                            </a>
-                        </div>
+                <div style="display: flex; justify-content: center; margin-top: 12px;">
+                    <a href="https://jp.wamazing.com/snow/resorts/shiga-kogen-chuo/partner_ec/items?utm_medium=referral&utm_source=shiga-kogen-chuo&utm_campaign=ec" 
+                       target="_blank" rel="noopener noreferrer" 
+                       style="width: 100%; max-width: 440px; padding: 12px 15px; background: linear-gradient(90deg, #0096c7 0%, #0077b6 100%); color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: bold; font-size: 0.9em; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1); transition: 0.2s;"
+                       onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">
+                        【QR碼】志賀高原中央地區限定1日券 ↗
+                    </a>
+                </div>
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-top: 20px;">
                     <img src="https://github.com/jjsblue/shiga-images/blob/main/center_ticket_27.jpg?raw=true" 
                          alt="26-27志賀中央區價格"
@@ -1132,25 +1126,88 @@
                          style="cursor: pointer; transition: 0.3s;" 
                          onclick="openModal(this.src)"
                          onmouseover="this.style.opacity='0.8'" 
-                         onmouseout="this.style.opacity='1'"
->
+                         onmouseout="this.style.opacity='1'">
+                </div>
+            </div>            
+        </div>
+    </div>
 </div>
-                </div>            
+
+<!-- 4. 🏨 旅館資訊分頁 -->
+<div id="hotels" class="tab-content">
+    <div class="info-card" style="margin-bottom: 25px;">
+        <div style="text-align: center;">
+            <h2>🗼 東京住宿資訊</h2>
+            <div class="data-grid" style="margin-top: 15px;">
+                <div class="data-card" style="text-align:center">
+                    <strong style="color:var(--secondary-color)">
+                        <a href="https://maps.app.goo.gl/khVpJZ55s6QzvxAc8" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;">
+                            SuperHotel上野入谷口 ↗
+                        </a>
+                    </strong><br>スーパーホテルJR上野入谷口<br><br>東京都台東区上野7-9-14<br><br>
+                    03-3841-9000<br><br>
+                    步行至JR上野5分鐘。<br><br>
+                    方案含免費早餐(7:00~9:00)，有多種枕頭可選擇 & 時間限定(17:00~21:00)的免費迎賓飲料。
+                </div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-top: 20px;">
+                <img src="https://github.com/jjsblue/shiga-images/blob/main/SUPERHOTEL%E4%B8%8A%E9%87%8E%E5%85%A5%E8%B0%B7%E5%8F%A3%E5%82%99%E5%93%81.png?raw=true" 
+                     alt="東京住宿備品"
+                     class="responsive-img"
+                     style="cursor: pointer; transition: 0.3s;" 
+                     onclick="openModal(this.src)"
+                     onmouseover="this.style.opacity='0.8'" 
+                     onmouseout="this.style.opacity='1'">
             </div>
         </div>
     </div>
 
+    <div class="info-card">
+        <div style="text-align: center;">
+            <h2>❄️ 志賀高原住宿</h2>
+        </div>
+        <div class="data-grid" style="margin-top: 15px;">
+            <div class="data-card" style="text-align:center">
+                <strong style="color:var(--secondary-color)">
+                    <a href="https://www.shiga-skyland.com/accommodation/" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;">スカイランドホテル ↗</a>
+                </strong><br><br>
+                〒381-0401 長野県下高井郡山ノ内町 志賀高原一の瀬<br><br>
+                0269-34-3555<br><br>
+                入住時間：下午2:00<br>
+                <span>退房時間：上午10:00</span><br>
+                預約名稱:三浦 (MIURA)<br><br>
+                4泊8食 ５２，８００円 /人<br>
+                <span>早餐7:30 晚餐18:00-19:00</span><br>
+                <div style="background-color: #e0f2fe; border: 2px solid #0284c7; border-left: 6px solid #0284c7; border-radius: 10px; padding: 14px 18px; margin: 16px auto; max-width: 600px; text-align: left; box-shadow: 0 2px 6px rgba(2, 132, 199, 0.12);">
+                    <h3 style="margin: 0 0 8px 0; color: #0369a1; font-size: 1.15em;">📦 雪板寄送須知：</h3>
+                    <p style="margin: 0; color: #1e293b; font-size: 0.95em; line-height: 1.6;">
+                        請同時寫上"你的名字"+"三浦"+"1/16宿泊"<br>
+                        並請盡量在1/13後送達旅館
+                    </p>
+                </div>
+                <br>▼ 旅館內雪具租借價格參考 ▼<br>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-top: 20px;">
+                    <img src="https://github.com/jjsblue/shiga-images/blob/main/hotel_rental.png?raw=true" 
+                         alt="旅館內雪具租用價格" 
+                         class="responsive-img"
+                         style="cursor: pointer; transition: 0.3s;" 
+                         onclick="openModal(this.src)"
+                         onmouseover="this.style.opacity='0.8'" 
+                         onmouseout="this.style.opacity='1'">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
+<!-- 5. 🚌 交通資訊分頁 -->
 <div id="transport" class="tab-content">
-    
-    <!-- 第一張卡片：聯外交通（寬度鎖定 850px 置中，對齊雪票頁第一張卡片） -->
     <div class="info-card" style="max-width: 850px; margin: 0 auto 25px auto;">
         <div style="text-align: center; margin-bottom: 15px;">
             <h2 style="margin-bottom: 5px;">🚌 聯外交通</h2>
             <span style="font-size: 0.85em; color: #666;">（點擊時刻表圖片可放大檢視）</span>
         </div>
 
-        <!-- 區塊 1：北陸新幹線 -->
         <div style="background:#e8f4fd; padding:15px; border-radius:8px; margin-bottom:18px; border-left: 5px solid #3498db; text-align: left; line-height: 1.6;">
             <strong><a href="https://timetables.jreast.co.jp/#content4" target="_blank" rel="noopener noreferrer">北陸新幹線 ↗</a>（東京/上野 ↔ 長野站）：</strong>
             搭乘「北陸新幹線」前往長野站，單程費用約為 8,000 至 9,000 日圓。
@@ -1163,7 +1220,6 @@
                  onmouseout="this.style.opacity='1'">
         </div>
 
-        <!-- 區塊 2：長電特快巴士 -->
         <div style="background:#e8f4fd; padding:15px; border-radius:8px; border-left: 5px solid #3498db; text-align: left; line-height: 1.6;">
             <strong><a href="https://www.shigakogen.gr.jp/manage/wp-content/uploads/2026/11/26-27-EXP_Timetables.jpg" target="_blank" rel="noopener noreferrer">長野站 ↔ 志賀高原 ↗</a>：</strong>
             搭乘「長電雪猴/志賀高原特快巴士」，週末及國定假日車上全面實施「無現金支付」（可刷信用卡、交通IC卡、PayPay等）；若要付現，須提前至長野站東口1樓長電巴士售票處「あるよ(Aruyo)」購買紙本車票。
@@ -1177,28 +1233,30 @@
         </div>
     </div>
 
-    <!-- 第二張卡片：區內接駁車時刻表（寬度鎖定 850px 置中，對齊雪票頁第二張卡片） -->
     <div class="info-card" style="max-width: 850px; margin: 0 auto;">
         <div style="text-align: center; margin-bottom: 15px;">
             <h2>🚌 區內接駁車時刻表 (Shuttle Bus)</h2>
         </div>
 
         <div style="background:#fef9e7; padding:15px; border-radius:8px; border-left: 5px solid #f1c40f; text-align: left; line-height: 1.6;">
-            完全免費、免出示雪票，在時刻表黃底時段內的接駁巴士對所有遊客免費開放。<br><br>
+            完全免費、免出示雪票，在時刻表<span style="border: 1.5px solid #1e5696; padding: 1px 6px; border-radius: 4px; color: #1e5696; font-weight: bold;">藍色框區塊</span> 的接駁巴士對所有遊客免費開放。<br><br>
             ⚠️ <strong>注意：</strong> 雪場旅館來回橫手山/熊之湯 (第四區) 都必須搭接駁巴士在「山の駅」轉車，請務必留意轉乘時間以免回不了飯店！
         </div>
 
         <div style="margin-top: 15px; text-align: left; background: #f4f7f6; padding: 15px; border-radius: 8px; border-left: 5px solid #f06d06;">
             <p style="margin: 0 0 10px 0; color: #333; font-size: 0.95em; line-height: 1.6;">
                 💡 <strong>搭乘小撇步：</strong><br>
-                時刻表中的 <span style="background: #fff59d; padding: 2px 6px; border-radius: 4px; color: #333;">黃色底色區塊</span> 為免費接駁區間時間。<br>
-                若是從山下「湯田中站」往返，或是搭乘「白色底色」區間，一定要記得抽取整理券並支付車資（例如：湯田中 ➔ 奧志賀高原 單程 ¥1,100）。
+                時刻表中的 <span style="border: 1.5px solid #1e5696; padding: 1px 6px; border-radius: 4px; color: #1e5696; font-weight: bold;">藍色框區塊</span> 為免費接駁時間。<br>
+                若是從山下「湯田中站」往返，或是搭乘「藍色框以外」區間，一定要記得抽取整理券並支付車資（例如：湯田中 ➔ 奧志賀高原 單程 ¥1,100）。
             </p>
-            <a href="https://okushigakogen.com/assets/pdf/shuttle_bus.pdf" target="_blank" rel="noopener noreferrer" style="display: inline-block; background: #f06d06; color: #fff; padding: 8px 16px; text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 0.9em; margin-top: 5px;">
+            <!-- 已隱藏原本的 PDF 按鈕與 iframe 預覽
+            <a href="https://www.shigakogen.gr.jp/manage/wp-content/uploads/2026/10/26-27-Winter-Bus-Timetable_to.pdf" target="_blank" rel="noopener noreferrer" style="display: inline-block; background: #f06d06; color: #fff; padding: 8px 16px; text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 0.9em; margin-top: 5px;">
                 📱 點此全螢幕開啟 / 下載官方 PDF
             </a>
+            -->
         </div>
 
+        <!-- 已隱藏原本的 PDF 預覽視窗
         <div style="margin-top: 20px; border-radius: 8px; overflow: hidden; border: 1px solid #ddd; height: 60vh; min-height: 500px; position: relative;">
             <iframe
                 src="./pdf-viewer.html"
@@ -1209,493 +1267,141 @@
                 loading="lazy">
             </iframe>
         </div>
+        -->
+
+        <!-- 改用兩張時刻表圖片（支援點擊放大） -->
+        <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 20px;">
+            <img src="https://github.com/jjsblue/shiga-images/blob/main/26-27-Winter-Bus-Timetable_to.jpg?raw=true" 
+                 alt="26-27 志賀高原接駁巴士時刻表（往志賀高原上山）" 
+                 class="responsive-img"
+                 style="width: 100%; height: auto; border-radius: 8px; border: 1px solid #ddd; cursor: pointer; transition: 0.3s;" 
+                 onclick="openModal(this.src)"
+                 onmouseover="this.style.opacity='0.85'" 
+                 onmouseout="this.style.opacity='1'">
+
+            <img src="https://github.com/jjsblue/shiga-images/blob/main/26-27-Winter-Bus-Timetable_from.jpg?raw=true" 
+                 alt="26-27 志賀高原接駁巴士時刻表（往湯田中下山）" 
+                 class="responsive-img"
+                 style="width: 100%; height: auto; border-radius: 8px; border: 1px solid #ddd; cursor: pointer; transition: 0.3s;" 
+                 onclick="openModal(this.src)"
+                 onmouseover="this.style.opacity='0.85'" 
+                 onmouseout="this.style.opacity='1'">
+        </div>
     </div>
+</div>
+
+<!-- 6. ✈️ 出入境資訊分頁 -->
+<div id="flights" class="tab-content">
+    <div style="text-align: center;">
+        <div class="info-card" style="background-color: #c2f3ff;">
+            <h2 style="margin-top:0;"><a href="https://services.digital.go.jp/zh-cmn-hant/visit-japan-web/" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;">日本入境網站VJW ↗</a></h2>
+            <p style="font-size: 0.9em; color: #666">行動電源攜帶上限2顆 / 出發前填寫VJW，並把 QR Code 截圖保存到手機裡加速通關</p>
+        </div>
+        <div class="info-card" style="background-color: #9ccdd9;">
+            <h2 style="margin-top:0;">日本退稅新制</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-top: 20px;">
+                <img src="https://github.com/jjsblue/shiga-images/blob/main/taxrefund_1103.jpg?raw=true" 
+                     alt="日本退稅新制" 
+                     class="responsive-img"
+                     style="cursor: pointer; transition: 0.3s;" 
+                     onclick="openModal(this.src)"
+                     onmouseover="this.style.opacity='0.8'" 
+                     onmouseout="this.style.opacity='1'">
+            </div> 
+        </div> 
+    </div>
+</div>
 
 </div>
 
 <script>
 // ==========================================
-    // 1. Tab 切換功能（支援網址 Hash 與分享）
-    // ==========================================
-const VALID_TABS = ['weather', 'flights', 'trailmap', 'hotels', 'tickets', 'transport'];
-    const DEFAULT_TAB = 'weather'; // 預設首頁分頁
-
-    function switchMainTab(tabId, updateHash = true) {
-        if (!VALID_TABS.includes(tabId)) {
-            tabId = DEFAULT_TAB;
-        }
-
-        const nav = document.querySelector('.main-nav');
-        const isMobile = window.innerWidth <= 768;
-
-        // 手機版邏輯：若是主動點擊(updateHash=true)、選單目前為收合狀態，且點擊的是「當前已啟用」的頁籤 -> 展開全部選單
-        if (isMobile && updateHash && nav && !nav.classList.contains('nav-expanded')) {
-            const currentActive = document.querySelector(`.nav-item[data-tab="${tabId}"].active`);
-            if (currentActive) {
-                nav.classList.add('nav-expanded');
-                return;
-            }
-        }
-
-        // 1. 切換分頁內容顯示
-        document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-        const targetContent = document.getElementById(tabId);
-        if (targetContent) {
-            targetContent.classList.add('active');
-        }
-
-        // 2. 切換上方按鈕 active 樣式
-        document.querySelectorAll('.nav-item').forEach(item => {
-            if (item.getAttribute('data-tab') === tabId) {
-                item.classList.add('active');
-            } else {
-                item.classList.remove('active');
-            }
-        });
-
-        // 3. 選完分頁後，自動收合手機版選單
-        if (nav) {
-            nav.classList.remove('nav-expanded');
-        }
-
-        // 4. 更新網址列 Hash（不引起畫面重跳）
-        if (updateHash) {
-            history.replaceState(null, '', `#${tabId}`);
-        }
-    }
-
-    // 手機版：點擊頂部藍綠色區域空白處可切換展開/收合；點擊頁面其他處則自動收合
-    document.addEventListener('click', function(e) {
-        const nav = document.querySelector('.main-nav');
-        if (!nav || window.innerWidth > 768) return;
-
-        if (nav.contains(e.target)) {
-            if (!e.target.closest('.nav-item')) {
-                nav.classList.toggle('nav-expanded');
-            }
-        } else {
-            nav.classList.remove('nav-expanded');
-        }
-    });
-
-    function initTabFromHash() {
-        const hash = window.location.hash.replace('#', '');
-        switchMainTab(hash || DEFAULT_TAB, false);
-    }
-
-    // 網頁初次載入時根據網址 Hash 開啟對應分頁
-    window.addEventListener('DOMContentLoaded', initTabFromHash);
-
-    // 點擊瀏覽器上一頁/下一頁時同步切換分頁
-    window.addEventListener('popstate', () => {
-        const hash = window.location.hash.replace('#', '');
-        switchMainTab(hash || DEFAULT_TAB, false);
-    });
+// 1. Tab 切換功能（支援網址 Hash 與手機展開/收合）
 // ==========================================
-    // 2. 機票矩陣生成與智慧搜尋 (先顯示資訊，再確認跳轉)
-    // ==========================================
-    document.addEventListener("DOMContentLoaded", function() {
-        const matrixWrapper = document.getElementById('matrix-wrapper');
-        if(!matrixWrapper) return;
-        
-        // 讀取真實資料 (由 GitHub Actions 產生)
-        fetch('data.json')
-            .then(response => {
-                if (!response.ok) return {}; 
-                return response.json();
-            })
-            .then(realPrices => {
-                buildMatrix(realPrices);
-            })
-            .catch(error => {
-                buildMatrix({}); 
-            });
+const VALID_TABS = ['weather', 'flights', 'trailmap', 'hotels', 'tickets', 'transport'];
+const DEFAULT_TAB = 'weather';
 
-        function buildMatrix(priceData) {
-            // ==========================================
-            // 1. 動態分析 API 真實數據，提取智慧錨點
-            // ==========================================
-            let realValues = Object.values(priceData).filter(p => typeof p === 'number');
-            let minRealPrice = 6900;  // 預設安全底價
-            let maxRealPrice = 11000; // 預設安全天花板
-
-            // 如果 API 有抓到真實數據，就更新天花板與地板
-            if (realValues.length > 0) {
-                minRealPrice = Math.min(...realValues);
-                maxRealPrice = Math.max(...realValues);
-            }
-
-            // 動態底價：以真實最低價為基準，扣除些微擾動值，確保推算出的低價能與真實相符
-            let dynamicBase = minRealPrice > 200 ? minRealPrice - 150 : 6900;
-            
-            // 動態漲幅倍率：計算真實價格的「總跨度」，對比預期差價(約3800)來放大或縮小波動
-            let priceDiff = maxRealPrice - minRealPrice;
-            let scaleMultiplier = priceDiff > 0 ? (priceDiff / 3800) : 1; 
-
-            // ==========================================
-            // 2. 演算法補全：以動態錨點為基礎進行推算
-            // ==========================================
-            function calculateDynamicPrice(d, r) {
-                let base = dynamicBase;
-
-                // A. 出發日期的「季節性/檔期」波動 (乘上倍率，跟著真實高低價縮放)
-                if (d <= 5) base += 800 * scaleMultiplier;  
-                else if (d >= 6 && d <= 14) base += 0;    
-                else if (d >= 15 && d <= 20) base += 1100 * scaleMultiplier; 
-                else if (d >= 21) base += 2300 * scaleMultiplier; 
-
-                // B. 出發日「星期幾」效應
-                let depDay = d % 7;
-                if (depDay === 2) base += 1000 * scaleMultiplier; 
-                else if (depDay === 1 || depDay === 3) base += 300 * scaleMultiplier;
-
-                // C. 回程日「星期幾」效應
-                let retDay = r % 7;
-                if (retDay === 3 || retDay === 4) base += 800 * scaleMultiplier;  
-                else if (retDay === 1 || retDay === 2) base += 400 * scaleMultiplier;
-
-                // D. 天數懲罰 (過短或過長)
-                let duration = r - d;
-                if (duration < 5) base += (5 - duration) * 300 * scaleMultiplier;  
-                else if (duration > 10) base += (duration - 10) * 150 * scaleMultiplier; 
-
-                // E. 隨機擾動與尾數美化
-                let drift = Math.floor(Math.sin(d * 7 + r * 3) * 80 * scaleMultiplier);
-                let finalPrice = base + drift;
-
-                finalPrice = Math.floor(finalPrice / 10) * 10;
-                let magicTail = (d + r) % 3;
-                if (magicTail === 0) finalPrice += 4;
-                else if (magicTail === 1) finalPrice += 6;
-                else finalPrice += 9;
-
-                return finalPrice;
-            }
-
-            // // ==========================================
-            // 3. 繪製矩陣表格 (去程在上、回程在右)
-            // ==========================================
-            let tableHtml = '<table class="flight-matrix" id="mainMatrix">';
-            
-            // 準備星期推算工具
-            const weekDays = ['日', '一', '二', '三', '四', '五', '六'];
-            function getLabelWithWeek(dayIndex) {
-                let m = dayIndex > 31 ? 2 : 1; 
-                let d = dayIndex > 31 ? dayIndex - 31 : dayIndex;
-                let dateObj = new Date(2027, m - 1, d); 
-                let wd = weekDays[dateObj.getDay()];
-                return `${m}/${d.toString().padStart(2, '0')}(${wd})`;
-            }
-
-            // --- 繪製表頭 (Top Row)：去程日期 (1 ~ 31) ---
-            tableHtml += '<thead><tr>';
-            for(let d = 1; d <= 31; d++) { 
-                // 綠色底色，並鎖定在頂部
-                tableHtml += `<th class="dep-date-header" onclick="autoFindBest(${d})" 
-                                  style="background-color: #4ab07d; color: white; cursor: pointer; position: sticky; top: 0; z-index: 2;">
-                                  ${getLabelWithWeek(d)}
-                              </th>`;
-            }
-            // 表頭最右上角的角落標籤 (深色底色，同時鎖定頂部與右側)
-            tableHtml += `<th class="sticky-corner" 
-                              style="background-color: #474747; color: white; position: sticky; top: 0; right: 0; z-index: 10; min-width: 80px;">
-                              回程 &darr;
-                          </th>`;
-            tableHtml += '</tr></thead><tbody>';
-
-            // --- 繪製表格內容 (Rows)：回程日期 (3 ~ 36) ---
-            for(let r = 3; r <= 36; r++) {
-                tableHtml += '<tr>';
-                let retKey = r > 31 ? `2/${(r-31).toString().padStart(2, '0')}` : `1/${r.toString().padStart(2, '0')}`;
-                
-                // 內層迴圈：對應每天的出發日期
-                for(let d = 1; d <= 31; d++) {
-                    let depKey = `1/${d.toString().padStart(2, '0')}`;
-                    let key = `${depKey}-${retKey}`; 
-                    let duration = r - d;
-                    
-                    if (r <= d) {
-                        // 邏輯不合理 (回程日 <= 出發日) 的格子反灰
-                        tableHtml += `<td style="background:#f5f5f5; color:#ddd; cursor:default; text-align:center;">-</td>`;
-                    } else {
-                        let isRealData = priceData.hasOwnProperty(key);
-                        let price = isRealData ? priceData[key] : calculateDynamicPrice(d, r);
-                        
-                        let cellClass = "price-cell";
-                        if (price <= minRealPrice + 500) cellClass += " low-price";
-                        else if (price >= maxRealPrice - 800) cellClass += " expensive-price";
-
-                        let style = isRealData ? "font-weight:900; color:#d84315;" : "";
-                        let prefix = isRealData ? "★" : ""; 
-
-                        tableHtml += `<td class="${cellClass}" id="cell-${d}-${r}" style="${style}" 
-                                      data-price="${price}" data-duration="${duration}" 
-                                      onclick="checkAndOpen(${d}, ${r}, ${price})">
-                                      ${prefix}$${price.toLocaleString()}
-                                      </td>`;
-                    }
-                }
-                
-                // --- 每一列的【最右側】加上回程日期的標籤 ---
-                // 深色底色，並使用 position: sticky 確保向右滑動時標籤不會消失
-                tableHtml += `<td class="ret-date-col" 
-                                  style="background-color: #474747; color: white; font-weight: bold; text-align: center; position: sticky; right: 0; z-index: 1; border-left: 2px solid #222;">
-                                  ${getLabelWithWeek(r)}
-                              </td>`;
-                
-                tableHtml += '</tr>';
-            }
-            tableHtml += '</tbody></table>';
-            matrixWrapper.innerHTML = tableHtml;
-        }
-    });
-
-    // 智慧選票功能
-    window.autoFindBest = function(depDay) {
-        document.querySelectorAll('.best-recommend').forEach(el => el.classList.remove('best-recommend'));
-        let bestPrice = 999999;
-        let bestReturn = -1;
-
-        for (let r = depDay + 6; r <= 36; r++) {
-            let cell = document.getElementById(`cell-${depDay}-${r}`);
-            if (cell) {
-                let price = parseInt(cell.getAttribute('data-price'));
-                if (price < bestPrice) {
-                    bestPrice = price;
-                    bestReturn = r;
-                }
-            }
-        }
-
-        if (bestReturn !== -1) {
-            let bestCell = document.getElementById(`cell-${depDay}-${bestReturn}`);
-            bestCell.classList.add('best-recommend');
-            bestCell.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
-            
-            let retLabel = bestReturn > 31 ? `2/${bestReturn-31}` : `1/${bestReturn}`;
-            setTimeout(() => {
-                alert(`🎯 為您找到最划算組合！\n--------------------------\n📅 出發：1/${depDay}\n📅 回程：${retLabel}\n⏳ 停留：${bestReturn - depDay} 天\n💰 最低票價：NT$ ${bestPrice.toLocaleString()}\n\n👉 點擊該格子即可跳轉至 Google Flights 查看即時真實票價！`);
-            }, 300);
-        } else {
-            alert("該日期出發暫無超過 5 天的回程組合（可能已超出搜尋範圍）。");
-        }
-    };
-
-    // 【重點修改】點擊單一價格，先顯示資訊，再詢問是否開啟 Google Flights
-    window.checkAndOpen = function(d, r, p) {
-        // 1. 計算回程顯示日期與停留天數
-        let retL = r > 31 ? `2/${r-31}` : `1/${r}`;
-        let duration = r - d;
-        
-        // 2. 組合提示訊息
-        let msg = `✈️ 航班綜合資訊\n------------------------\n出發日期：1/${d}\n返回日期：${retL}\n停留天數：${duration} 天\n價格預估：NT$ ${p.toLocaleString()}\n\n👉 是否要開啟 Google Flights 查看即時航班與真實票價？`;
-
-        // 3. 使用 confirm() 詢問使用者，如果按下「確定」才會執行跳轉
-        if (confirm(msg)) {
-            let outM = "01", retM = r > 31 ? "02" : "01";
-            let outD = d.toString().padStart(2, '0');
-            let retD = r > 31 ? (r - 31).toString().padStart(2, '0') : r.toString().padStart(2, '0');
-            
-            let outDateStr = `2027-${outM}-${outD}`;
-            let retDateStr = `2027-${retM}-${retD}`;
-            
-            // 生成 Google Flights 網址並跳轉 (台北出發 到 東京所有機場)
-            let gfUrl = `https://www.google.com/travel/flights?q=Flights%20to%20TYO%20from%20TPE%20on%20${outDateStr}%20through%20${retDateStr}`;
-            window.open(gfUrl, '_blank');
-        }
-    };
-
-
-    // ==========================================
-    // 3. 雪道地圖與儀表板邏輯
-    // ==========================================
-    const areaData = {
-        total: {
-            title: "全區總覽", desc: "涵蓋18座雪場，為日本規模最大、海拔最高的滑雪勝地。擁有豐富的地形變化與頂級雪質。",
-            transport: "<strong>🚗 交通方式：</strong> 區域間主要由免費的志賀高原接駁巴士 (Shuttle Bus) 串連，部分區域可直接透過雪道與纜車互通。",
-            elevation: "2,307m", slope: "39.1°", distance: "6,000m", chart: [45, 35, 20],
-            images: [
-                "https://github.com/jjsblue/shiga-images/blob/main/all%20map.jpg?raw=true",
-                "https://github.com/jjsblue/shiga-images/blob/main/all_map.jpg?raw=true"
-            ]
-        },
-        area1: {
-            title: "第一區 (奧志賀、燒額山)", desc: "位於志賀高原最北端。以長距離雪道、絕佳的粉雪與風景聞名。奧志賀更以林間雪道 (Tree Run) 著稱，非常適合中高級滑雪者挑戰。",
-            transport: "<strong>🚗 交通方式：</strong> 可透過山頂纜車與雪道一路滑行至中央區；亦可搭乘免費接駁巴士往返蓮池等區域。",
-            elevation: "約 2,000m", slope: "39.1°", distance: "約 3,000m", chart: [30, 40, 30],
-            images: [
-                "https://raw.githubusercontent.com/jjsblue/shiga-images/refs/heads/main/%E5%A5%A7%E5%BF%97%E8%B3%80%E9%AB%98%E5%8E%9F%E3%83%BB%E7%87%92%E9%A1%8D%E5%B1%B1%E5%8D%80%E5%9F%9F.png",
-                "https://github.com/jjsblue/shiga-images/blob/main/%E5%A5%A7%E5%BF%97%E8%B3%80.jpg?raw=true",
-                "https://github.com/jjsblue/shiga-images/blob/main/%E7%87%92%E9%A1%8D%E5%B1%B1.jpg?raw=true"
-            ]
-        },
-        area2: {
-            title: "第二區 (中央區)", desc: "志賀高原的核心地帶，雪場最密集、路線最複雜，包含一之瀨、高天原、東館山等。設施完善，是最熱鬧的區域。",
-            transport: "<strong>🚗 交通方式：</strong> 絕佳的滑行樞紐！可直接透過雪道與纜車連通第一區 (北) 與第三區 (門戶)。",
-            elevation: "2,060m", slope: "約 36°", distance: "依路線變換", chart: [40, 40, 20],
-            images: [
-                "https://github.com/jjsblue/shiga-images/blob/main/%E5%BF%97%E8%B3%80%E9%AB%98%E5%8E%9F%20%E4%B8%AD%E5%A4%AE%E5%8D%80%E5%9F%9F.png?raw=true",
-                "https://raw.githubusercontent.com/jjsblue/shiga-images/main/%E4%B8%80%E4%B9%8B%E7%80%A8.png",
-                "https://raw.githubusercontent.com/jjsblue/shiga-images/main/%E9%AB%98%E5%A4%A9%E5%8E%9F.jpg",
-                "https://raw.githubusercontent.com/jjsblue/shiga-images/main/%E6%9D%B1%E9%A4%A8%E5%B1%B1.png"
-            ]
-        },
-        area3: {
-            title: "第三區 (門戶區：丸池、蓮池等)", desc: "志賀高原的玄關口，靠近交通樞紐「山之駅」。雪道寬闊平緩，是初學者與親子家庭的滑雪天堂。",
-            transport: "<strong>🚗 交通方式：</strong> 從外部搭乘巴士抵達的第一站。可透過雪道輕鬆滑行至中央區。",
-            elevation: "約 1,500m", slope: "約 26°", distance: "中短距離", chart: [60, 30, 10],
-            images: ["https://raw.githubusercontent.com/jjsblue/shiga-images/main/%E4%B8%B8%E6%B1%A0%E8%93%AE%E6%B1%A0.jpg"]
-        },
-        area4: {
-            title: "第四區 (橫手山、熊之湯、涉峠)", desc: "位於最南端，擁有日本海拔最高的滑雪場 (2307m)。能欣賞壯麗的樹冰景觀與雲海，雪質極度乾燥鬆軟。",
-            transport: "<strong>⚠️ 交通注意：</strong> 地理位置完全獨立！無法透過雪道滑行至其他區，<strong>必須</strong>依賴免費接駁巴士往返中央區或山之駅。",
-            elevation: "2,307m (最高)", slope: "約 30°", distance: "4,000m", chart: [30, 50, 20],
-            images: [
-                "https://raw.githubusercontent.com/jjsblue/shiga-images/main/%E6%A9%AB%E6%89%8B%E5%B1%B1%E3%83%BB%E6%B8%8B%E5%B3%A0%E6%BB%91%E9%9B%AA%E5%A0%B4%E5%9C%B0%E5%9C%96.png",
-                "https://raw.githubusercontent.com/jjsblue/shiga-images/main/%E7%86%8A%E4%B9%8B%E6%B9%AF%E6%BB%91%E9%9B%AA%E5%A0%B4%E5%9C%B0%E5%9C%96.png"
-            ]
-        }
-    };
-
-    let difficultyChart;
-
-    function createChart(data) {
-        const ctx = document.getElementById('difficultyChart').getContext('2d');
-        if (difficultyChart) difficultyChart.destroy(); 
-        difficultyChart = new Chart(ctx, {
-            type: 'doughnut',
-            data: {
-                labels: ['初級 (綠)', '中級 (紅)', '高級 (黑)'],
-                datasets: [{
-                    data: data,
-                    backgroundColor: ['#2ecc71', '#e74c3c', '#34495e'],
-                    borderWidth: 0
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: true,
-                plugins: { legend: { position: 'bottom' } }
-            }
-        });
+function switchMainTab(tabId, updateHash = true) {
+    if (!VALID_TABS.includes(tabId)) {
+        tabId = DEFAULT_TAB;
     }
 
-    function updateDashboard(areaKey) {
-        const data = areaData[areaKey];
-        document.getElementById('area-title').innerText = data.title;
-        document.getElementById('area-desc').innerText = data.desc;
-        document.getElementById('area-transport').innerHTML = data.transport;
-        document.getElementById('data-elevation').innerText = data.elevation;
-        document.getElementById('data-slope').innerText = data.slope;
-        document.getElementById('data-distance').innerText = data.distance;
+    const nav = document.querySelector('.main-nav');
+    const isMobile = window.innerWidth <= 768;
 
-        const transportBox = document.getElementById('area-transport');
-        if(areaKey === 'area4') {
-            transportBox.style.backgroundColor = '#f8d7da';
-            transportBox.style.borderLeftColor = '#dc3545';
-            transportBox.style.color = '#721c24';
+    if (isMobile && updateHash && nav && !nav.classList.contains('nav-expanded')) {
+        const currentActive = document.querySelector(`.nav-item[data-tab="${tabId}"].active`);
+        if (currentActive) {
+            nav.classList.add('nav-expanded');
+            return;
+        }
+    }
+
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    const targetContent = document.getElementById(tabId);
+    if (targetContent) {
+        targetContent.classList.add('active');
+    }
+
+    document.querySelectorAll('.nav-item').forEach(item => {
+        if (item.getAttribute('data-tab') === tabId) {
+            item.classList.add('active');
         } else {
-            transportBox.style.backgroundColor = '#fff3cd';
-            transportBox.style.borderLeftColor = '#ffc107';
-            transportBox.style.color = 'inherit';
+            item.classList.remove('active');
         }
+    });
 
-        createChart(data.chart);
+    if (nav) {
+        nav.classList.remove('nav-expanded');
+    }
 
-        document.getElementById('gallery-title').innerText = data.title;
-        const galleryContainer = document.getElementById('gallery-container');
-        galleryContainer.innerHTML = ''; 
-data.images.forEach(imgUrl => {
-    const imgElement = document.createElement('img');
-    imgElement.src = imgUrl;
-    imgElement.alt = data.title + " 雪道圖";
-    
-    // 👇 新增這幾行來綁定點擊放大事件
-    imgElement.style.cursor = "pointer";
-    imgElement.style.transition = "0.3s";
-    imgElement.onclick = function() { openModal(this.src); };
-    imgElement.onmouseover = function() { this.style.opacity = '0.8'; };
-    imgElement.onmouseout = function() { this.style.opacity = '1'; };
-    // 👆
+    if (updateHash) {
+        history.replaceState(null, '', `#${tabId}`);
+    }
+}
 
-    galleryContainer.appendChild(imgElement);
+document.addEventListener('click', function(e) {
+    const nav = document.querySelector('.main-nav');
+    if (!nav || window.innerWidth > 768) return;
+
+    if (nav.contains(e.target)) {
+        if (!e.target.closest('.nav-item')) {
+            nav.classList.toggle('nav-expanded');
+        }
+    } else {
+        nav.classList.remove('nav-expanded');
+    }
 });
-    }
 
-    document.querySelectorAll('.map-node').forEach(node => {
-        node.addEventListener('click', function() {
-            document.querySelectorAll('.map-node').forEach(n => n.classList.remove('active'));
-            this.classList.add('active');
-            updateDashboard(this.getAttribute('data-target'));
-            if(window.innerWidth <= 768) {
-                document.getElementById('area-title').scrollIntoView({ behavior: 'smooth' });
-            }
-        });
-    });
-
-    // 初始載入雪道地圖 (第二區)
-    window.addEventListener('load', () => {
-        if(document.getElementById('area-title')) {
-            updateDashboard('area2');
-        }
-    });
-    function openModal(imageSrc) {
-        const modal = document.getElementById("imageModal");
-        const modalImg = document.getElementById("modalImg");
-        modal.style.display = "block";
-        modalImg.src = imageSrc;
-    }
-
-    function closeModal(event) {
-        const modal = document.getElementById("imageModal");
-        // 確保只有點擊黑底背景或右上角 X 按鈕時才關閉，點擊大圖本身不會關閉
-        if (event.target === modal || event.target.className === 'close-btn') {
-            modal.style.display = "none";
-        }
-    }
-// 1. 點擊雪場天氣卡片，直接跳轉到「雪道地圖」並切換到該區域
-function goToTrailMap(targetArea) {
-    // 呼叫主分頁切換函式切到「雪道地圖」並同步亮起導覽列按鈕
-    if (typeof switchMainTab === 'function') {
-        switchMainTab('trailmap');
-    }
-
-    // 呼叫儀表板更新函式，切換地圖與圖表
-    if (typeof updateDashboard === 'function') {
-        updateDashboard(targetArea);
-    }
-
-    // 同步地圖上的節點高亮狀態
-    document.querySelectorAll('.map-node').forEach(node => {
-        node.classList.remove('active');
-        if (node.getAttribute('data-target') === targetArea) {
-            node.classList.add('active');
-        }
-    });
-
-    // 平滑捲動到頁面頂部
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+function initTabFromHash() {
+    const hash = window.location.hash.replace('#', '');
+    switchMainTab(hash || DEFAULT_TAB, false);
 }
 
-// 2. 顯示設備當下真實時間
-function renderCurrentRealTime() {
-    const now = new Date();
-    const year = now.getFullYear();
-    const month = now.getMonth() + 1;
-    const day = now.getDate();
-    let hours = now.getHours();
-    const minutes = String(now.getMinutes()).padStart(2, '0');
-    const ampm = hours >= 12 ? 'PM' : 'AM';
-    hours = hours % 12 || 12;
+window.addEventListener('DOMContentLoaded', initTabFromHash);
+window.addEventListener('popstate', () => {
+    const hash = window.location.hash.replace('#', '');
+    switchMainTab(hash || DEFAULT_TAB, false);
+});
 
-    const yearEl = document.getElementById('weather-year');
-    const timeEl = document.getElementById('weather-update-time');
-    if (yearEl) yearEl.innerText = `${year}年`;
-    if (timeEl) timeEl.innerText = `${month}月${day}日 ${ampm} ${hours}:${minutes}`;
-}
+// ==========================================
+// 2. 纜車地圖編號與大志賀回數券點數對照表
+// ==========================================
+const LIFT_MAP_INFO = {
+    // 第一區（奧志賀・燒額山）
+    "焼額山第1ゴンドラ": { no: "36", pts: null },
+    "焼額山第2ゴンドラ": { no: "37", pts: null },
+    "焼額山第2高速": { no: "39", pts: null },
+    "焼額山第3高速": { no: "40", pts: null },
+    "焼額山第4ロマンス": { no: "45", pts: null },
+    "奥志賀高原ゴンドラ": { no: "47", pts: 9 },
+    "奥志賀高原第1ペア": { no: "48", pts: null },
+    "奥志賀高原第2高速ペア": { no: "49", pts: null },
+    "奥志賀高原第3高速ペア": { no: "50", pts: null },
+    "奥志賀高原第4ペア": { no: "51", pts: null },
+    "奥志賀高原第6ペア": { no: null, pts: 3 },
 
-// 纜車地圖編號與大志賀回數券點數對照表
-const LIFT_POINT_MAP = {
+    // 第二區 & 第三區（中央・門戶區）
     "法坂第1クワッド": { no: "1", pts: 3 },
     "丸池第1トリプル": { no: "5", pts: 2 },
     "丸池第2ペア": { no: "6", pts: 2 },
@@ -1719,8 +1425,347 @@ const LIFT_POINT_MAP = {
     "一の瀬ダイヤモンドクワッド": { no: "30", pts: 2 },
     "一の瀬山の神第2": { no: "32", pts: 3 },
     "寺小屋クワッド": { no: "33", pts: 3 },
-    "寺小屋第1ペア": { no: "34", pts: 2 }
+    "寺小屋第1ペア": { no: "34", pts: 2 },
+
+    // 第四區（熊之湯・橫手山）
+    "熊の湯第1ペア": { no: null, pts: 2 },
+    "熊の湯第2ペアA線": { no: null, pts: 4 },
+    "熊の湯第2ペアB線": { no: null, pts: 4 },
+    "熊の湯第3クワッド": { no: null, pts: 4 },
+    "熊の湯第4ペア": { no: null, pts: 3 },
+    "横手山第1スカイリフトA線": { no: null, pts: 4 },
+    "横手山第1スカイリフトB線": { no: null, pts: 4 }
 };
+
+let cachedLiftStatus = null;
+let currentSelectedArea = 'area2';
+
+// ==========================================
+// 3. 雪道地圖與整合儀表板邏輯（防呆版）
+// ==========================================
+const areaData = {
+    area1: {
+        num: "01",
+        title: "奧志賀・燒額山",
+        enSub: "Okushiga / Yakebitai Area",
+        resorts: ["焼額山スキー場", "奥志賀高原スキー場"],
+        transport: "<strong>🚗 交通方式：</strong> 可透過山頂纜車與雪道一路滑行至中央區；亦可搭乘免費接駁巴士往返蓮池等區域。",
+        elevation: "約 2,000m", slope: "39.1°", distance: "約 3,000m", chart: [30, 40, 30],
+        images: [
+            "https://github.com/jjsblue/shiga-images/blob/main/MAP_01.jpeg?raw=true",
+            "https://raw.githubusercontent.com/jjsblue/shiga-images/refs/heads/main/%E5%A5%A7%E5%BF%97%E8%B3%80%E9%AB%98%E5%8E%9F%E3%83%BB%E7%87%92%E9%A1%8D%E5%B1%B1%E5%8D%80%E5%9F%9F.png",
+            "https://github.com/jjsblue/shiga-images/blob/main/%E5%A5%A7%E5%BF%97%E8%B3%80.jpg?raw=true",
+            "https://github.com/jjsblue/shiga-images/blob/main/%E7%87%92%E9%A1%8D%E5%B1%B1.jpg?raw=true"
+        ]
+    },
+    area2: {
+        num: "02",
+        title: "中央區",
+        enSub: "Shiga Kogen Central Area",
+        resorts: [
+            "一の瀬山の神スキー場",
+            "一の瀬ダイヤモンドスキー場",
+            "一の瀬ファミリースキー場",
+            "タンネの森オコジョスキー場",
+            "高天ヶ原マンモススキー場",
+            "寺小屋スキー場",
+            "東館山スキー場",
+            "発哺ブナ平スキー場"
+        ],
+        transport: "<strong>🚗 交通方式：</strong> 絕佳的滑行樞紐！可直接透過雪道與纜車連通第一區 (北) 與第三區 (門戶)。",
+        elevation: "2,060m", slope: "約 36°", distance: "約 1,500m～3,000m", chart: [40, 40, 20],
+        images: [
+          "https://github.com/jjsblue/shiga-images/blob/main/MAP_02.jpeg?raw=true",  
+            "https://raw.githubusercontent.com/jjsblue/shiga-images/main/%E4%B8%80%E4%B9%8B%E7%80%A8.png",
+            "https://raw.githubusercontent.com/jjsblue/shiga-images/main/%E9%AB%98%E5%A4%A9%E5%8E%9F.jpg",
+            "https://raw.githubusercontent.com/jjsblue/shiga-images/main/%E6%9D%B1%E9%A4%A8%E5%B1%B1.png"
+        ]
+    },
+    area3: {
+        num: "03",
+        title: "門戶玄關區",
+        enSub: "Sunvalley / Maruike / Hasuike / Giant Area",
+        resorts: [
+            "西館山スキー場",
+            "ジャイアントスキー場",
+            "蓮池スキー場",
+            "丸池スキー場",
+            "サンバレースキー場"
+        ],
+        transport: "<strong>🚗 交通方式：</strong> 從外部搭乘巴士抵達的第一站。可透過雪道輕鬆滑行至中央區。",
+        elevation: "約 1,500m", slope: "約 26°", distance: "約 1,000m～1,500m", chart: [60, 30, 10],
+        images: ["https://github.com/jjsblue/shiga-images/blob/main/MAP_03.png?raw=true", "https://raw.githubusercontent.com/jjsblue/shiga-images/main/%E4%B8%B8%E6%B1%A0%E8%93%AE%E6%B1%A0.jpg"]
+    },
+    area4: {
+        num: "04",
+        title: "橫手山・熊之湯",
+        enSub: "Kumanoyu / Yokoteyama / Shibutoge Area",
+        resorts: ["渋峠スキー場", "横手山スキー場", "熊の湯スキー場"],
+        transport: "<strong>⚠️ 交通注意：</strong> 地理位置完全獨立！無法透過雪道滑行至其他區，<strong>必須</strong>依賴免費接駁巴士往返中央區或山之駅。",
+        elevation: "2,307m (最高)", slope: "約 30°", distance: "4,000m", chart: [30, 50, 20],
+        images: [
+            "https://github.com/jjsblue/shiga-images/blob/main/MAP_04.jpeg?raw=true", 
+            "https://raw.githubusercontent.com/jjsblue/shiga-images/main/%E6%A9%AB%E6%89%8B%E5%B1%B1%E3%83%BB%E6%B8%8B%E5%B3%A0%E6%BB%91%E9%9B%AA%E5%A0%B4%E5%9C%B0%E5%9C%96.png",
+            "https://raw.githubusercontent.com/jjsblue/shiga-images/main/%E7%86%8A%E4%B9%8B%E6%B9%AF%E6%BB%91%E9%9B%AA%E5%A0%B4%E5%9C%B0%E5%9C%96.png"
+        ]
+    }
+};
+
+// 渲染一直線橫向難易度比例條（色塊上方標註等級與%）
+function renderLinearDifficultyBar(chartArr) {
+    const labelsRow = document.getElementById('diff-labels-row');
+    const barTrack = document.getElementById('diff-bar-track');
+    if (!labelsRow || !barTrack || !chartArr) return;
+
+    const levels = [
+        { name: "初級", pct: chartArr[0], color: "#16a34a", segClass: "diff-seg-green" },
+        { name: "中級", pct: chartArr[1], color: "#dc2626", segClass: "diff-seg-red" },
+        { name: "高級", pct: chartArr[2], color: "#334155", segClass: "diff-seg-black" }
+    ];
+
+    labelsRow.innerHTML = levels.map(lv => `
+        <div class="diff-label-item" style="width: ${lv.pct}%; color: ${lv.color};">
+            ${lv.name} ${lv.pct}%
+        </div>
+    `).join('');
+
+    barTrack.innerHTML = levels.map(lv => `
+        <div class="${lv.segClass}" style="width: ${lv.pct}%;" title="${lv.name} ${lv.pct}%"></div>
+    `).join('');
+}
+
+function renderAreaSpecificLifts(areaKey) {
+    const grid = document.getElementById('area-specific-lifts');
+    if (!grid) return;
+
+    const zoneMap = { area1: "第一區", area2: "第二區", area3: "第三區", area4: "第四區" };
+    const targetItems = (cachedLiftStatus && zoneMap[areaKey]) ? (cachedLiftStatus[zoneMap[areaKey]] || []) : [];
+
+    if (targetItems.length === 0) {
+        grid.innerHTML = `<div style="color: #64748b; font-size: 0.9em; grid-column: 1 / -1;">目前無即時運行資料（或全數運休中）</div>`;
+        return;
+    }
+
+    grid.innerHTML = targetItems.map(item => {
+        let stClass = "st-box-stop";
+        if (item.status.includes("運行中") || item.status.includes("営業")) {
+            stClass = "st-box-run";
+        } else if (item.status.includes("準備") || item.status.includes("暫停") || item.status.includes("見合わせ")) {
+            stClass = "st-box-prep";
+        }
+
+        const cleanName = item.lift.replace(/^\d+[A-Z]?\s*/, '').trim();
+        let numText = "--";
+        let ptHtml = "";
+        for (const [k, info] of Object.entries(LIFT_MAP_INFO)) {
+            if (cleanName.includes(k) || k.includes(cleanName)) {
+                numText = info.no || "--";
+                if (info.pts) ptHtml = `<span class="lift-pt-tag">${info.pts}點</span>`;
+                break;
+            }
+        }
+
+        return `
+            <div class="official-lift-row">
+                <div class="lift-left-info">
+                    <span class="lift-num-square">${numText}</span>
+                    <span style="color: #1e293b; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${item.resort} ${item.lift}">
+                        ${item.resort} ${item.lift}
+                    </span>
+                    ${ptHtml}
+                </div>
+                <span class="${stClass}">${item.status}</span>
+            </div>
+        `;
+    }).join('');
+}
+
+function updateDashboard(areaKey) {
+    if (!areaData[areaKey]) areaKey = 'area2';
+    currentSelectedArea = areaKey;
+    const data = areaData[areaKey];
+
+    // 同步亮起總覽縮圖輪廓與右側 01~04 按鈕
+    document.querySelectorAll('.map-node').forEach(node => {
+        node.classList.toggle('active', node.getAttribute('data-target') === areaKey);
+    });
+
+    // 1. 更新標題：02 + 中央區 + 英文副標（安全防呆）
+    const bigNumEl = document.getElementById('area-big-num');
+    const titleEl = document.getElementById('area-title');
+    const enSubEl = document.getElementById('area-en-sub');
+    if (bigNumEl) bigNumEl.innerText = data.num;
+    if (titleEl) titleEl.innerText = data.title;
+    if (enSubEl) enSubEl.innerText = data.enSub;
+
+    // 2. 更新左右滑動雪道地圖
+    const galleryContainer = document.getElementById('gallery-container');
+    const dotsContainer = document.getElementById('gallery-dots');
+    const prevBtn = document.getElementById('gallery-prev');
+    const nextBtn = document.getElementById('gallery-next');
+
+    if (galleryContainer) {
+        galleryContainer.innerHTML = '';
+        if (dotsContainer) dotsContainer.innerHTML = '';
+        galleryContainer.scrollLeft = 0;
+
+        const totalImgs = data.images.length;
+        if (prevBtn) prevBtn.style.display = totalImgs > 1 ? 'flex' : 'none';
+        if (nextBtn) nextBtn.style.display = totalImgs > 1 ? 'flex' : 'none';
+
+        data.images.forEach((imgUrl, idx) => {
+            const slideDiv = document.createElement('div');
+            slideDiv.className = 'gallery-slide';
+
+            const imgElement = document.createElement('img');
+            imgElement.src = imgUrl;
+            imgElement.alt = `${data.title} 雪道圖 ${idx + 1}`;
+            imgElement.style.cursor = "pointer";
+            imgElement.style.transition = "0.3s";
+            imgElement.onclick = function() { openModal(this.src); };
+            imgElement.onmouseover = function() { this.style.opacity = '0.88'; };
+            imgElement.onmouseout = function() { this.style.opacity = '1'; };
+
+            slideDiv.appendChild(imgElement);
+            galleryContainer.appendChild(slideDiv);
+
+            if (dotsContainer && totalImgs > 1) {
+                const dot = document.createElement('span');
+                dot.className = idx === 0 ? 'gallery-dot active' : 'gallery-dot';
+                dot.onclick = () => {
+                    const w = galleryContainer.clientWidth || slideDiv.getBoundingClientRect().width;
+                    galleryContainer.scrollTo({ left: w * idx, behavior: 'smooth' });
+                };
+                dotsContainer.appendChild(dot);
+            }
+        });
+
+        galleryContainer.onscroll = function() {
+            if (!dotsContainer || totalImgs <= 1 || !galleryContainer.clientWidth) return;
+            const currentIdx = Math.round(galleryContainer.scrollLeft / galleryContainer.clientWidth);
+            dotsContainer.querySelectorAll('.gallery-dot').forEach((d, i) => {
+                d.classList.toggle('active', i === currentIdx);
+            });
+        };
+    }
+
+    // 3. 更新該區所有雪場膠囊清單
+    const resortListEl = document.getElementById('area-resorts-list');
+    if (resortListEl) {
+        resortListEl.innerHTML = (data.resorts || [])
+            .map(name => `<span class="resort-pill">${name}</span>`)
+            .join('');
+    }
+
+    // 4. 更新交通方式與三項數據
+    const transportBox = document.getElementById('area-transport');
+    if (transportBox) {
+        transportBox.innerHTML = data.transport;
+        if (areaKey === 'area4') {
+            transportBox.style.backgroundColor = '#f8d7da';
+            transportBox.style.borderLeftColor = '#dc3545';
+            transportBox.style.color = '#721c24';
+        } else {
+            transportBox.style.backgroundColor = '#fff3cd';
+            transportBox.style.borderLeftColor = '#ffc107';
+            transportBox.style.color = 'inherit';
+        }
+    }
+
+    const elevEl = document.getElementById('data-elevation');
+    const slopeEl = document.getElementById('data-slope');
+    const distEl = document.getElementById('data-distance');
+    if (elevEl) elevEl.innerText = data.elevation;
+    if (slopeEl) slopeEl.innerText = data.slope;
+    if (distEl) distEl.innerText = data.distance;
+
+    // 5. 更新一直線難易度比例條
+    renderLinearDifficultyBar(data.chart);
+
+    // 6. 更新最下方該區纜車運行列表
+    renderAreaSpecificLifts(areaKey);
+}
+
+// 左右切換雪道地圖按鈕控制
+function scrollGallery(direction) {
+    const container = document.getElementById('gallery-container');
+    if (!container) return;
+    const slides = container.querySelectorAll('.gallery-slide');
+    if (slides.length <= 1) return;
+
+    const slideWidth = container.clientWidth || slides[0].getBoundingClientRect().width;
+    if (!slideWidth) return;
+
+    const currentIdx = Math.round(container.scrollLeft / slideWidth);
+    const targetIdx = Math.max(0, Math.min(slides.length - 1, currentIdx + direction));
+    container.scrollTo({
+        left: targetIdx * slideWidth,
+        behavior: 'smooth'
+    });
+}
+
+// 綁定 SVG 總覽輪廓與 01~04 按鈕的點擊事件
+document.querySelectorAll('.map-node').forEach(node => {
+    node.addEventListener('click', function() {
+        const target = this.getAttribute('data-target');
+        if (target) {
+            updateDashboard(target);
+        }
+    });
+});
+
+window.addEventListener('DOMContentLoaded', () => {
+    updateDashboard('area2');
+});
+
+// ==========================================
+// 4. 燈箱放大圖片 (Modal)
+// ==========================================
+function openModal(imageSrc) {
+    const modal = document.getElementById("imageModal");
+    const modalImg = document.getElementById("modalImg");
+    if (modal && modalImg) {
+        modal.style.display = "block";
+        modalImg.src = imageSrc;
+    }
+}
+
+function closeModal(event) {
+    const modal = document.getElementById("imageModal");
+    if (modal && (event.target === modal || event.target.className === 'close-btn')) {
+        modal.style.display = "none";
+    }
+}
+
+// ==========================================
+// 5. 雪場天氣分頁互動、即時時鐘與 ski_weather.json 讀取
+// ==========================================
+function goToTrailMap(targetArea) {
+    if (typeof switchMainTab === 'function') {
+        switchMainTab('trailmap');
+    }
+    if (typeof updateDashboard === 'function') {
+        updateDashboard(targetArea);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+window.jumpToTrailMap = goToTrailMap;
+
+function renderCurrentRealTime() {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = now.getMonth() + 1;
+    const day = now.getDate();
+    let hours = now.getHours();
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    const ampm = hours >= 12 ? 'PM' : 'AM';
+    hours = hours % 12 || 12;
+
+    const yearEl = document.getElementById('weather-year');
+    const timeEl = document.getElementById('weather-update-time');
+    if (yearEl) yearEl.innerText = `${year}年`;
+    if (timeEl) timeEl.innerText = `${month}月${day}日 ${ampm} ${hours}:${minutes}`;
+}
 
 function renderLiftStatusBox(liftStatusData) {
     const container = document.getElementById('lift-zones-container');
@@ -1742,25 +1787,29 @@ function renderLiftStatusBox(liftStatusData) {
             linesHtml = `<div class="lift-line" style="color: #94a3b8;">無即時運行資訊（休止中）</div>`;
         } else {
             linesHtml = items.map(item => {
-                let badgeClass = "st-stop"; // 預設紅底 (運行休止)
+                let badgeClass = "st-stop";
                 if (item.status.includes("運行中") || item.status.includes("営業")) {
                     badgeClass = "st-run";
                 } else if (item.status.includes("暫停") || item.status.includes("見合わせ")) {
                     badgeClass = "st-pause";
                 }
 
-                // 比對纜車名稱並產生黃底「編號・點數」徽章
                 const cleanLiftName = item.lift.replace(/^\d+[A-Z]?\s*/, '').trim();
                 let metaBadgeHtml = "";
-                for (const [keyName, info] of Object.entries(LIFT_POINT_MAP)) {
+                for (const [keyName, info] of Object.entries(LIFT_MAP_INFO)) {
                     if (cleanLiftName.includes(keyName) || keyName.includes(cleanLiftName)) {
-                        metaBadgeHtml = `<span style="display:inline-block; background:#fef9c3; color:#854d0e; border:1px solid #fde047; font-size:0.78em; font-weight:700; padding:1px 6px; border-radius:4px; margin-left:6px; white-space:nowrap;">No.${info.no}・${info.pts}點</span>`;
+                        const parts = [];
+                        if (info.no) parts.push(`No.${info.no}`);
+                        if (info.pts) parts.push(`${info.pts}點`);
+                        if (parts.length > 0) {
+                            metaBadgeHtml = `<span style="display:inline-block; background:#fef9c3; color:#854d0e; border:1px solid #fde047; font-size:0.78em; font-weight:700; padding:1px 6px; border-radius:4px; margin-left:6px; white-space:nowrap;">${parts.join('・')}</span>`;
+                        }
                         break;
                     }
                 }
 
                 return `
-                    <div class="lift-line" style="gap: 8px;">
+                    <div class="lift-line">
                         <span style="flex: 1; min-width: 0;">
                             <strong>${item.resort}</strong> ${item.lift}${metaBadgeHtml}
                         </span>
@@ -1780,7 +1829,7 @@ function renderLiftStatusBox(liftStatusData) {
 
     container.innerHTML = html;
 }
-// 4. 網頁載入後執行：啟動即時時鐘並讀取 ski_weather.json
+
 document.addEventListener("DOMContentLoaded", function() {
     renderCurrentRealTime();
     setInterval(renderCurrentRealTime, 1000);
@@ -1796,17 +1845,16 @@ document.addEventListener("DOMContentLoaded", function() {
                 return;
             }
 
-            // (A) 更新夜滑
             if (nightEl) {
                 nightEl.innerHTML = (Array.isArray(data.night_ski) && data.night_ski.length > 0)
                     ? data.night_ski.join('<br>')
                     : "無";
             }
 
-            // (B) 更新第一區～第四區纜車運行狀況框
-            renderLiftStatusBox(data.lift_status);
+            cachedLiftStatus = data.lift_status || null;
+            renderLiftStatusBox(cachedLiftStatus);
+            renderAreaSpecificLifts(currentSelectedArea);
 
-// (C) 更新 4 張雪場按鈕卡片 (對應 HTML 的 w-雪場-屬性 格式)
             const spots = ['yakebitai', 'ichinose', 'hasuike', 'yokoteyama'];
             spots.forEach(spotKey => {
                 const spotData = data[spotKey];
@@ -1832,14 +1880,7 @@ document.addEventListener("DOMContentLoaded", function() {
             renderLiftStatusBox(null);
         });
 });
-  
-</script>
-<!-- 2. 彈出視窗 (Modal) 結構 -->
-<div id="imageModal" class="modal" onclick="closeModal(event)">
-    <span class="close-btn" onclick="closeModal(event)">&times;</span>
-    <img class="modal-content" id="modalImg">
-</div>
-    <script>
+
 function forceTextArrows(root = document.body) {
     const arrowRegex = /([↑↓←→↖↗↘↙↔➤])(?!\uFE0E)/g;
     const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
@@ -1858,5 +1899,12 @@ document.addEventListener('DOMContentLoaded', () => {
     observer.observe(document.body, { childList: true, subtree: true, characterData: true });
 });
 </script>
+
+<!-- 彈出視窗 (Modal) 結構 -->
+<div id="imageModal" class="modal" onclick="closeModal(event)">
+    <span class="close-btn" onclick="closeModal(event)">&times;</span>
+    <img class="modal-content" id="modalImg">
+</div>
+
 </body>
 </html>
