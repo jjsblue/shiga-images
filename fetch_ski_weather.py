@@ -84,18 +84,37 @@ def parse_weathernews_spot(page, spot_key, url):
         page.goto(url, wait_until="domcontentloaded", timeout=30000)
         page.wait_for_timeout(4000)
 
-        # 1. 直接抓取預報表裡第一張 /telop/ 天氣圖網址與第一張 wind 風向圖網址
+        # 1. 僅抓取畫面上「實際可見」的第一張 /telop/ 天氣圖與第一張 wind 風向圖 (排除隱藏分頁)
         media_info = page.evaluate("""() => {
-            const headings = Array.from(document.querySelectorAll('h2, h3, div, p'));
+            const isVisible = (el) => {
+                if (!el) return false;
+                const r = el.getBoundingClientRect();
+                const s = window.getComputedStyle(el);
+                return r.width > 0 && r.height > 0 && s.display !== 'none' && s.visibility !== 'hidden';
+            };
+
+            const headings = Array.from(document.querySelectorAll('h2, h3, div, p')).filter(isVisible);
             const titleEl = headings.find(el => el.textContent.trim() === 'スキー場の天気');
             const container = titleEl ? titleEl.parentElement : document.body;
 
-            const telopImg = container.querySelector('img[src*="/telop/"]') || document.querySelector('img[src*="/telop/"]');
-            const windImg = container.querySelector('img[src*="wind"]') || document.querySelector('img[src*="wind"]');
+            // 找出「天気」標籤的位置，只抓它右側第一個可見的 /telop/ 圖片
+            const leaves = Array.from(container.querySelectorAll('*')).filter(el => el.children.length === 0 && isVisible(el));
+            const weatherLabel = leaves.find(el => el.textContent.trim() === '天気');
+            const minLeft = weatherLabel ? weatherLabel.getBoundingClientRect().right : 0;
+
+            const telopImgs = Array.from(container.querySelectorAll('img[src*="/telop/"]')).filter(img => {
+                return isVisible(img) && img.getBoundingClientRect().left >= minLeft;
+            });
+            telopImgs.sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left);
+
+            const windImgs = Array.from(container.querySelectorAll('img[src*="wind"]')).filter(img => {
+                return isVisible(img) && img.getBoundingClientRect().left >= minLeft;
+            });
+            windImgs.sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left);
 
             return {
-                telopSrc: telopImg ? telopImg.src : '',
-                windSrc: windImg ? windImg.src : ''
+                telopSrc: telopImgs.length > 0 ? telopImgs[0].src : '',
+                windSrc: windImgs.length > 0 ? windImgs[0].src : ''
             };
         }""")
 
