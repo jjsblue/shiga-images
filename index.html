@@ -1435,7 +1435,6 @@ const LIFT_MAP_INFO = {
     "熊の湯第2ペアB線": { no: "62", pts: 4 },
     "熊の湯第3クワッド": { no: "64", pts: 4 },
     "熊の湯第4ペア": { no: "65", pts: 3 },
-    "横手山第1スカイA線": { no: "68", pts: 4 },
     "横手山第1スカイB線": { no: "68", pts: 4 },
     "横手山第2スカイ": { no: "69", pts: 4 },
     "横手山第3スカイ": { no: "70", pts: 2 },
@@ -1547,9 +1546,12 @@ function renderLinearDifficultyBar(chartArr) {
 
 // 輔助函式：去除空白與「リフト」後進行比對，並將編號轉為可排序數值
 function lookupLiftMeta(rawLiftName) {
-    const clean = rawLiftName.replace(/^\d+[A-Z]?\s*/, '').replace(/\s+/g, '').replace(/リフト$/, '');
+    const clean = rawLiftName
+        .replace(/^\d+[A-Z]?\s*/, '')
+        .replace(/[\s\u3000]+/g, '')
+        .replace(/リフト$/, '');
     for (const [keyName, info] of Object.entries(LIFT_MAP_INFO)) {
-        const cleanKey = keyName.replace(/\s+/g, '').replace(/リフト$/, '');
+        const cleanKey = keyName.replace(/[\s\u3000]+/g, '').replace(/リフト$/, '');
         if (clean === cleanKey || clean.includes(cleanKey) || cleanKey.includes(clean)) {
             return info;
         }
@@ -1592,6 +1594,12 @@ function renderAreaSpecificLifts(areaKey) {
             targetItems = rawZoneItems.filter(
                 item => !item.resort.includes("西館山") && !item.lift.includes("西館山")
             );
+        } else if (areaKey === 'area4') {
+            // 第四區：過濾掉魔毯與重複的横手山第1スカイA線，對齊 60~74 清單
+            targetItems = rawZoneItems.filter(item => {
+                const noSpace = item.lift.replace(/[\s\u3000]+/g, '');
+                return !noSpace.includes("スカイレーター") && !noSpace.includes("横手山第1スカイA線");
+            });
         } else {
             targetItems = rawZoneItems;
         }
