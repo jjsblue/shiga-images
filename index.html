@@ -28,7 +28,7 @@
         align-items: center;
     }
 
-    /* 主導航框架 (支援電腦版橫排 + 手機版點擊展開/收合) */
+    /* 主導航框架 (支援電腦版橫排 + 手機版縮在左上角圖示膠囊) */
     .main-nav {
         width: 100%;
         background: linear-gradient(180deg, #1e5696 0%, #4dafe8 100%);
@@ -37,7 +37,7 @@
         z-index: 1000;
         box-shadow: 0 4px 12px rgba(0,0,0,0.18);
         border-radius: 0 0 20px 20px;
-        transition: all 0.3s ease;
+        transition: all 0.25s ease;
     }
 
     .nav-tabs {
@@ -68,30 +68,63 @@
         background: rgba(255,255,255,0.12);
     }
 
-    /* 📱 手機版專屬：預設只顯示當前頁籤，點擊整塊頂部再往下彈出全部頁籤 */
+    .nav-icon {
+        display: inline-block;
+    }
+
+    /* 📱 手機版專屬：縮小時只顯示左上角小圓角圖示膠囊，不遮擋畫面 */
     @media (max-width: 768px) {
-        .main-nav { padding: 4px 0; }
-        .main-nav:not(.nav-expanded) .nav-item { display: none; }
+        .main-nav:not(.nav-expanded) {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: auto;
+            border-radius: 0 0 22px 0;
+            padding: 0;
+            box-shadow: 2px 4px 12px rgba(30, 86, 150, 0.35);
+        }
+        .main-nav:not(.nav-expanded) .nav-tabs {
+            margin: 0;
+            padding: 0;
+        }
+        .main-nav:not(.nav-expanded) .nav-item {
+            display: none;
+        }
         .main-nav:not(.nav-expanded) .nav-item.active {
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 100%;
-            padding: 12px 16px;
-            font-size: 1.05em;
+            padding: 9px 12px;
             border-bottom: none;
             background: transparent;
+            gap: 4px;
+        }
+        .main-nav:not(.nav-expanded) .nav-item.active .nav-text {
+            display: none;
+        }
+        .main-nav:not(.nav-expanded) .nav-item.active .nav-icon {
+            font-size: 1.25em;
+            line-height: 1;
         }
         .main-nav:not(.nav-expanded) .nav-item.active::after {
-            content: "  ▼";
-            font-size: 0.75em;
-            margin-left: 8px;
-            opacity: 0.85;
+            content: "▼";
+            font-size: 0.65em;
+            opacity: 0.9;
+        }
+
+        /* 展開狀態：彈出完整選單 */
+        .main-nav.nav-expanded {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 4px 0;
+            border-radius: 0 0 20px 20px;
         }
         .main-nav.nav-expanded .nav-tabs {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            padding: 8px 12px 14px 12px;
+            padding: 10px 12px 14px 12px;
             gap: 6px;
         }
         .main-nav.nav-expanded .nav-item {
@@ -112,6 +145,12 @@
         max-width: 1000px;
         width: 95%;
         margin: 20px 0;
+    }
+
+    @media (max-width: 768px) {
+        .container {
+            margin-top: 14px;
+        }
     }
 
     .tab-content { display: none; animation: fadeIn 0.5s; }
@@ -137,105 +176,21 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        background: linear-gradient(135deg, #f0f7ff 0%, #e0f2fe 100%);
-        border: 2px solid #bae6fd;
-        border-radius: 12px;
-        padding: 14px 20px;
-        margin-bottom: 14px;
+        background: linear-gradient(180deg, #1e5696 0%, #4dafe8 100%);
+        border: none;
+        border-radius: 14px;
+        padding: 16px 20px;
+        margin-bottom: 16px;
         gap: 15px;
+        box-shadow: 0 4px 12px rgba(30, 86, 150, 0.2);
     }
     .banner-time { display: flex; flex-direction: column; align-items: center; flex: 1; }
-    .banner-time .year { font-size: 0.95em; color: #0369a1; font-weight: bold; }
-    .banner-time .datetime { font-size: 1.4em; font-weight: 800; color: #0c4a6e; }
-    .banner-divider { width: 2px; height: 42px; background-color: #bae6fd; }
+    .banner-time .year { font-size: 0.95em; color: #bae6fd; font-weight: bold; }
+    .banner-time .datetime { font-size: 1.45em; font-weight: 800; color: #ffffff; text-shadow: 0 1px 2px rgba(0,0,0,0.15); }
+    .banner-divider { width: 1.5px; height: 42px; background-color: rgba(255, 255, 255, 0.35); }
     .banner-night-ski { flex: 1.2; text-align: center; }
-    .night-title { font-size: 0.95em; font-weight: bold; color: #1e3a8a; margin-bottom: 4px; }
-    .night-list { font-size: 0.9em; color: #334155; font-weight: 600; line-height: 1.4; }
-
-    .lift-status-box {
-        background: #f8fafc;
-        border: 2px solid #cbd5e1;
-        border-radius: 12px;
-        padding: 14px 18px;
-        margin-bottom: 20px;
-    }
-    .lift-box-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        font-weight: 800;
-        color: #1e293b;
-        font-size: 0.98em;
-        border-bottom: 1.5px solid #e2e8f0;
-        padding-bottom: 8px;
-        margin-bottom: 10px;
-        gap: 8px;
-    }
-    .lift-box-header a {
-        font-size: 0.8em;
-        color: #0284c7;
-        text-decoration: none;
-        font-weight: normal;
-        flex-shrink: 0;
-    }
-    .lift-zones-container {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        max-height: 240px;
-        overflow-y: auto;
-        padding-right: 4px;
-    }
-    .lift-zone-group {
-        display: flex;
-        align-items: flex-start;
-        gap: 10px;
-        padding: 6px 8px;
-        background: #ffffff;
-        border-radius: 8px;
-        border: 1px solid #e2e8f0;
-        font-size: 0.88em;
-    }
-    .zone-tag {
-        flex-shrink: 0;
-        padding: 2px 8px;
-        border-radius: 6px;
-        font-weight: bold;
-        color: #fff;
-        font-size: 0.85em;
-        margin-top: 1px;
-    }
-    .zone-tag-1 { background: #3498db; }
-    .zone-tag-2 { background: #e67e22; }
-    .zone-tag-3 { background: #2ecc71; }
-    .zone-tag-4 { background: #9b59b6; }
-
-    .zone-items {
-        display: flex;
-        flex-direction: column;
-        gap: 4px;
-        width: 100%;
-    }
-    .lift-line {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        color: #334155;
-        border-bottom: 1px dashed #f1f5f9;
-        padding-bottom: 2px;
-        gap: 8px;
-    }
-    .lift-line:last-child { border-bottom: none; padding-bottom: 0; }
-    .status-badge {
-        font-size: 0.85em;
-        font-weight: bold;
-        padding: 1px 7px;
-        border-radius: 4px;
-        flex-shrink: 0;
-    }
-    .st-run { background: #dcfce7; color: #15803d; }
-    .st-pause { background: #fef9c3; color: #a16207; }
-    .st-stop { background: #fee2e2; color: #b91c1c; }
+    .night-title { font-size: 0.95em; font-weight: bold; color: #e0f2fe; margin-bottom: 4px; }
+    .night-list { font-size: 0.92em; color: #ffffff; font-weight: 700; line-height: 1.4; }
 
     .weather-cards-grid {
         display: grid;
@@ -243,7 +198,8 @@
         gap: 18px;
     }
     .weather-spot-card {
-        border: 2px solid #e2e8f0;
+        background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 55%, #e2e8f0 100%);
+        border: 2px solid #cbd5e1;
         border-radius: 14px;
         padding: 18px 20px;
         cursor: pointer;
@@ -253,6 +209,7 @@
     }
     .weather-spot-card:hover {
         transform: translateY(-4px);
+        border-color: #94a3b8;
         box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.12);
     }
     .weather-spot-card::after {
@@ -261,35 +218,11 @@
         top: 10px;
         right: 12px;
         font-size: 0.72em;
-        color: #94a3b8;
+        color: #64748b;
     }
     .weather-spot-card:hover::after { color: #0284c7; font-weight: bold; }
 
-    .weather-cards-grid .weather-spot-card:nth-child(1) {
-        background: linear-gradient(180deg, #ffffff 0%, #ffffff 45%, #bae6fd 100%);
-        border-color: #7dd3fc;
-    }
-    .weather-cards-grid .weather-spot-card:nth-child(1):hover { border-color: #3498db; }
-
-    .weather-cards-grid .weather-spot-card:nth-child(2) {
-        background: linear-gradient(180deg, #ffffff 0%, #ffffff 45%, #fed7aa 100%);
-        border-color: #fdba74;
-    }
-    .weather-cards-grid .weather-spot-card:nth-child(2):hover { border-color: #e67e22; }
-
-    .weather-cards-grid .weather-spot-card:nth-child(3) {
-        background: linear-gradient(180deg, #ffffff 0%, #ffffff 45%, #bbf7d0 100%);
-        border-color: #86efac;
-    }
-    .weather-cards-grid .weather-spot-card:nth-child(3):hover { border-color: #2ecc71; }
-
-    .weather-cards-grid .weather-spot-card:nth-child(4) {
-        background: linear-gradient(180deg, #ffffff 0%, #ffffff 45%, #e9d5ff 100%);
-        border-color: #d8b4fe;
-    }
-    .weather-cards-grid .weather-spot-card:nth-child(4):hover { border-color: #9b59b6; }
-
-    .spot-header { text-align: center; border-bottom: 1.5px dashed #e2e8f0; padding-bottom: 12px; margin-bottom: 14px; }
+    .spot-header { text-align: center; border-bottom: 1.5px dashed #cbd5e1; padding-bottom: 12px; margin-bottom: 14px; }
     .spot-name { font-size: 1.4em; font-weight: 800; color: #0f172a; }
     .spot-zone { font-size: 0.85em; color: #64748b; margin-top: 2px; }
     .spot-metrics { display: flex; flex-direction: column; gap: 12px; padding: 0 10px; }
@@ -300,9 +233,8 @@
     .snow-highlight { color: #0284c7; font-size: 1.15em; font-weight: 800; }
 
     @media (max-width: 600px) {
-        .weather-status-banner { flex-direction: column; padding: 12px; }
+        .weather-status-banner { flex-direction: column; padding: 14px 12px; }
         .banner-divider { width: 80%; height: 1.5px; }
-        .lift-zone-group { flex-direction: column; gap: 6px; }
         #weather .info-card { padding: 16px 10px; }
         .weather-cards-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -320,43 +252,63 @@
     }
 
     /* =========================================
-       官網風格：Lift map by area（互動總覽縮圖 + 01~04 區域切換 + 整合版地圖與資訊卡片）
+       官網風格：Lift map by area（01~04 橫排數字按鈕 + 小地圖輪廓 + 整合卡片）
        ========================================= */
     .shiga-official-map-box {
         background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
         border-radius: 12px;
-        padding: 22px 20px;
+        padding: 20px;
         margin-bottom: 20px;
         box-shadow: 0 4px 6px rgba(0,0,0,0.05);
     }
 
-    .official-header {
-        text-align: center;
-        margin-bottom: 14px;
-    }
-    .official-header .en-title {
-        font-size: 1.65em;
-        font-weight: 700;
-        color: #0284c7;
-        letter-spacing: 0.5px;
-        margin: 0;
-    }
-    .official-header .jp-sub {
-        font-size: 0.85em;
-        color: #475569;
-        margin-top: 2px;
-    }
-
-    /* 互動總覽輪廓地圖（點擊該區亮起水藍色） */
     .overview-selector-layout {
-        display: grid;
-        grid-template-columns: 1fr 1.15fr;
-        gap: 20px;
+        display: flex;
+        flex-direction: column;
         align-items: center;
-        background: rgba(255, 255, 255, 0.75);
+        gap: 14px;
+        background: rgba(255, 255, 255, 0.8);
         border-radius: 12px;
         padding: 16px;
         margin-bottom: 18px;
+    }
+
+    /* 01 ~ 04 由左至右橫排一列（僅顯示數字） */
+    .area-horizontal-tabs {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        width: 100%;
+        max-width: 480px;
+    }
+
+    .area-num-pill {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 0;
+        border-radius: 8px;
+        font-size: 1.35em;
+        font-weight: 700;
+        color: #1e293b;
+        background: #f1f5f9;
+        border: 1.5px solid #cbd5e1;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        user-select: none;
+    }
+
+    .area-num-pill:hover {
+        background: #e0f2fe;
+        border-color: #38bdf8;
+        color: #0284c7;
+    }
+
+    .area-num-pill.active {
+        background: linear-gradient(90deg, #00b4d8 0%, #0077b6 100%);
+        border-color: #0077b6;
+        color: #ffffff;
+        box-shadow: 0 4px 10px rgba(0, 119, 182, 0.25);
     }
 
     .silhouette-map-wrapper {
@@ -364,7 +316,7 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        position: relative;
+        width: 100%;
     }
 
     .shiga-silhouette-svg {
@@ -384,13 +336,6 @@
         stroke-width: 2;
         transition: all 0.3s ease;
     }
-    .zone-shape .shape-label {
-        fill: #475569;
-        font-size: 13px;
-        font-weight: 800;
-        pointer-events: none;
-        transition: all 0.3s ease;
-    }
     .zone-shape:hover .shape-fill {
         fill: #7dd3fc;
         stroke: #0284c7;
@@ -400,64 +345,6 @@
         stroke: #0369a1;
         stroke-width: 2.5;
         filter: drop-shadow(0 4px 8px rgba(0, 153, 204, 0.35));
-    }
-    .zone-shape.active .shape-label {
-        fill: #0077b6;
-        font-size: 14px;
-    }
-
-    /* 01 ~ 04 縱向選單 */
-    .area-vertical-list {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-    }
-
-    .area-num-btn {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        padding: 11px 16px;
-        border-radius: 6px;
-        cursor: pointer;
-        transition: all 0.25s ease;
-        background: transparent;
-    }
-    .area-num-btn:hover {
-        background: rgba(0, 153, 204, 0.08);
-    }
-    .area-num-btn .num {
-        font-size: 1.55em;
-        font-weight: 500;
-        color: #1e293b;
-        line-height: 1;
-        flex-shrink: 0;
-        width: 34px;
-    }
-    .area-num-btn .btn-texts {
-        display: flex;
-        flex-direction: column;
-    }
-    .area-num-btn .label {
-        font-size: 0.95em;
-        font-weight: 700;
-        color: #1e293b;
-        line-height: 1.3;
-    }
-    .area-num-btn .en-label {
-        font-size: 0.75em;
-        color: #64748b;
-        margin-top: 2px;
-    }
-
-    .area-num-btn.active {
-        background: linear-gradient(90deg, #00b4d8 0%, #0077b6 100%);
-        box-shadow: 0 4px 10px rgba(0, 119, 182, 0.22);
-    }
-    .area-num-btn.active .num,
-    .area-num-btn.active .label,
-    .area-num-btn.active .en-label {
-        color: #ffffff;
     }
 
     /* 上方雪道地圖 + 整合區域資訊展示區 */
@@ -470,10 +357,9 @@
     .top-trail-gallery-header {
         display: flex;
         justify-content: space-between;
-        align-items: center;
+        align-items: flex-start;
         margin-bottom: 14px;
-        flex-wrap: wrap;
-        gap: 8px;
+        gap: 10px;
     }
 
     /* 雪道地圖橫向左右滑動軌道 (零間距無殘影) */
@@ -575,34 +461,6 @@
         border-top: 1.5px solid #e2e8f0;
     }
 
-    .resort-list-box {
-        background: #f8fafc;
-        border: 1px solid #e2e8f0;
-        border-radius: 8px;
-        padding: 12px 16px;
-        margin-bottom: 14px;
-    }
-    .resort-list-title {
-        font-size: 0.85em;
-        font-weight: 700;
-        color: #475569;
-        margin-bottom: 8px;
-    }
-    .resort-tags-wrap {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-    }
-    .resort-pill {
-        background: #ffffff;
-        border: 1px solid #cbd5e1;
-        color: #1e293b;
-        padding: 4px 10px;
-        border-radius: 6px;
-        font-size: 0.88em;
-        font-weight: 600;
-    }
-
     .data-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
@@ -665,7 +523,7 @@
     .diff-seg-red   { background: #e74c3c; transition: width 0.4s ease; }
     .diff-seg-black { background: #34495e; transition: width 0.4s ease; }
 
-    /* 最下方：該區纜車運行列表（雙欄式） */
+    /* 該區纜車運行列表（雙欄式 + 防破框設定） */
     .bottom-lift-panel {
         background: #f1f5f9;
         border: 1px solid #cbd5e1;
@@ -745,7 +603,7 @@
     .st-box-stop { background: #94a3b8; color: #fff; padding: 2px 8px; font-size: 0.8em; font-weight: bold; border-radius: 2px; flex-shrink: 0; }
 
     @media (max-width: 768px) {
-        .overview-selector-layout { grid-template-columns: 1fr; gap: 12px; padding: 12px; }
+        .overview-selector-layout { gap: 10px; padding: 12px; }
         .official-lift-grid { grid-template-columns: minmax(0, 1fr); }
         .bottom-lift-panel { padding: 12px 10px; }
         .top-trail-gallery { padding: 14px 12px; }
@@ -803,24 +661,162 @@
     @media (max-width: 768px) {
         .responsive-img { max-width: 100%; }
     }
+  /* =========================================
+       機場交通查詢區塊樣式
+       ========================================= */
+    .airport-search-box {
+        background: #ffffff;
+        border: 1.5px solid #bae6fd;
+        border-radius: 10px;
+        padding: 14px;
+        margin-top: 10px;
+    }
+    .airport-controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: flex-end;
+    }
+    .airport-field {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 150px;
+        gap: 4px;
+    }
+    .airport-field label {
+        font-size: 0.85em;
+        font-weight: 700;
+        color: #0369a1;
+    }
+    .airport-field select {
+        padding: 9px 10px;
+        border: 1.5px solid #cbd5e1;
+        border-radius: 6px;
+        font-size: 0.95em;
+        font-weight: 600;
+        color: #1e293b;
+        background-color: #f8fafc;
+        cursor: pointer;
+    }
+    .airport-search-btn {
+        padding: 10px 20px;
+        background: linear-gradient(90deg, #0096c7 0%, #0077b6 100%);
+        color: #ffffff;
+        border: none;
+        border-radius: 6px;
+        font-size: 0.95em;
+        font-weight: bold;
+        cursor: pointer;
+        flex: 0 0 auto;
+        transition: opacity 0.2s;
+    }
+    .airport-search-btn:hover {
+        opacity: 0.88;
+    }
+    .airport-results {
+        margin-top: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .airport-train-card {
+        background: #f8fafc;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 12px 14px;
+    }
+    .airport-train-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        border-bottom: 1px dashed #cbd5e1;
+        padding-bottom: 6px;
+        margin-bottom: 8px;
+    }
+    .train-badge-nex {
+        background: #dc2626;
+        color: #fff;
+        font-size: 0.82em;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 4px;
+    }
+    .train-badge-sky {
+        background: #0284c7;
+        color: #fff;
+        font-size: 0.82em;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 4px;
+    }
+    .airport-dep-info {
+        font-size: 0.88em;
+        font-weight: 700;
+        color: #0f172a;
+    }
+    .airport-stations-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+    .airport-st-item {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        padding: 6px 8px;
+        text-align: center;
+    }
+    .airport-st-name {
+        font-size: 0.78em;
+        color: #64748b;
+        font-weight: 700;
+        margin-bottom: 2px;
+    }
+    .airport-st-time {
+        font-size: 0.86em;
+        font-weight: 700;
+        color: #1e293b;
+        line-height: 1.35;
+    }
+    @media (max-width: 600px) {
+        .airport-search-btn {
+            width: 100%;
+        }
+        .airport-stations-grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .airport-st-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            text-align: right;
+            padding: 6px 10px;
+        }
+        .airport-st-name {
+            margin-bottom: 0;
+            text-align: left;
+        }
+    }
 </style>
 </head>
 <body>
 
 <nav class="main-nav">
     <ul class="nav-tabs">
-        <li class="nav-item" data-tab="weather" onclick="switchMainTab('weather')">🌤️ 雪場天氣</li>
-        <li class="nav-item" data-tab="trailmap" onclick="switchMainTab('trailmap')">🗺️ 雪道地圖</li>
-        <li class="nav-item" data-tab="tickets" onclick="switchMainTab('tickets')">🎫 雪票購買</li>
-        <li class="nav-item" data-tab="hotels" onclick="switchMainTab('hotels')">🏨 旅館資訊</li>
-        <li class="nav-item" data-tab="transport" onclick="switchMainTab('transport')">🚌 交通資訊</li>
-        <li class="nav-item" data-tab="flights" onclick="switchMainTab('flights')">✈️ 出入境資訊</li>
+        <li class="nav-item" data-tab="weather" onclick="switchMainTab('weather')"><span class="nav-icon">🌤️</span><span class="nav-text"> 雪場天氣</span></li>
+        <li class="nav-item" data-tab="trailmap" onclick="switchMainTab('trailmap')"><span class="nav-icon">🗺️</span><span class="nav-text"> 雪道地圖</span></li>
+        <li class="nav-item" data-tab="tickets" onclick="switchMainTab('tickets')"><span class="nav-icon">🎫</span><span class="nav-text"> 雪票購買</span></li>
+        <li class="nav-item" data-tab="hotels" onclick="switchMainTab('hotels')"><span class="nav-icon">🏨</span><span class="nav-text"> 旅館資訊</span></li>
+        <li class="nav-item" data-tab="transport" onclick="switchMainTab('transport')"><span class="nav-icon">🚌</span><span class="nav-text"> 交通資訊</span></li>
+        <li class="nav-item" data-tab="flights" onclick="switchMainTab('flights')"><span class="nav-icon">✈️</span><span class="nav-text"> 出入境資訊</span></li>
     </ul>
 </nav>
 
 <div class="container">
  
-<!-- 1. 🌤️ 雪場天氣與纜車運行狀況分頁 -->
+<!-- 1. 🌤️ 雪場天氣分頁 -->
 <div id="weather" class="tab-content">
     <div class="info-card" style="max-width: 850px; margin: 0 auto;">
         <div style="text-align: center; margin-bottom: 16px;">
@@ -841,7 +837,8 @@
                 <div class="night-list" id="night-ski-list">載入中...</div>
             </div>
         </div>
-<div class="weather-cards-grid">
+
+        <div class="weather-cards-grid">
             <div class="weather-spot-card card-zone1" onclick="goToTrailMap('area1')">
                 <div class="spot-header">
                     <div class="spot-name">燒額山</div>
@@ -904,83 +901,56 @@
     </div>
 </div>
 
-<!-- 2. 🗺️ 雪道地圖分頁（互動高亮縮圖 + 整合式地圖與區域資訊 + 雙欄纜車列表） -->
+<!-- 2. 🗺️ 雪道地圖分頁 -->
 <div id="trailmap" class="tab-content">
     <div class="shiga-official-map-box">
-        <div class="official-header">
-        </div>
-
         <div class="overview-selector-layout">
-            <!-- 左側：志賀高原全區地理相對位置輪廓圖 -->
+            <!-- 上方：01 ~ 04 由左至右橫排一列（僅顯示數字） -->
+            <div class="area-horizontal-tabs">
+                <div class="area-num-pill map-node" data-target="area1">01</div>
+                <div class="area-num-pill map-node active" data-target="area2">02</div>
+                <div class="area-num-pill map-node" data-target="area3">03</div>
+                <div class="area-num-pill map-node" data-target="area4">04</div>
+            </div>
+
+            <!-- 下方：志賀高原全區地理相對位置輪廓圖 -->
             <div class="silhouette-map-wrapper">
                 <svg viewBox="0 0 360 190" class="shiga-silhouette-svg" aria-label="志賀高原分區互動位置圖">
-    <line x1="95" y1="68" x2="145" y2="85" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,4"/>
-    <line x1="175" y1="115" x2="195" y2="145" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,4"/>
+                    <line x1="95" y1="68" x2="145" y2="85" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,4"/>
+                    <line x1="175" y1="115" x2="195" y2="145" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,4"/>
 
-    <g class="zone-shape map-node" data-target="area1">
-        <path class="shape-fill" d="M22,38 L38,26 L56,48 L72,22 L92,35 L108,58 L95,82 L75,78 L58,92 L35,76 L18,52 Z"/>
-    </g>
+                    <g class="zone-shape map-node" data-target="area1">
+                        <path class="shape-fill" d="M22,38 L38,26 L56,48 L72,22 L92,35 L108,58 L95,82 L75,78 L58,92 L35,76 L18,52 Z"/>
+                    </g>
 
-    <g class="zone-shape map-node active" data-target="area2">
-        <path class="shape-fill" d="M122,55 L155,38 L182,52 L175,82 L195,98 L185,124 L152,118 L132,96 L115,82 Z"/>
-    </g>
+                    <g class="zone-shape map-node active" data-target="area2">
+                        <path class="shape-fill" d="M122,55 L155,38 L182,52 L175,82 L195,98 L185,124 L152,118 L132,96 L115,82 Z"/>
+                    </g>
 
-    <g class="zone-shape map-node" data-target="area3">
-        <path class="shape-fill" d="M188,132 L215,128 L226,152 L212,182 L192,175 L186,152 Z"/>
-    </g>
+                    <g class="zone-shape map-node" data-target="area3">
+                        <path class="shape-fill" d="M188,132 L215,128 L226,152 L212,182 L192,175 L186,152 Z"/>
+                    </g>
 
-    <g class="zone-shape map-node" data-target="area4">
-        <path class="shape-fill" d="M298,42 L322,32 L332,58 L318,95 L328,125 L302,148 L278,132 L285,95 L292,65 Z"/>
-    </g>
-</svg>
-                <span style="font-size: 0.75em; color: #64748b; margin-top: 4px;">👆 點擊色塊可切換對應區域（04區需搭接駁車）</span>
-            </div>
-
-            <!-- 右側：01 ~ 04 區域選擇列 -->
-            <div class="area-vertical-list">
-                <div class="area-num-btn map-node" data-target="area1">
-                    <span class="num">01</span>
-                    <div class="btn-texts">
-                        <span class="label">奧志賀・燒額山區域</span>
-                        <span class="en-label">Okushiga / Yakebitai Area</span>
-                    </div>
-                </div>
-                <div class="area-num-btn map-node active" data-target="area2">
-                    <span class="num">02</span>
-                    <div class="btn-texts">
-                        <span class="label">一之瀨・高天原・東館山・西館山・發哺・寺小屋</span>
-                        <span class="en-label">Shiga Kogen Central Area</span>
-                    </div>
-                </div>
-                <div class="area-num-btn map-node" data-target="area3">
-                    <span class="num">03</span>
-                    <div class="btn-texts">
-                        <span class="label">太陽谷・丸池・蓮池・Giant 門戶區</span>
-                        <span class="en-label">Sunvalley / Maruike / Hasuike / Giant Area</span>
-                    </div>
-                </div>
-                <div class="area-num-btn map-node" data-target="area4">
-                    <span class="num">04</span>
-                    <div class="btn-texts">
-                        <span class="label">熊之湯・橫手山・涉峠區域</span>
-                        <span class="en-label">Kumanoyu / Yokoteyama / Shibutoge Area</span>
-                    </div>
-                </div>
+                    <g class="zone-shape map-node" data-target="area4">
+                        <path class="shape-fill" d="M298,42 L322,32 L332,58 L318,95 L328,125 L302,148 L278,132 L285,95 L292,65 Z"/>
+                    </g>
+                </svg>
+                <span style="font-size: 0.75em; color: #64748b; margin-top: 4px;">👆 點擊數字或色塊切換區域（04區需搭接駁車）</span>
             </div>
         </div>
 
-        <!-- 整合區塊：02 中央區標題 + 左右滑動雪道地圖 + 該區雪場清單 + 交通/數據 + 橫向難易度條 -->
+        <!-- 整合區塊：頂部整合中英文標題 + 左右滑動雪道地圖 + 該區纜車資訊 + 交通/數據 + 橫向難易度條 -->
         <div class="top-trail-gallery">
             <div class="top-trail-gallery-header" style="border-bottom: 1.5px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 14px;">
-    <div style="display: flex; align-items: center; gap: 14px; text-align: left;">
-        <span id="area-big-num" style="font-size: 2.3em; font-weight: 300; color: #94a3b8; line-height: 1; flex-shrink: 0;">02</span>
-        <div style="text-align: left;">
-            <h3 id="area-title" style="margin: 0; font-size: 1.25em; color: #0f172a;">中央區</h3>
-            <span id="area-en-sub" style="font-size: 0.82em; color: #64748b; font-weight: 600;">Shiga Kogen Central Area</span>
-        </div>
-    </div>
-    <span style="font-size: 0.82em; color: #0284c7; font-weight: bold;">🔍 點擊放大</span>
-</div>
+                <div style="display: flex; align-items: flex-start; gap: 12px; text-align: left; flex: 1; min-width: 0;">
+                    <span id="area-big-num" style="font-size: 2.2em; font-weight: 300; color: #94a3b8; line-height: 1; flex-shrink: 0;">02</span>
+                    <div style="text-align: left; min-width: 0;">
+                        <h3 id="area-title" style="margin: 0; font-size: 1.15em; color: #0f172a; line-height: 1.35;">中央區  一之瀨・高天原・東館山・西館山・發哺・寺小屋</h3>
+                        <span id="area-en-sub" style="display: block; font-size: 0.8em; color: #64748b; font-weight: 600; margin-top: 2px;">Shiga Kogen Central Area</span>
+                    </div>
+                </div>
+                <span style="font-size: 0.8em; color: #0284c7; font-weight: bold; flex-shrink: 0; white-space: nowrap;">🔍 點擊放大</span>
+            </div>
 
             <!-- 左右滑動雪道地圖 -->
             <div class="gallery-carousel-wrapper">
@@ -990,52 +960,52 @@
             </div>
             <div class="gallery-dots" id="gallery-dots"></div>
 
-           <!-- 併入的區域資訊區 -->
-<div class="integrated-area-details">
-    <!-- 1. 原本「該區包含雪場」的位置，改放「該區纜車資訊」 -->
-    <div class="bottom-lift-panel" style="margin-bottom: 16px; padding: 16px 18px; box-shadow: none;">
-        <div class="official-lift-title">
-            <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px;">
-                <span>🚡 該區纜車資訊（左側方框為地圖編號）</span>
-                <span style="display: inline-block; background: #fef9c3; color: #854d0e; border: 1px solid #fde047; font-size: 0.78em; font-weight: 700; padding: 1px 6px; border-radius: 4px;">回數券點數</span>
+            <!-- 併入的區域資訊區 -->
+            <div class="integrated-area-details">
+                <!-- 1. 該區纜車資訊 -->
+                <div class="bottom-lift-panel" style="margin-bottom: 16px; padding: 16px 18px; box-shadow: none;">
+                    <div class="official-lift-title">
+                        <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px;">
+                            <span>🚡 該區纜車資訊（左側方框為地圖編號）</span>
+                            <span style="display: inline-block; background: #fef9c3; color: #854d0e; border: 1px solid #fde047; font-size: 0.78em; font-weight: 700; padding: 1px 6px; border-radius: 4px;">回數券點數</span>
+                        </div>
+                        <a href="https://www.shigakogen-ski.or.jp/lift/index.php" target="_blank" rel="noopener noreferrer" style="font-size: 0.85em; color: #0284c7; text-decoration: none; font-weight: normal; flex-shrink: 0;">
+                            官網來源 ↗
+                        </a>
+                    </div>
+                    <div class="official-lift-grid" id="area-specific-lifts">
+                        <div style="color: #64748b; font-size: 0.9em;">載入該區纜車運行狀態中...</div>
+                    </div>
+                </div>
+
+                <!-- 2. 交通提醒 -->
+                <div class="highlight-transport" id="area-transport">
+                    <strong>🚗 交通方式：</strong> 絕佳的滑行樞紐！可直接透過雪道與纜車連通第一區 (北) 與第三區 (門戶)。
+                </div>
+
+                <!-- 3. 三項數據卡片 -->
+                <div class="data-grid">
+                    <div class="data-card">
+                        <h4>最高海拔</h4>
+                        <p id="data-elevation">2,060m</p>
+                    </div>
+                    <div class="data-card">
+                        <h4>最大斜度</h4>
+                        <p id="data-slope">約 36°</p>
+                    </div>
+                    <div class="data-card">
+                        <h4>最長滑走距離</h4>
+                        <p id="data-distance">2,500m～3,500m</p>
+                    </div>
+                </div>
+
+                <!-- 4. 橫向一直線雪道難易度比例條 -->
+                <div class="difficulty-linear-box">
+                    <div class="difficulty-linear-title">📊 雪道難易度比例</div>
+                    <div class="diff-labels-row" id="diff-labels-row"></div>
+                    <div class="diff-bar-track" id="diff-bar-track"></div>
+                </div>
             </div>
-            <a href="https://www.shigakogen-ski.or.jp/lift/index.php" target="_blank" rel="noopener noreferrer" style="font-size: 0.85em; color: #0284c7; text-decoration: none; font-weight: normal; flex-shrink: 0;">
-                官網來源 ↗
-            </a>
-        </div>
-        <div class="official-lift-grid" id="area-specific-lifts">
-            <div style="color: #64748b; font-size: 0.9em;">載入該區纜車運行狀態中...</div>
-        </div>
-    </div>
-
-    <!-- 2. 交通提醒 -->
-    <div class="highlight-transport" id="area-transport">
-        <strong>🚗 交通方式：</strong> 絕佳的滑行樞紐！可直接透過雪道與纜車連通第一區 (北) 與第三區 (門戶)。
-    </div>
-
-    <!-- 3. 三項數據卡片 -->
-    <div class="data-grid">
-        <div class="data-card">
-            <h4>最高海拔</h4>
-            <p id="data-elevation">2,060m</p>
-        </div>
-        <div class="data-card">
-            <h4>最大斜度</h4>
-            <p id="data-slope">約 36°</p>
-        </div>
-        <div class="data-card">
-            <h4>最長滑走距離</h4>
-            <p id="data-distance">依路線變換</p>
-        </div>
-    </div>
-
-    <!-- 4. 橫向一直線雪道難易度比例條 -->
-    <div class="difficulty-linear-box">
-        <div class="difficulty-linear-title">📊 雪道難易度比例</div>
-        <div class="diff-labels-row" id="diff-labels-row"></div>
-        <div class="diff-bar-track" id="diff-bar-track"></div>
-    </div>
-</div>
         </div> 
     </div> 
 </div>
@@ -1213,11 +1183,58 @@
             <h2 style="margin-bottom: 5px;">🚌 聯外交通</h2>
             <span style="font-size: 0.85em; color: #666;">（點擊時刻表圖片可放大檢視）</span>
         </div>
+      <!-- ✈️ 機場交通查詢區塊（含購票入口超連結） -->
+        <div style="background:#e8f4fd; padding:15px; border-radius:8px; margin-bottom:18px; border-left: 5px solid #3498db; text-align: left; line-height: 1.6;">
+            <strong>✈️ 機場交通（成田機場 ↔ 東京 / 京成上野）：</strong>
+            可查詢 <a href="https://japantravel.navitime.com/zh-tw/v-reserve/jr/express/narita-express/" target="_blank" rel="noopener noreferrer" style="color: #0284c7; font-weight: bold; text-decoration: underline;">JR 成田特快 N'EX ↗</a>（停靠東京）與 <a href="https://www.keisei.co.jp/keisei/tetudou/skyliner/e-ticket/zht/" target="_blank" rel="noopener noreferrer" style="color: #0284c7; font-weight: bold; text-decoration: underline;">京成電鐵 Skyliner ↗</a>（停靠京成上野）最接近選擇時間的 3 班列車。
+
+            <div class="airport-search-box">
+                <div class="airport-controls">
+                    <div class="airport-field">
+                        <label for="airport-station">搭乘車站</label>
+                        <select id="airport-station">
+                            <option value="東京">東京</option>
+                            <option value="京成上野">京成上野</option>
+                            <option value="成田">成田</option>
+                        </select>
+                    </div>
+
+                    <div class="airport-field">
+                        <label for="airport-time">搭乘時間（24時制）</label>
+                        <select id="airport-time">
+                            <option value="05:00">05:00</option>
+                            <option value="06:00">06:00</option>
+                            <option value="07:00">07:00</option>
+                            <option value="08:00" selected>08:00</option>
+                            <option value="09:00">09:00</option>
+                            <option value="10:00">10:00</option>
+                            <option value="11:00">11:00</option>
+                            <option value="12:00">12:00</option>
+                            <option value="13:00">13:00</option>
+                            <option value="14:00">14:00</option>
+                            <option value="15:00">15:00</option>
+                            <option value="16:00">16:00</option>
+                            <option value="17:00">17:00</option>
+                            <option value="18:00">18:00</option>
+                            <option value="19:00">19:00</option>
+                            <option value="20:00">20:00</option>
+                            <option value="21:00">21:00</option>
+                            <option value="22:00">22:00</option>
+                            <option value="23:00">23:00</option>
+                        </select>
+                    </div>
+
+                    <button type="button" class="airport-search-btn" onclick="searchAirportTrains()">🔍 搜尋</button>
+                </div>
+
+                <div id="airport-results" class="airport-results"></div>
+            </div>
+        </div>
 
         <div style="background:#e8f4fd; padding:15px; border-radius:8px; margin-bottom:18px; border-left: 5px solid #3498db; text-align: left; line-height: 1.6;">
             <strong><a href="https://timetables.jreast.co.jp/#content4" target="_blank" rel="noopener noreferrer">北陸新幹線 ↗</a>（東京/上野 ↔ 長野站）：</strong>
             搭乘「北陸新幹線」前往長野站，單程費用約為 8,000 至 9,000 日圓。
-            <img src="https://github.com/jjsblue/shiga-images/blob/main/SHINKANSEN.jpg?raw=true" 
+            <img src="https://github.com/jjsblue/shiga-images/blob/main/Shingansen_26-27.jpeg?raw=true" 
                  alt="26-27北陸新幹線時刻表" 
                  class="responsive-img"
                  style="cursor: pointer; transition: 0.3s;" 
@@ -1255,27 +1272,8 @@
                 時刻表中的 <span style="border: 1.5px solid #1e5696; padding: 1px 6px; border-radius: 4px; color: #1e5696; font-weight: bold;">藍色框區塊</span> 為免費接駁時間。<br>
                 若是從山下「湯田中站」往返，或是搭乘「藍色框以外」區間，一定要記得抽取整理券並支付車資（例如：湯田中 ➔ 奧志賀高原 單程 ¥1,100）。
             </p>
-            <!-- 已隱藏原本的 PDF 按鈕與 iframe 預覽
-            <a href="https://www.shigakogen.gr.jp/manage/wp-content/uploads/2026/10/26-27-Winter-Bus-Timetable_to.pdf" target="_blank" rel="noopener noreferrer" style="display: inline-block; background: #f06d06; color: #fff; padding: 8px 16px; text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 0.9em; margin-top: 5px;">
-                📱 點此全螢幕開啟 / 下載官方 PDF
-            </a>
-            -->
         </div>
 
-        <!-- 已隱藏原本的 PDF 預覽視窗
-        <div style="margin-top: 20px; border-radius: 8px; overflow: hidden; border: 1px solid #ddd; height: 60vh; min-height: 500px; position: relative;">
-            <iframe
-                src="./pdf-viewer.html"
-                width="100%"
-                height="100%"
-                style="border: none;"
-                title="Shiga Kogen Shuttle Bus Timetable"
-                loading="lazy">
-            </iframe>
-        </div>
-        -->
-
-        <!-- 改用兩張時刻表圖片（支援點擊放大） -->
         <div style="display: flex; flex-direction: column; gap: 15px; margin-top: 20px;">
             <img src="https://github.com/jjsblue/shiga-images/blob/main/26-27-Winter-Bus-Timetable_to.jpg?raw=true" 
                  alt="26-27 志賀高原接駁巴士時刻表（往志賀高原上山）" 
@@ -1296,14 +1294,14 @@
     </div>
 </div>
 
-<!-- 6. ✈️ 出入境資訊分頁 -->
+<!-- 6. ✈️ 出入境資訊分頁（已改為純白底色卡片） -->
 <div id="flights" class="tab-content">
     <div style="text-align: center;">
-        <div class="info-card" style="background-color: #c2f3ff;">
+        <div class="info-card">
             <h2 style="margin-top:0;"><a href="https://services.digital.go.jp/zh-cmn-hant/visit-japan-web/" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;">日本入境網站VJW ↗</a></h2>
             <p style="font-size: 0.9em; color: #666">行動電源攜帶上限2顆 / 出發前填寫VJW，並把 QR Code 截圖保存到手機裡加速通關</p>
         </div>
-        <div class="info-card" style="background-color: #9ccdd9;">
+        <div class="info-card">
             <h2 style="margin-top:0;">日本退稅新制</h2>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-top: 20px;">
                 <img src="https://github.com/jjsblue/shiga-images/blob/main/taxrefund_1103.jpg?raw=true" 
@@ -1322,7 +1320,7 @@
 
 <script>
 // ==========================================
-// 1. Tab 切換功能（支援網址 Hash 與手機展開/收合）
+// 1. Tab 切換功能（支援網址 Hash 與手機左上角縮合）
 // ==========================================
 const VALID_TABS = ['weather', 'flights', 'trailmap', 'hotels', 'tickets', 'transport'];
 const DEFAULT_TAB = 'weather';
@@ -1459,7 +1457,7 @@ let currentSelectedArea = 'area2';
 const areaData = {
     area1: {
         num: "01",
-        title: "奧志賀・燒額山",
+        title: "奧志賀・燒額山區域",
         enSub: "Okushiga / Yakebitai Area",
         resorts: ["焼額山スキー場", "奥志賀高原スキー場"],
         transport: "<strong>🚗 交通方式：</strong> 可透過山頂纜車與雪道一路滑行至中央區；亦可搭乘免費接駁巴士往返蓮池等區域。",
@@ -1473,7 +1471,7 @@ const areaData = {
     },
     area2: {
         num: "02",
-        title: "中央區",
+        title: "中央區  一之瀨・高天原・東館山・西館山・發哺・寺小屋",
         enSub: "Shiga Kogen Central Area",
         resorts: [
             "一の瀬山の神スキー場",
@@ -1487,7 +1485,7 @@ const areaData = {
             "発哺ブナ平スキー場"
         ],
         transport: "<strong>🚗 交通方式：</strong> 絕佳的滑行樞紐！可直接透過雪道與纜車連通第一區 (北) 與第三區 (門戶)。",
-        elevation: "2,060m", slope: "約 36°", distance: "依路線變換", chart: [40, 40, 20],
+        elevation: "2,060m", slope: "約 36°", distance: "2,500m～3,500m", chart: [40, 40, 20],
         images: [
             "https://github.com/jjsblue/shiga-images/blob/main/MAP_02.jpeg?raw=true",
             "https://raw.githubusercontent.com/jjsblue/shiga-images/main/%E4%B8%80%E4%B9%8B%E7%80%A8.png",
@@ -1497,7 +1495,7 @@ const areaData = {
     },
     area3: {
         num: "03",
-        title: "門戶玄關區",
+        title: "門戶區 太陽谷・丸池・蓮池・Giant",
         enSub: "Sunvalley / Maruike / Hasuike / Giant Area",
         resorts: [
             "ジャイアントスキー場",
@@ -1506,7 +1504,7 @@ const areaData = {
             "サンバレースキー場"
         ],
         transport: "<strong>🚗 交通方式：</strong> 從外部搭乘巴士抵達的第一站。可透過雪道輕鬆滑行至中央區。",
-        elevation: "約 1,500m", slope: "約 26°", distance: "中短距離", chart: [60, 30, 10],
+        elevation: "約 1,500m", slope: "約 26°", distance: "1,000m～1,500m", chart: [60, 30, 10],
         images: [
             "https://github.com/jjsblue/shiga-images/blob/main/MAP_03.png?raw=true",
             "https://raw.githubusercontent.com/jjsblue/shiga-images/main/%E4%B8%B8%E6%B1%A0%E8%93%AE%E6%B1%A0.jpg"
@@ -1514,7 +1512,7 @@ const areaData = {
     },
     area4: {
         num: "04",
-        title: "橫手山・熊之湯",
+        title: "熊之湯・橫手山・涉峠區域",
         enSub: "Kumanoyu / Yokoteyama / Shibutoge Area",
         resorts: ["渋峠スキー場", "横手山スキー場", "熊の湯スキー場"],
         transport: "<strong>⚠️ 交通注意：</strong> 地理位置完全獨立！無法透過雪道滑行至其他區，<strong>必須</strong>依賴免費接駁巴士往返中央區或山之駅。",
@@ -1608,7 +1606,7 @@ function renderAreaSpecificLifts(areaKey) {
         } else if (areaKey === 'area4') {
             // 第四區：過濾掉魔毯與重複的横手山第1スカイA線，對齊 60~74 清單
             targetItems = rawZoneItems.filter(item => {
-                const noSpace = item.lift.replace(/[\s\u3000]+/g, '');
+                const noSpace = item.lift.normalize('NFKC').replace(/[\s\u3000]+/g, '');
                 return !noSpace.includes("スカイレーター") && !noSpace.includes("横手山第1スカイA線");
             });
         } else {
@@ -1659,12 +1657,12 @@ function updateDashboard(areaKey) {
     currentSelectedArea = areaKey;
     const data = areaData[areaKey];
 
-    // 同步亮起總覽縮圖輪廓與右側 01~04 按鈕
+    // 同步亮起總覽縮圖輪廓與上方 01~04 數字按鈕
     document.querySelectorAll('.map-node').forEach(node => {
         node.classList.toggle('active', node.getAttribute('data-target') === areaKey);
     });
 
-    // 1. 更新標題：02 + 中央區 + 英文副標（安全防呆）
+    // 1. 更新整合後的大區塊頂部標題：數字 + 中英文名稱
     const bigNumEl = document.getElementById('area-big-num');
     const titleEl = document.getElementById('area-title');
     const enSubEl = document.getElementById('area-en-sub');
@@ -1723,15 +1721,7 @@ function updateDashboard(areaKey) {
         };
     }
 
-    // 3. 更新該區所有雪場膠囊清單
-    const resortListEl = document.getElementById('area-resorts-list');
-    if (resortListEl) {
-        resortListEl.innerHTML = (data.resorts || [])
-            .map(name => `<span class="resort-pill">${name}</span>`)
-            .join('');
-    }
-
-    // 4. 更新交通方式與三項數據
+    // 3. 更新交通方式與三項數據
     const transportBox = document.getElementById('area-transport');
     if (transportBox) {
         transportBox.innerHTML = data.transport;
@@ -1753,10 +1743,10 @@ function updateDashboard(areaKey) {
     if (slopeEl) slopeEl.innerText = data.slope;
     if (distEl) distEl.innerText = data.distance;
 
-    // 5. 更新一直線難易度比例條
+    // 4. 更新一直線難易度比例條
     renderLinearDifficultyBar(data.chart);
 
-    // 6. 更新最下方該區纜車運行列表
+    // 5. 更新該區纜車運行列表
     renderAreaSpecificLifts(areaKey);
 }
 
@@ -1841,69 +1831,6 @@ function renderCurrentRealTime() {
     if (timeEl) timeEl.innerText = `${month}月${day}日 ${ampm} ${hours}:${minutes}`;
 }
 
-function renderLiftStatusBox(liftStatusData) {
-    const container = document.getElementById('lift-zones-container');
-    if (!container) return;
-
-    const zones = [
-        { key: "第一區", tagClass: "zone-tag-1" },
-        { key: "第二區", tagClass: "zone-tag-2" },
-        { key: "第三區", tagClass: "zone-tag-3" },
-        { key: "第四區", tagClass: "zone-tag-4" }
-    ];
-
-    let html = "";
-    zones.forEach(z => {
-        const items = (liftStatusData && liftStatusData[z.key]) ? liftStatusData[z.key] : [];
-        let linesHtml = "";
-
-        if (items.length === 0) {
-            linesHtml = `<div class="lift-line" style="color: #94a3b8;">無即時運行資訊（休止中）</div>`;
-        } else {
-            linesHtml = items.map(item => {
-                let badgeClass = "st-stop";
-                if (item.status.includes("運行中") || item.status.includes("営業")) {
-                    badgeClass = "st-run";
-                } else if (item.status.includes("暫停") || item.status.includes("見合わせ")) {
-                    badgeClass = "st-pause";
-                }
-
-                const cleanLiftName = item.lift.replace(/^\d+[A-Z]?\s*/, '').trim();
-                let metaBadgeHtml = "";
-                for (const [keyName, info] of Object.entries(LIFT_MAP_INFO)) {
-                    if (cleanLiftName.includes(keyName) || keyName.includes(cleanLiftName)) {
-                        const parts = [];
-                        if (info.no) parts.push(`No.${info.no}`);
-                        if (info.pts) parts.push(`${info.pts}點`);
-                        if (parts.length > 0) {
-                            metaBadgeHtml = `<span style="display:inline-block; background:#fef9c3; color:#854d0e; border:1px solid #fde047; font-size:0.78em; font-weight:700; padding:1px 6px; border-radius:4px; margin-left:6px; white-space:nowrap;">${parts.join('・')}</span>`;
-                        }
-                        break;
-                    }
-                }
-
-                return `
-                    <div class="lift-line">
-                        <span style="flex: 1; min-width: 0;">
-                            <strong>${item.resort}</strong> ${item.lift}${metaBadgeHtml}
-                        </span>
-                        <span class="status-badge ${badgeClass}">${item.status}</span>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        html += `
-            <div class="lift-zone-group">
-                <span class="zone-tag ${z.tagClass}">${z.key}</span>
-                <div class="zone-items">${linesHtml}</div>
-            </div>
-        `;
-    });
-
-    container.innerHTML = html;
-}
-
 document.addEventListener("DOMContentLoaded", function() {
     renderCurrentRealTime();
     setInterval(renderCurrentRealTime, 1000);
@@ -1915,7 +1842,6 @@ document.addEventListener("DOMContentLoaded", function() {
 
             if (!data) {
                 if (nightEl) nightEl.innerText = "無";
-                renderLiftStatusBox(null);
                 return;
             }
 
@@ -1926,7 +1852,6 @@ document.addEventListener("DOMContentLoaded", function() {
             }
 
             cachedLiftStatus = data.lift_status || null;
-            renderLiftStatusBox(cachedLiftStatus);
             renderAreaSpecificLifts(currentSelectedArea);
 
             const spots = ['yakebitai', 'ichinose', 'hasuike', 'yokoteyama'];
@@ -1957,7 +1882,6 @@ document.addEventListener("DOMContentLoaded", function() {
             console.warn("讀取資料失敗:", err);
             const nightEl = document.getElementById('night-ski-list');
             if (nightEl) nightEl.innerText = "無";
-            renderLiftStatusBox(null);
         });
 });
 
@@ -1978,6 +1902,217 @@ document.addEventListener('DOMContentLoaded', () => {
     const observer = new MutationObserver(() => forceTextArrows());
     observer.observe(document.body, { childList: true, subtree: true, characterData: true });
 });
+  // ==========================================
+// 6. 機場交通時刻表查詢（成田特快 N'EX & 京成 Skyliner）
+// ==========================================
+const AIRPORT_TRAINS = [
+    // --- 東京 → 成田機場 (JR 成田特快 N'EX) ---
+    { line: "N'EX", name: "成田特快 1號", depStation: "東京", depTime: "06:18", tokyo: "06:18 (發車)", ueno: "—", narita: "07:17 (第2・3航廈) / 07:19 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 3號", depStation: "東京", depTime: "07:00", tokyo: "07:00 (發車)", ueno: "—", narita: "07:56 (第2・3航廈) / 07:58 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 5號", depStation: "東京", depTime: "07:31", tokyo: "07:31 (發車)", ueno: "—", narita: "08:34 (第2・3航廈) / 08:36 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 7號", depStation: "東京", depTime: "07:56", tokyo: "07:56 (發車)", ueno: "—", narita: "09:00 (第2・3航廈) / 09:02 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 9號", depStation: "東京", depTime: "08:30", tokyo: "08:30 (發車)", ueno: "—", narita: "09:27 (第2・3航廈) / 09:29 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 11號", depStation: "東京", depTime: "09:00", tokyo: "09:00 (發車)", ueno: "—", narita: "09:56 (第2・3航廈) / 09:58 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 13號", depStation: "東京", depTime: "09:30", tokyo: "09:30 (發車)", ueno: "—", narita: "10:26 (第2・3航廈) / 10:28 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 15號", depStation: "東京", depTime: "10:03", tokyo: "10:03 (發車)", ueno: "—", narita: "10:56 (第2・3航廈) / 10:58 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 17號", depStation: "東京", depTime: "10:33", tokyo: "10:33 (發車)", ueno: "—", narita: "11:25 (第2・3航廈) / 11:27 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 19號", depStation: "東京", depTime: "11:03", tokyo: "11:03 (發車)", ueno: "—", narita: "11:55 (第2・3航廈) / 11:57 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 21號", depStation: "東京", depTime: "11:33", tokyo: "11:33 (發車)", ueno: "—", narita: "12:29 (第2・3航廈) / 12:31 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 23號", depStation: "東京", depTime: "12:03", tokyo: "12:03 (發車)", ueno: "—", narita: "12:56 (第2・3航廈) / 12:58 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 25號", depStation: "東京", depTime: "12:33", tokyo: "12:33 (發車)", ueno: "—", narita: "13:25 (第2・3航廈) / 13:26 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 27號", depStation: "東京", depTime: "13:03", tokyo: "13:03 (發車)", ueno: "—", narita: "13:55 (第2・3航廈) / 13:57 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 29號", depStation: "東京", depTime: "13:33", tokyo: "13:33 (發車)", ueno: "—", narita: "14:29 (第2・3航廈) / 14:31 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 31號", depStation: "東京", depTime: "14:03", tokyo: "14:03 (發車)", ueno: "—", narita: "14:56 (第2・3航廈) / 14:58 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 33號", depStation: "東京", depTime: "14:33", tokyo: "14:33 (發車)", ueno: "—", narita: "15:25 (第2・3航廈) / 15:27 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 35號", depStation: "東京", depTime: "15:03", tokyo: "15:03 (發車)", ueno: "—", narita: "15:55 (第2・3航廈) / 15:57 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 37號", depStation: "東京", depTime: "15:33", tokyo: "15:33 (發車)", ueno: "—", narita: "16:29 (第2・3航廈) / 16:31 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 39號", depStation: "東京", depTime: "16:03", tokyo: "16:03 (發車)", ueno: "—", narita: "16:55 (第2・3航廈) / 16:57 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 41號", depStation: "東京", depTime: "16:33", tokyo: "16:33 (發車)", ueno: "—", narita: "17:27 (第2・3航廈) / 17:29 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 43號", depStation: "東京", depTime: "17:03", tokyo: "17:03 (發車)", ueno: "—", narita: "17:56 (第2・3航廈) / 17:58 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 45號", depStation: "東京", depTime: "17:33", tokyo: "17:33 (發車)", ueno: "—", narita: "18:27 (第2・3航廈) / 18:29 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 47號", depStation: "東京", depTime: "18:03", tokyo: "18:03 (發車)", ueno: "—", narita: "19:04 (第2・3航廈) / 19:06 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 49號", depStation: "東京", depTime: "18:33", tokyo: "18:33 (發車)", ueno: "—", narita: "19:35 (第2・3航廈) / 19:36 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 51號", depStation: "東京", depTime: "19:03", tokyo: "19:03 (發車)", ueno: "—", narita: "20:07 (第2・3航廈) / 20:09 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 53號", depStation: "東京", depTime: "20:03", tokyo: "20:03 (發車)", ueno: "—", narita: "21:11 (第2・3航廈) / 21:13 (第1航廈)" },
+
+    // --- 京成上野 → 成田機場 (京成電鐵 Skyliner) ---
+    { line: "Skyliner", name: "Skyliner 1號", depStation: "京成上野", depTime: "05:40", tokyo: "—", ueno: "05:40 (發車)", narita: "06:21 (第2・3航廈) / 06:24 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 3號", depStation: "京成上野", depTime: "06:00", tokyo: "—", ueno: "06:00 (發車)", narita: "06:41 (第2・3航廈) / 06:44 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 5號", depStation: "京成上野", depTime: "06:20", tokyo: "—", ueno: "06:20 (發車)", narita: "07:05 (第2・3航廈) / 07:08 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 7號", depStation: "京成上野", depTime: "06:40", tokyo: "—", ueno: "06:40 (發車)", narita: "07:23 (第2・3航廈) / 07:27 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 9號", depStation: "京成上野", depTime: "07:00", tokyo: "—", ueno: "07:00 (發車)", narita: "07:43 (第2・3航廈) / 07:49 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 111號", depStation: "京成上野", depTime: "07:20", tokyo: "—", ueno: "07:20 (發車)", narita: "08:07 (第2・3航廈) / 08:12 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 13號", depStation: "京成上野", depTime: "07:40", tokyo: "—", ueno: "07:40 (發車)", narita: "08:24 (第2・3航廈) / 08:27 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 15號", depStation: "京成上野", depTime: "08:00", tokyo: "—", ueno: "08:00 (發車)", narita: "08:41 (第2・3航廈) / 08:44 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 117號", depStation: "京成上野", depTime: "08:17", tokyo: "—", ueno: "08:17 (發車)", narita: "09:04 (第2・3航廈) / 09:07 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 19號", depStation: "京成上野", depTime: "08:40", tokyo: "—", ueno: "08:40 (發車)", narita: "09:21 (第2・3航廈) / 09:25 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 21號", depStation: "京成上野", depTime: "09:00", tokyo: "—", ueno: "09:00 (發車)", narita: "09:42 (第2・3航廈) / 09:44 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 123號", depStation: "京成上野", depTime: "09:17", tokyo: "—", ueno: "09:17 (發車)", narita: "10:05 (第2・3航廈) / 10:08 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 25號", depStation: "京成上野", depTime: "09:40", tokyo: "—", ueno: "09:40 (發車)", narita: "10:21 (第2・3航廈) / 10:23 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 127號", depStation: "京成上野", depTime: "10:00", tokyo: "—", ueno: "10:00 (發車)", narita: "10:53 (第2・3航廈) / 10:57 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 29號", depStation: "京成上野", depTime: "10:20", tokyo: "—", ueno: "10:20 (發車)", narita: "11:01 (第2・3航廈) / 11:04 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 131號", depStation: "京成上野", depTime: "10:37", tokyo: "—", ueno: "10:37 (發車)", narita: "11:25 (第2・3航廈) / 11:28 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 33號", depStation: "京成上野", depTime: "11:00", tokyo: "—", ueno: "11:00 (發車)", narita: "11:41 (第2・3航廈) / 11:43 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 35號", depStation: "京成上野", depTime: "11:20", tokyo: "—", ueno: "11:20 (發車)", narita: "12:01 (第2・3航廈) / 12:03 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 137號", depStation: "京成上野", depTime: "11:37", tokyo: "—", ueno: "11:37 (發車)", narita: "12:25 (第2・3航廈) / 12:27 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 39號", depStation: "京成上野", depTime: "12:00", tokyo: "—", ueno: "12:00 (發車)", narita: "12:41 (第2・3航廈) / 12:43 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 41號", depStation: "京成上野", depTime: "12:20", tokyo: "—", ueno: "12:20 (發車)", narita: "13:01 (第2・3航廈) / 13:03 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 143號", depStation: "京成上野", depTime: "12:37", tokyo: "—", ueno: "12:37 (發車)", narita: "13:25 (第2・3航廈) / 13:28 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 45號", depStation: "京成上野", depTime: "13:00", tokyo: "—", ueno: "13:00 (發車)", narita: "13:41 (第2・3航廈) / 13:43 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 47號", depStation: "京成上野", depTime: "13:20", tokyo: "—", ueno: "13:20 (發車)", narita: "14:01 (第2・3航廈) / 14:03 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 149號", depStation: "京成上野", depTime: "13:37", tokyo: "—", ueno: "13:37 (發車)", narita: "14:25 (第2・3航廈) / 14:27 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 51號", depStation: "京成上野", depTime: "14:00", tokyo: "—", ueno: "14:00 (發車)", narita: "14:41 (第2・3航廈) / 14:43 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 53號", depStation: "京成上野", depTime: "14:20", tokyo: "—", ueno: "14:20 (發車)", narita: "15:01 (第2・3航廈) / 15:03 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 155號", depStation: "京成上野", depTime: "14:37", tokyo: "—", ueno: "14:37 (發車)", narita: "15:25 (第2・3航廈) / 15:28 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 57號", depStation: "京成上野", depTime: "15:00", tokyo: "—", ueno: "15:00 (發車)", narita: "15:41 (第2・3航廈) / 15:43 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 59號", depStation: "京成上野", depTime: "15:20", tokyo: "—", ueno: "15:20 (發車)", narita: "16:01 (第2・3航廈) / 16:03 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 161號", depStation: "京成上野", depTime: "15:37", tokyo: "—", ueno: "15:37 (發車)", narita: "16:25 (第2・3航廈) / 16:29 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 63號", depStation: "京成上野", depTime: "16:00", tokyo: "—", ueno: "16:00 (發車)", narita: "16:41 (第2・3航廈) / 16:43 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 65號", depStation: "京成上野", depTime: "16:20", tokyo: "—", ueno: "16:20 (發車)", narita: "17:01 (第2・3航廈) / 17:03 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 67號", depStation: "京成上野", depTime: "16:40", tokyo: "—", ueno: "16:40 (發車)", narita: "17:22 (第2・3航廈) / 17:25 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 69號", depStation: "京成上野", depTime: "17:00", tokyo: "—", ueno: "17:00 (發車)", narita: "17:42 (第2・3航廈) / 17:45 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 71號", depStation: "京成上野", depTime: "17:20", tokyo: "—", ueno: "17:20 (發車)", narita: "18:01 (第2・3航廈) / 18:03 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 73號", depStation: "京成上野", depTime: "17:40", tokyo: "—", ueno: "17:40 (發車)", narita: "18:27 (第2・3航廈) / 18:29 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 75號", depStation: "京成上野", depTime: "18:20", tokyo: "—", ueno: "18:20 (發車)", narita: "19:01 (第2・3航廈) / 19:04 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 77號", depStation: "京成上野", depTime: "19:00", tokyo: "—", ueno: "19:00 (發車)", narita: "19:42 (第2・3航廈) / 19:45 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 79號", depStation: "京成上野", depTime: "19:40", tokyo: "—", ueno: "19:40 (發車)", narita: "20:23 (第2・3航廈) / 20:26 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 81號", depStation: "京成上野", depTime: "20:20", tokyo: "—", ueno: "20:20 (發車)", narita: "21:01 (第2・3航廈) / 21:04 (第1航廈)" },
+
+    // --- 成田機場 → 東京 / 京成上野 (Skyliner & N'EX) ---
+    { line: "Skyliner", name: "Skyliner 2號", depStation: "成田", depTime: "07:23", tokyo: "—", ueno: "08:29 (抵達)", narita: "07:23 (第1航廈) / 07:27 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 2號", depStation: "成田", depTime: "07:37", tokyo: "08:54 (抵達)", ueno: "—", narita: "07:37 (第1航廈) / 07:40 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 4號", depStation: "成田", depTime: "08:12", tokyo: "—", ueno: "09:16 (抵達)", narita: "08:12 (第1航廈) / 08:16 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 4號", depStation: "成田", depTime: "08:12", tokyo: "09:22 (抵達)", ueno: "—", narita: "08:12 (第1航廈) / 08:15 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 6號", depStation: "成田", depTime: "08:49", tokyo: "09:56 (抵達)", ueno: "—", narita: "08:49 (第1航廈) / 08:53 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 6號", depStation: "成田", depTime: "09:07", tokyo: "—", ueno: "10:02 (抵達)", narita: "09:07 (第1航廈) / 09:11 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 8號", depStation: "成田", depTime: "09:16", tokyo: "10:19 (抵達)", ueno: "—", narita: "09:16 (第1航廈) / 09:20 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 8號", depStation: "成田", depTime: "09:36", tokyo: "—", ueno: "10:27 (抵達)", narita: "09:36 (第1航廈) / 09:42 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 10號", depStation: "成田", depTime: "09:46", tokyo: "10:47 (抵達)", ueno: "—", narita: "09:46 (第1航廈) / 09:49 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 10號", depStation: "成田", depTime: "09:53", tokyo: "—", ueno: "10:44 (抵達)", narita: "09:53 (第1航廈) / 09:56 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 12號", depStation: "成田", depTime: "10:15", tokyo: "11:17 (抵達)", ueno: "—", narita: "10:15 (第1航廈) / 10:18 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 12號", depStation: "成田", depTime: "10:19", tokyo: "—", ueno: "11:07 (抵達)", narita: "10:19 (第1航廈) / 10:22 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 114號", depStation: "成田", depTime: "10:33", tokyo: "—", ueno: "11:25 (抵達)", narita: "10:33 (第1航廈) / 10:37 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 14號", depStation: "成田", depTime: "10:45", tokyo: "11:46 (抵達)", ueno: "—", narita: "10:45 (第1航廈) / 10:48 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 16號", depStation: "成田", depTime: "10:59", tokyo: "—", ueno: "11:43 (抵達)", narita: "10:59 (第1航廈) / 11:02 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 118號", depStation: "成田", depTime: "11:13", tokyo: "—", ueno: "12:06 (抵達)", narita: "11:13 (第1航廈) / 11:16 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 16號", depStation: "成田", depTime: "11:14", tokyo: "12:17 (抵達)", ueno: "—", narita: "11:14 (第1航廈) / 11:18 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 20號", depStation: "成田", depTime: "11:39", tokyo: "—", ueno: "12:23 (抵達)", narita: "11:39 (第1航廈) / 11:42 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 18號", depStation: "成田", depTime: "11:44", tokyo: "12:46 (抵達)", ueno: "—", narita: "11:44 (第1航廈) / 11:48 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 22號", depStation: "成田", depTime: "11:59", tokyo: "—", ueno: "12:43 (抵達)", narita: "11:59 (第1航廈) / 12:02 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 124號", depStation: "成田", depTime: "12:13", tokyo: "—", ueno: "13:06 (抵達)", narita: "12:13 (第1航廈) / 12:16 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 20號", depStation: "成田", depTime: "12:20", tokyo: "13:17 (抵達)", ueno: "—", narita: "12:20 (第1航廈) / 12:23 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 26號", depStation: "成田", depTime: "12:39", tokyo: "—", ueno: "13:23 (抵達)", narita: "12:39 (第1航廈) / 12:42 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 22號", depStation: "成田", depTime: "12:45", tokyo: "13:47 (抵達)", ueno: "—", narita: "12:45 (第1航廈) / 12:49 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 28號", depStation: "成田", depTime: "12:59", tokyo: "—", ueno: "13:43 (抵達)", narita: "12:59 (第1航廈) / 13:02 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 130號", depStation: "成田", depTime: "13:13", tokyo: "—", ueno: "14:06 (抵達)", narita: "13:13 (第1航廈) / 13:16 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 24號", depStation: "成田", depTime: "13:14", tokyo: "14:17 (抵達)", ueno: "—", narita: "13:14 (第1航廈) / 13:17 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 32號", depStation: "成田", depTime: "13:39", tokyo: "—", ueno: "14:23 (抵達)", narita: "13:39 (第1航廈) / 13:42 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 26號", depStation: "成田", depTime: "13:44", tokyo: "14:47 (抵達)", ueno: "—", narita: "13:44 (第1航廈) / 13:48 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 34號", depStation: "成田", depTime: "13:59", tokyo: "—", ueno: "14:43 (抵達)", narita: "13:59 (第1航廈) / 14:02 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 136號", depStation: "成田", depTime: "14:13", tokyo: "—", ueno: "15:06 (抵達)", narita: "14:13 (第1航廈) / 14:16 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 28號", depStation: "成田", depTime: "14:20", tokyo: "15:18 (抵達)", ueno: "—", narita: "14:20 (第1航廈) / 14:23 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 38號", depStation: "成田", depTime: "14:39", tokyo: "—", ueno: "15:23 (抵達)", narita: "14:39 (第1航廈) / 14:42 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 30號", depStation: "成田", depTime: "14:45", tokyo: "15:47 (抵達)", ueno: "—", narita: "14:45 (第1航廈) / 14:49 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 40號", depStation: "成田", depTime: "14:59", tokyo: "—", ueno: "15:43 (抵達)", narita: "14:59 (第1航廈) / 15:02 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 142號", depStation: "成田", depTime: "15:13", tokyo: "—", ueno: "16:06 (抵達)", narita: "15:13 (第1航廈) / 15:16 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 32號", depStation: "成田", depTime: "15:14", tokyo: "16:18 (抵達)", ueno: "—", narita: "15:14 (第1航廈) / 15:18 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 44號", depStation: "成田", depTime: "15:39", tokyo: "—", ueno: "16:24 (抵達)", narita: "15:39 (第1航廈) / 15:42 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 34號", depStation: "成田", depTime: "15:44", tokyo: "16:47 (抵達)", ueno: "—", narita: "15:44 (第1航廈) / 15:48 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 46號", depStation: "成田", depTime: "15:59", tokyo: "—", ueno: "16:43 (抵達)", narita: "15:59 (第1航廈) / 16:02 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 148號", depStation: "成田", depTime: "16:13", tokyo: "—", ueno: "17:10 (抵達)", narita: "16:13 (第1航廈) / 16:16 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 36號", depStation: "成田", depTime: "16:19", tokyo: "17:22 (抵達)", ueno: "—", narita: "16:19 (第1航廈) / 16:23 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 50號", depStation: "成田", depTime: "16:39", tokyo: "—", ueno: "17:24 (抵達)", narita: "16:39 (第1航廈) / 16:42 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 38號", depStation: "成田", depTime: "16:44", tokyo: "17:47 (抵達)", ueno: "—", narita: "16:44 (第1航廈) / 16:48 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 52號", depStation: "成田", depTime: "16:59", tokyo: "—", ueno: "17:43 (抵達)", narita: "16:59 (第1航廈) / 17:02 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 40號", depStation: "成田", depTime: "17:16", tokyo: "18:20 (抵達)", ueno: "—", narita: "17:16 (第1航廈) / 17:19 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 154號", depStation: "成田", depTime: "17:19", tokyo: "—", ueno: "18:07 (抵達)", narita: "17:19 (第1航廈) / 17:22 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 56號", depStation: "成田", depTime: "17:39", tokyo: "—", ueno: "18:24 (抵達)", narita: "17:39 (第1航廈) / 17:43 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 42號", depStation: "成田", depTime: "17:45", tokyo: "18:50 (抵達)", ueno: "—", narita: "17:45 (第1航廈) / 17:48 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 58號", depStation: "成田", depTime: "17:59", tokyo: "—", ueno: "18:48 (抵達)", narita: "17:59 (第1航廈) / 18:03 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 44號", depStation: "成田", depTime: "18:15", tokyo: "19:21 (抵達)", ueno: "—", narita: "18:15 (第1航廈) / 18:19 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 160號", depStation: "成田", depTime: "18:15", tokyo: "—", ueno: "19:11 (抵達)", narita: "18:15 (第1航廈) / 18:18 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 62號", depStation: "成田", depTime: "18:40", tokyo: "—", ueno: "19:27 (抵達)", narita: "18:40 (第1航廈) / 18:43 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 46號", depStation: "成田", depTime: "18:45", tokyo: "19:47 (抵達)", ueno: "—", narita: "18:45 (第1航廈) / 18:48 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 64號", depStation: "成田", depTime: "19:00", tokyo: "—", ueno: "19:49 (抵達)", narita: "19:00 (第1航廈) / 19:03 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 48號", depStation: "成田", depTime: "19:17", tokyo: "20:15 (抵達)", ueno: "—", narita: "19:17 (第1航廈) / 19:20 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 166號", depStation: "成田", depTime: "19:20", tokyo: "—", ueno: "20:10 (抵達)", narita: "19:20 (第1航廈) / 19:23 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 68號", depStation: "成田", depTime: "19:40", tokyo: "—", ueno: "20:25 (抵達)", narita: "19:40 (第1航廈) / 19:44 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 50號", depStation: "成田", depTime: "19:49", tokyo: "20:53 (抵達)", ueno: "—", narita: "19:49 (第1航廈) / 19:53 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 70號", depStation: "成田", depTime: "20:00", tokyo: "—", ueno: "20:45 (抵達)", narita: "20:00 (第1航廈) / 20:04 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 172號", depStation: "成田", depTime: "20:30", tokyo: "—", ueno: "21:20 (抵達)", narita: "20:30 (第1航廈) / 20:34 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 52號", depStation: "成田", depTime: "20:44", tokyo: "21:45 (抵達)", ueno: "—", narita: "20:44 (第1航廈) / 20:47 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 74號", depStation: "成田", depTime: "21:00", tokyo: "—", ueno: "21:47 (抵達)", narita: "21:00 (第1航廈) / 21:03 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 76號", depStation: "成田", depTime: "21:30", tokyo: "—", ueno: "22:16 (抵達)", narita: "21:30 (第1航廈) / 21:33 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 54號", depStation: "成田", depTime: "21:44", tokyo: "22:39 (抵達)", ueno: "—", narita: "21:44 (第1航廈) / 21:47 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 178號", depStation: "成田", depTime: "22:00", tokyo: "—", ueno: "22:48 (抵達)", narita: "22:00 (第1航廈) / 22:03 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 180號", depStation: "成田", depTime: "22:20", tokyo: "—", ueno: "23:08 (抵達)", narita: "22:20 (第1航廈) / 22:23 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 182號", depStation: "成田", depTime: "22:40", tokyo: "—", ueno: "23:29 (抵達)", narita: "22:40 (第1航廈) / 22:43 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 184號", depStation: "成田", depTime: "23:00", tokyo: "—", ueno: "23:48 (抵達)", narita: "23:00 (第1航廈) / 23:03 (第2・3航廈)" }
+];
+
+function timeToMinutes(tStr) {
+    const [h, m] = tStr.split(':').map(Number);
+    return h * 60 + m;
+}
+
+function searchAirportTrains() {
+    const stationEl = document.getElementById('airport-station');
+    const timeEl = document.getElementById('airport-time');
+    const resultsEl = document.getElementById('airport-results');
+    if (!stationEl || !timeEl || !resultsEl) return;
+
+    const selectedStation = stationEl.value;
+    const targetMins = timeToMinutes(timeEl.value);
+
+    const matched = AIRPORT_TRAINS.filter(t => t.depStation === selectedStation);
+
+    // 優先取搭乘時間之後（>= 選擇時間）最接近的 3 班；若當日剩餘不足 3 班，則補上最接近的前序班次
+    const upcoming = matched
+        .filter(t => timeToMinutes(t.depTime) >= targetMins)
+        .sort((a, b) => timeToMinutes(a.depTime) - timeToMinutes(b.depTime));
+
+    let closest3 = upcoming.slice(0, 3);
+    if (closest3.length < 3) {
+        const earlier = matched
+            .filter(t => timeToMinutes(t.depTime) < targetMins)
+            .sort((a, b) => timeToMinutes(b.depTime) - timeToMinutes(a.depTime));
+        closest3 = [...closest3, ...earlier.slice(0, 3 - closest3.length)]
+            .sort((a, b) => timeToMinutes(a.depTime) - timeToMinutes(b.depTime));
+    }
+
+    if (closest3.length === 0) {
+        resultsEl.innerHTML = `<div style="color:#64748b; font-size:0.9em; text-align:center; padding:8px;">查無符合條件的班次</div>`;
+        return;
+    }
+
+    resultsEl.innerHTML = closest3.map(t => {
+        const badgeClass = t.line === "N'EX" ? "train-badge-nex" : "train-badge-sky";
+        return `
+            <div class="airport-train-card">
+                <div class="airport-train-header">
+                    <span class="${badgeClass}">${t.name}</span>
+                    <span class="airport-dep-info">搭乘車站：${t.depStation}（${t.depTime} 發車）</span>
+                </div>
+                <div class="airport-stations-grid">
+                    <div class="airport-st-item">
+                        <div class="airport-st-name">東京</div>
+                        <div class="airport-st-time">${t.tokyo}</div>
+                    </div>
+                    <div class="airport-st-item">
+                        <div class="airport-st-name">京成上野</div>
+                        <div class="airport-st-time">${t.ueno}</div>
+                    </div>
+                    <div class="airport-st-item">
+                        <div class="airport-st-name">成田</div>
+                        <div class="airport-st-time">${t.narita}</div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+document.addEventListener('DOMContentLoaded', searchAirportTrains);
 </script>
 
 <!-- 彈出視窗 (Modal) 結構 -->
