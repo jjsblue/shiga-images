@@ -1202,26 +1202,26 @@
                     <div class="airport-field">
                         <label for="airport-time">搭乘時間（24時制）</label>
                         <select id="airport-time">
-                            <option value="05:00">05:00</option>
-                            <option value="06:00">06:00</option>
-                            <option value="07:00">07:00</option>
-                            <option value="08:00" selected>08:00</option>
-                            <option value="09:00">09:00</option>
-                            <option value="10:00">10:00</option>
-                            <option value="11:00">11:00</option>
-                            <option value="12:00">12:00</option>
-                            <option value="13:00">13:00</option>
-                            <option value="14:00">14:00</option>
-                            <option value="15:00">15:00</option>
-                            <option value="16:00">16:00</option>
-                            <option value="17:00">17:00</option>
-                            <option value="18:00">18:00</option>
-                            <option value="19:00">19:00</option>
-                            <option value="20:00">20:00</option>
-                            <option value="21:00">21:00</option>
-                            <option value="22:00">22:00</option>
-                            <option value="23:00">23:00</option>
-                        </select>
+    <option value="05:00">05:00 - 06:00</option>
+    <option value="06:00">06:00 - 07:00</option>
+    <option value="07:00">07:00 - 08:00</option>
+    <option value="08:00" selected>08:00 - 09:00</option>
+    <option value="09:00">09:00 - 10:00</option>
+    <option value="10:00">10:00 - 11:00</option>
+    <option value="11:00">11:00 - 12:00</option>
+    <option value="12:00">12:00 - 13:00</option>
+    <option value="13:00">13:00 - 14:00</option>
+    <option value="14:00">14:00 - 15:00</option>
+    <option value="15:00">15:00 - 16:00</option>
+    <option value="16:00">16:00 - 17:00</option>
+    <option value="17:00">17:00 - 18:00</option>
+    <option value="18:00">18:00 - 19:00</option>
+    <option value="19:00">19:00 - 20:00</option>
+    <option value="20:00">20:00 - 21:00</option>
+    <option value="21:00">21:00 - 22:00</option>
+    <option value="22:00">22:00 - 23:00</option>
+    <option value="23:00">23:00 - 24:00</option>
+</select>
                     </div>
 
                     <button type="button" class="airport-search-btn" onclick="searchAirportTrains()">🔍 搜尋</button>
@@ -2062,30 +2062,24 @@ function searchAirportTrains() {
     if (!stationEl || !timeEl || !resultsEl) return;
 
     const selectedStation = stationEl.value;
-    const targetMins = timeToMinutes(timeEl.value);
+    const selectedHour = timeEl.value.split(':')[0]; // 例如 "06"
+    const nextHour = String((parseInt(selectedHour, 10) + 1) % 24).padStart(2, '0'); // 例如 "07"
 
     const matched = AIRPORT_TRAINS.filter(t => t.depStation === selectedStation);
 
-    // 優先取搭乘時間之後（>= 選擇時間）最接近的 3 班；若當日剩餘不足 3 班，則補上最接近的前序班次
-    const upcoming = matched
-        .filter(t => timeToMinutes(t.depTime) >= targetMins)
+    // 篩選出發時間落在該小時區間內（如 06:00 ~ 06:59）的所有班次
+    const hourTrains = matched
+        .filter(t => t.depTime.split(':')[0] === selectedHour)
         .sort((a, b) => timeToMinutes(a.depTime) - timeToMinutes(b.depTime));
 
-    let closest3 = upcoming.slice(0, 3);
-    if (closest3.length < 3) {
-        const earlier = matched
-            .filter(t => timeToMinutes(t.depTime) < targetMins)
-            .sort((a, b) => timeToMinutes(b.depTime) - timeToMinutes(a.depTime));
-        closest3 = [...closest3, ...earlier.slice(0, 3 - closest3.length)]
-            .sort((a, b) => timeToMinutes(a.depTime) - timeToMinutes(b.depTime));
-    }
-
-    if (closest3.length === 0) {
-        resultsEl.innerHTML = `<div style="color:#64748b; font-size:0.9em; text-align:center; padding:8px;">查無符合條件的班次</div>`;
+    if (hourTrains.length === 0) {
+        resultsEl.innerHTML = `<div style="color:#64748b; font-size:0.9em; text-align:center; padding:10px; background:#fff; border-radius:6px; border:1px dashed #cbd5e1;">${selectedHour}:00 - ${nextHour}:00 時段無發車班次，請選擇其他時段</div>`;
         return;
     }
 
-    resultsEl.innerHTML = closest3.map(t => {
+    const headerHtml = `<div style="font-size: 0.82em; color: #0369a1; font-weight: 700; margin-bottom: 2px;">✅ ${selectedHour}:00 - ${nextHour}:00 區間班次（共 ${hourTrains.length} 班）：</div>`;
+
+    resultsEl.innerHTML = headerHtml + hourTrains.map(t => {
         const badgeClass = t.line === "N'EX" ? "train-badge-nex" : "train-badge-sky";
         return `
             <div class="airport-train-card">
