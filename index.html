@@ -922,7 +922,7 @@
                 <div class="area-num-pill map-node" data-target="area4">04</div>
             </div>
 
-            <!-- 下方：志賀高原全區地理相對位置輪廓圖 -->
+            <!-- 下方：志賀高原全區地理相對位置輪廓圖（含旅館紅點位置標註） -->
             <div class="silhouette-map-wrapper">
                 <svg viewBox="0 0 360 190" class="shiga-silhouette-svg" aria-label="志賀高原分區互動位置圖">
                     <line x1="95" y1="68" x2="145" y2="85" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,4"/>
@@ -943,10 +943,24 @@
                     <g class="zone-shape map-node" data-target="area4">
                         <path class="shape-fill" d="M298,42 L322,32 L332,58 L318,95 L328,125 L302,148 L278,132 L285,95 L292,65 Z"/>
                     </g>
+
+                    <!-- 🔴 住宿旅館紅點標記（位於 02 中央區北端一之瀨） -->
+                    <g style="pointer-events: none;">
+                        <circle cx="152" cy="48" r="7" fill="rgba(220, 38, 38, 0.3)"/>
+                        <circle cx="152" cy="48" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+                    </g>
                 </svg>
-                <span style="font-size: 0.75em; color: #64748b; margin-top: 4px;">👆 點擊數字或色塊切換區域（04區需搭接駁車）</span>
+
+                <!-- 下方圖例與提示文字 -->
+                <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; font-size: 0.78em; color: #475569; margin-top: 6px;">
+                    <span style="display: inline-flex; align-items: center; gap: 5px; background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; padding: 2px 8px; border-radius: 999px; font-weight: 700;">
+                        <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #dc2626;"></span>
+                        住宿旅館（一之瀨 Skyland Hotel）
+                    </span>
+                    <span style="color: #64748b;">👆 點擊數字或色塊切換區域（04區需搭接駁車）</span>
+                </div>
             </div>
-        </div>
+          </div>
 
         <!-- 整合區塊：頂部整合中英文標題 + 左右滑動雪道地圖 + 該區纜車資訊 + 交通/數據 + 橫向難易度條 -->
         <div class="top-trail-gallery">
@@ -1549,7 +1563,7 @@ const areaData = {
         transport: "<strong>🚗 交通方式：</strong> 可透過山頂纜車與雪道一路滑行至中央區；亦可搭乘免費接駁巴士往返蓮池等區域。",
         elevation: "約 2,000m", slope: "39.1°", distance: "約 3,000m", chart: [30, 40, 30],
         images: [
-            "https://github.com/jjsblue/shiga-images/blob/main/MAP_01.jpeg?raw=true",
+            "https://github.com/jjsblue/shiga-images/blob/main/Gemini_Generated_Image_nbquv5nbquv5nbqu.jpeg?raw=true",
             "https://raw.githubusercontent.com/jjsblue/shiga-images/refs/heads/main/%E5%A5%A7%E5%BF%97%E8%B3%80%E9%AB%98%E5%8E%9F%E3%83%BB%E7%87%92%E9%A1%8D%E5%B1%B1%E5%8D%80%E5%9F%9F.png",
             "https://github.com/jjsblue/shiga-images/blob/main/%E5%A5%A7%E5%BF%97%E8%B3%80.jpg?raw=true",
             "https://github.com/jjsblue/shiga-images/blob/main/%E7%87%92%E9%A1%8D%E5%B1%B1.jpg?raw=true"
@@ -1573,7 +1587,7 @@ const areaData = {
         transport: "<strong>🚗 交通方式：</strong> 絕佳的滑行樞紐！可直接透過雪道與纜車連通第一區 (北) 與第三區 (門戶)。",
         elevation: "2,060m", slope: "約 36°", distance: "2,500m～3,500m", chart: [40, 40, 20],
         images: [
-            "https://github.com/jjsblue/shiga-images/blob/main/MAP_02.jpeg?raw=true",
+            "https://github.com/jjsblue/shiga-images/blob/main/Gemini_Generated_Image_qr0penqr0penqr0p.jpeg?raw=true",
             "https://raw.githubusercontent.com/jjsblue/shiga-images/main/%E4%B8%80%E4%B9%8B%E7%80%A8.png",
             "https://raw.githubusercontent.com/jjsblue/shiga-images/main/%E9%AB%98%E5%A4%A9%E5%8E%9F.jpg",
             "https://raw.githubusercontent.com/jjsblue/shiga-images/main/%E6%9D%B1%E9%A4%A8%E5%B1%B1.png"
