@@ -1,35 +1,35 @@
 {
-  "last_checked": "2026-12-10 17:03 JST",
+  "last_checked": "2026-12-10 18:04 JST",
   "night_ski": [
     "無"
   ],
   "yakebitai": {
     "icon": "https://mwsgvs.weathernews.jp/s/img/telop/200.png",
-    "temp": "-1°C",
+    "temp": "-2°C",
     "wind": "↑ 2 m/s",
     "snow": "30 cm",
-    "snowfall": "0 cm"
+    "snowfall": "0.1 cm"
   },
   "ichinose": {
     "icon": "https://mwsgvs.weathernews.jp/s/img/telop/200.png",
     "temp": "-1°C",
     "wind": "↗ 2 m/s",
     "snow": "20 cm",
-    "snowfall": "0 cm"
+    "snowfall": "0.1 cm"
   },
   "hasuike": {
     "icon": "https://mwsgvs.weathernews.jp/s/img/telop/200.png",
     "temp": "0°C",
     "wind": "↖ 1 m/s",
     "snow": "-- cm",
-    "snowfall": "0.1 cm"
+    "snowfall": "0.3 cm"
   },
   "yokoteyama": {
     "icon": "https://mwsgvs.weathernews.jp/s/img/telop/200.png",
-    "temp": "-1°C",
+    "temp": "-2°C",
     "wind": "↑ 1 m/s",
     "snow": "20 cm",
-    "snowfall": "0.1 cm"
+    "snowfall": "0.3 cm"
   },
   "lift_status": {
     "第一區": [
@@ -56,7 +56,7 @@
       {
         "resort": "燒額山",
         "lift": "焼額山第4ロマンス",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "奧志賀高原",
