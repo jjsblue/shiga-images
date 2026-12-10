@@ -115,12 +115,21 @@
     width: 100%;
 }
 
-/* 飄落雪點容器與動畫 */
+/* 飄落雪點容器 */
 .globe-snowflakes {
     position: absolute;
     inset: 0;
     z-index: 4;
     pointer-events: none;
+}
+
+/* 搖晃雪層的滑順淡出過渡 (不透明度 1 -> 0) */
+.globe-snowflakes.burst-layer {
+    opacity: 1;
+    transition: opacity 0.85s ease-out;
+}
+.globe-snowflakes.burst-layer.fading-out {
+    opacity: 0;
 }
 
 .g-flake {
@@ -131,6 +140,35 @@
     opacity: 0.9;
     box-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
     animation: snowFall linear infinite;
+}
+/* 搖晃時的激烈飛雪動畫（勻速持續飄落，絕不在半空定格） */
+.g-flake.burst {
+    animation: burstSnowFall linear forwards;
+}
+
+@keyframes snowFall {
+    0%   { transform: translateY(0) translateX(0); opacity: 0; }
+    15%  { opacity: 0.95; }
+    85%  { opacity: 0.9; }
+    100% { transform: translateY(175px) translateX(10px); opacity: 0; }
+}
+
+@keyframes burstSnowFall {
+    0% {
+        transform: translate(0, 0) scale(0.75);
+        opacity: 0;
+    }
+    12% {
+        opacity: 1;
+    }
+    50% {
+        transform: translate(var(--sway-x), 85px) scale(1.05);
+        opacity: 0.95;
+    }
+    100% {
+        transform: translate(calc(var(--sway-x) * -0.5), 175px) scale(0.85);
+        opacity: 0;
+    }
 }
 
 @keyframes snowFall {
@@ -1014,6 +1052,10 @@
         
         <!-- 飄落雪點容器 (JS 依「降雪」數值動態生成) -->
         <div class="globe-snowflakes" id="globe-snowflakes"></div>
+      <!-- 日常飄落雪點容器 (依「降雪」數值持續運作) -->
+<div class="globe-snowflakes" id="globe-snowflakes"></div>
+<!-- 搖晃激起的短暫暴風雪容器 (滑順淡出用) -->
+<div class="globe-snowflakes burst-layer" id="globe-burst-snowflakes"></div>
 
         <svg class="globe-tree" viewBox="0 0 80 90" aria-hidden="true">
             <!-- 樹幹 -->
@@ -3381,28 +3423,26 @@ function updateSnowGlobeFromPage() {
 }
 
 // 產生雪球內的飄雪粒子
-function renderGlobeSnowflakes(totalSnowfall, isBurst = false) {
+let burstFadeTimer = null;
+let burstClearTimer = null;
+
+// 產生雪球內的日常飄雪粒子（依頁面「降雪」數值）
+function renderGlobeSnowflakes(totalSnowfall) {
     const container = document.getElementById('globe-snowflakes');
     if (!container) return;
 
     container.innerHTML = '';
+    if (totalSnowfall <= 0) return;
 
-    // 若沒有降雪且非手動搖晃，保持晴朗無雪點
-    if (totalSnowfall <= 0 && !isBurst) return;
-
-    // 依降雪總量決定雪點數量（最少 12 顆，最多 42 顆；點擊搖晃時固定 38 顆）
-    const count = isBurst ? 38 : Math.min(42, Math.max(12, Math.round(totalSnowfall * 18)));
-
+    const count = Math.min(42, Math.max(12, Math.round(totalSnowfall * 18)));
     for (let i = 0; i < count; i++) {
         const flake = document.createElement('span');
         flake.className = 'g-flake';
 
-        const size = (Math.random() * 3.5 + 2.5).toFixed(1); // 2.5px ~ 6px
-        const left = (Math.random() * 92 + 4).toFixed(1);    // 4% ~ 96%
-        const duration = isBurst
-            ? (Math.random() * 1.2 + 1.0).toFixed(2)
-            : (Math.random() * 2.2 + 2.0).toFixed(2);
-        const delay = (Math.random() * -3).toFixed(2);       // 負延遲讓畫面一載入就有雪在空中
+        const size = (Math.random() * 3.5 + 2.5).toFixed(1);
+        const left = (Math.random() * 92 + 4).toFixed(1);
+        const duration = (Math.random() * 2.2 + 2.0).toFixed(2);
+        const delay = (Math.random() * -3).toFixed(2);
 
         flake.style.width = `${size}px`;
         flake.style.height = `${size}px`;
@@ -3414,20 +3454,55 @@ function renderGlobeSnowflakes(totalSnowfall, isBurst = false) {
     }
 }
 
-// 點擊雪球時的搖晃互動彩蛋
+// 點擊雪球時的搖晃互動：激烈下雪 1.1 秒後，花 0.85 秒滑順淡出 (opacity 1 -> 0)
 function shakeSnowGlobe() {
     const widget = document.querySelector('.snow-globe-widget');
-    if (!widget) return;
+    const burstLayer = document.getElementById('globe-burst-snowflakes');
+    if (!widget || !burstLayer) return;
 
+    clearTimeout(burstFadeTimer);
+    clearTimeout(burstClearTimer);
+
+    // 1. 觸發球體搖晃動畫
     widget.classList.remove('shaking');
-    void widget.offsetWidth; // 觸發重繪以重新播放動畫
+    void widget.offsetWidth;
     widget.classList.add('shaking');
 
-    // 暫時捲起一陣雪花，3.5 秒後恢復成真實降雪狀態
-    renderGlobeSnowflakes(1, true);
-    setTimeout(() => {
-        updateSnowGlobeFromPage();
-    }, 3500);
+    // 2. 重置不透明度為 100% 並生成 48 顆持續下墜的雪點
+    burstLayer.classList.remove('fading-out');
+    burstLayer.innerHTML = '';
+
+    for (let i = 0; i < 48; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'g-flake burst';
+
+        const size = (Math.random() * 4 + 2.5).toFixed(1);
+        const left = (Math.random() * 90 + 5).toFixed(1);
+        const startTop = (Math.random() * 70 - 15).toFixed(0);
+        const swayX = ((Math.random() - 0.5) * 40).toFixed(0);
+        // 關鍵：飄落時間設為 2.2s ~ 2.9s（大於總淡出時間 1.85s），確保消失前每一顆都在移動
+        const duration = (Math.random() * 0.7 + 2.2).toFixed(2);
+
+        flake.style.width = `${size}px`;
+        flake.style.height = `${size}px`;
+        flake.style.left = `${left}%`;
+        flake.style.top = `${startTop}px`;
+        flake.style.setProperty('--sway-x', `${swayX}px`);
+        flake.style.animationDuration = `${duration}s`;
+
+        burstLayer.appendChild(flake);
+    }
+
+    // 3. 0.95 秒後啟動整層不透明度 100% -> 0% 的滑順淡出（耗時 0.85s）
+    burstFadeTimer = setTimeout(() => {
+        burstLayer.classList.add('fading-out');
+    }, 950);
+
+    // 4. 1.85 秒後（已完全透明）再清理 DOM 元素
+    burstClearTimer = setTimeout(() => {
+        burstLayer.innerHTML = '';
+        burstLayer.classList.remove('fading-out');
+    }, 1850);
 }
 </script>
 
