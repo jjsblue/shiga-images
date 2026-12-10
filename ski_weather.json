@@ -1,12 +1,12 @@
 {
-  "last_checked": "2026-12-10 15:03 JST",
+  "last_checked": "2026-12-10 16:03 JST",
   "night_ski": [
     "無"
   ],
   "yakebitai": {
-    "icon": "https://mwsgvs.weathernews.jp/s/img/telop/200.png",
+    "icon": "https://mwsgvs.weathernews.jp/s/img/telop/400.png",
     "temp": "-1°C",
-    "wind": "↗ 2 m/s",
+    "wind": "↑ 2 m/s",
     "snow": "30 cm",
     "snowfall": "0 cm"
   },
@@ -19,8 +19,8 @@
   },
   "hasuike": {
     "icon": "https://mwsgvs.weathernews.jp/s/img/telop/200.png",
-    "temp": "-1°C",
-    "wind": "↖ 0 m/s",
+    "temp": "0°C",
+    "wind": "↖ 1 m/s",
     "snow": "-- cm",
     "snowfall": "0 cm"
   },
