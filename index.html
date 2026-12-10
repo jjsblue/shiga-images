@@ -74,25 +74,25 @@
     z-index: 5;
 }
 
-/* 球內小雪樹：配合放大後的球體微調位置，避免被底座遮到樹幹 */
+/* 放大球內雪松，讓樹冠撐起水晶球視覺重心 */
 .globe-tree {
     position: absolute;
-    bottom: 16px;
+    bottom: 12px;
     left: 50%;
     transform: translateX(-50%);
-    width: 74px;
-    height: 82px;
+    width: 146px;
+    height: 148px;
     z-index: 2;
     pointer-events: none;
 }
 
-/* 底部波浪積雪層 */
+/* 允許積雪最高升至 72%（剛好淹到放大後雪松的樹頂，仍留出上方天空下雪） */
 .globe-snow-pile {
     position: absolute;
     bottom: 0;
     left: 0;
     width: 100%;
-    min-height: 14%;
+    min-height: 18%;
     max-height: 72%;
     display: flex;
     flex-direction: column;
@@ -156,7 +156,7 @@
     width: 146px;
     height: 34px;
     margin-top: -18px; /* 球體往下沉入底座 18px，兩側剛好接上底座頂角 */
-    background: linear-gradient(180deg, #6f4518 0%, #8b5a2b 25%, #6f4518 80%, #4a2c0f 100%);
+    background: linear-gradient(180deg, #8c442b 0%, #ab5f38 25%, #75431e 80%, #572f1b 100%);
     clip-path: polygon(11% 0%, 89% 0%, 100% 100%, 0% 100%);
     border-radius: 0 0 8px 8px;
     display: flex;
@@ -3371,7 +3371,8 @@ function updateSnowGlobeFromPage() {
     // 設定基準：總和 0cm 時為 14% 基底薄雪；總和達 600cm（平均每區 150cm）時達到約 68% 高度
     const pileEl = document.getElementById('globe-snow-pile');
     if (pileEl) {
-        const heightPercent = Math.min(68, Math.max(14, 14 + (sumSnow / 600) * 54));
+        const maxTotalSnow = 1000;
+        const heightPercent = Math.min(72, Math.max(18, 18 + (sumSnow / maxTotalSnow) * 54));
         pileEl.style.height = `${heightPercent.toFixed(1)}%`;
     }
 
