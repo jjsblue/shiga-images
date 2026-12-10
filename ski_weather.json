@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-10 13:39 JST",
+  "last_checked": "2026-12-10 14:03 JST",
   "night_ski": [
     "無"
   ],
@@ -19,8 +19,8 @@
   },
   "hasuike": {
     "icon": "https://mwsgvs.weathernews.jp/s/img/telop/200.png",
-    "temp": "0°C",
-    "wind": "↑ 0 m/s",
+    "temp": "1°C",
+    "wind": "↖ 0 m/s",
     "snow": "-- cm",
     "snowfall": "0.2 cm"
   },
