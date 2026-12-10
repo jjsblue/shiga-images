@@ -8,6 +8,179 @@
     <title>2027 志賀高原滑雪攻略手冊</title>
     <link rel="icon" href="https://github.com/jjsblue/shiga-images/blob/main/favicon.png?raw=true">
 <style>
+  /* ==========================================
+   🔮 互動式雪況水晶球樣式
+   ========================================== */
+.snow-globe-widget {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 4px auto 18px auto;
+    cursor: pointer;
+    user-select: none;
+    width: fit-content;
+}
+
+.snow-globe-widget:hover .globe-sphere {
+    box-shadow: 0 10px 24px rgba(14, 116, 144, 0.25), inset 0 -10px 20px rgba(255, 255, 255, 0.6);
+}
+
+/* 點擊搖晃動畫 */
+.snow-globe-widget.shaking {
+    animation: globeShake 0.55s ease-in-out;
+}
+
+@keyframes globeShake {
+    0%, 100% { transform: rotate(0deg); }
+    20% { transform: rotate(-8deg); }
+    40% { transform: rotate(8deg); }
+    60% { transform: rotate(-5deg); }
+    80% { transform: rotate(5deg); }
+}
+
+/* 1. 水晶球本體：放大至 176px，讓左右圓弧自然撐開對齊底座 */
+.globe-sphere {
+    position: relative;
+    width: 176px;
+    height: 176px;
+    border-radius: 50%;
+    background: linear-gradient(
+        180deg,
+        rgba(224, 242, 254, 0.25) 0%,
+        rgba(125, 211, 252, 0.22) 100%
+    );
+    border: 2.5px solid rgba(186, 230, 253, 0.85);
+    box-shadow:
+        0 8px 18px rgba(15, 23, 42, 0.10),
+        inset 0 2px 8px rgba(255, 255, 255, 0.65),
+        inset 0 -8px 16px rgba(125, 211, 252, 0.30);
+    overflow: hidden;
+    z-index: 2;
+    transition: box-shadow 0.3s ease;
+}
+
+
+/* 玻璃左上角精緻小反光 */
+.globe-glare {
+    position: absolute;
+    top: 18px;
+    left: 28px;
+    width: 18px !important;
+    height: 8px !important;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.85);
+    transform: rotate(-35deg);
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* 球內小雪樹：配合放大後的球體微調位置，避免被底座遮到樹幹 */
+.globe-tree {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 74px;
+    height: 82px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* 底部波浪積雪層 */
+.globe-snow-pile {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    min-height: 14%;
+    max-height: 72%;
+    display: flex;
+    flex-direction: column;
+    transition: height 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 3;
+    pointer-events: none;
+}
+
+.snow-wave-svg {
+    width: 100%;
+    height: 12px;
+    flex-shrink: 0;
+    display: block;
+    margin-bottom: -1px;
+}
+
+.snow-pile-body {
+    flex: 1;
+    background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+    width: 100%;
+}
+
+/* 飄落雪點容器與動畫 */
+.globe-snowflakes {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.g-flake {
+    position: absolute;
+    top: -10px;
+    background: #ffffff;
+    border-radius: 50%;
+    opacity: 0.9;
+    box-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
+    animation: snowFall linear infinite;
+}
+
+@keyframes snowFall {
+    0% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+    }
+    15% {
+        opacity: 0.95;
+    }
+    85% {
+        opacity: 0.9;
+    }
+    100% {
+        transform: translateY(155px) translateX(10px);
+        opacity: 0;
+    }
+}
+
+/* 2. 梯形底座：恢復小巧緊湊高度，往上嵌合球體下緣 */
+.globe-base {
+    position: relative;
+    width: 146px;
+    height: 34px;
+    margin-top: -18px; /* 球體往下沉入底座 18px，兩側剛好接上底座頂角 */
+    background: linear-gradient(180deg, #6f4518 0%, #8b5a2b 25%, #6f4518 80%, #4a2c0f 100%);
+    clip-path: polygon(11% 0%, 89% 0%, 100% 100%, 0% 100%);
+    border-radius: 0 0 8px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 4px;
+    box-shadow:
+        0 5px 12px rgba(45, 25, 10, 0.25),
+        inset 0 4px 6px rgba(30, 15, 5, 0.42);
+    z-index: 4; /* 壓在球體下緣前方完成鑲嵌 */
+}
+
+/* 3. 底座文字：移除外框與底色，純淨呈現 */
+.base-plaque {
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: #fffbeb;
+    font-size: 0.78em;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-shadow: 0 1px 2px rgba(45, 25, 10, 0.75);
+    white-space: nowrap;
+}
     :root {
         --primary-color: #2c3e50;
         --secondary-color: #3498db;
@@ -828,12 +1001,42 @@
 <!-- 1. 🌤️ 雪場天氣分頁 -->
 <div id="weather" class="tab-content">
     <div class="info-card" style="max-width: 850px; margin: 0 auto;">
-        <div style="text-align: center; margin-bottom: 16px;">
-            <h2 style="margin: 0 0 6px 0; color: #1e293b; font-size: 1.6em;">❄️ 志賀高原雪場天氣</h2>
-            <p style="margin: 0; color: #e74c3c; font-size: 0.9em; font-weight: bold;">
-                ＊點擊下方雪場面板可連結至雪道地圖
-            </p>
+        <!-- 頂部標題（已移除紅色提示字） -->
+<div style="text-align: center; margin-bottom: 12px;">
+    <h2 style="margin: 0; color: #1e293b; font-size: 1.6em;">❄️ 志賀高原雪場天氣</h2>
+</div>
+
+<!-- 🔮 互動式雪況水晶球裝置（位於時間區塊上方） -->
+<div class="snow-globe-widget" onclick="shakeSnowGlobe()" title="點擊搖晃雪球！">
+    <div class="globe-sphere">
+        <!-- 玻璃高光反光 -->
+        <div class="globe-glare"></div>
+        
+        <!-- 飄落雪點容器 (JS 依「降雪」數值動態生成) -->
+        <div class="globe-snowflakes" id="globe-snowflakes"></div>
+
+        <svg class="globe-tree" viewBox="0 0 80 90" aria-hidden="true">
+            <!-- 樹幹 -->
+            <rect x="36" y="66" width="8" height="16" rx="2" fill="#5c4033" />
+            <!-- 雙層綠色雪松輪廓 -->
+            <path d="M40 14 C36 28, 22 36, 16 32 C18 44, 28 48, 34 46 C26 56, 14 60, 10 56 C14 68, 28 70, 40 68 C52 70, 66 68, 70 56 C66 60, 54 56, 46 46 C52 48, 62 44, 64 32 C58 36, 44 28, 40 14 Z" 
+                  fill="#2e7d65" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+
+        <!-- 底部波浪狀積雪層 (JS 依四區「積雪總和」動態調整高度) -->
+        <div class="globe-snow-pile" id="globe-snow-pile" style="height: 22%;">
+            <svg class="snow-wave-svg" viewBox="0 0 200 24" preserveAspectRatio="none">
+                <path d="M0,12 Q12.5,2 25,12 T50,12 T75,12 T100,12 T125,12 T150,12 T175,12 T200,12 L200,24 L0,24 Z" fill="#ffffff"/>
+            </svg>
+            <div class="snow-pile-body"></div>
         </div>
+    </div>
+
+    <!-- 雪球梯形底座：顯示最高積雪 -->
+    <div class="globe-base">
+        <span class="base-plaque" id="globe-max-snow">最高積雪 -- cm</span>
+    </div>
+</div>
 
         <div class="weather-status-banner">
             <div class="banner-time">
@@ -1986,11 +2189,15 @@ document.addEventListener("DOMContentLoaded", function() {
                     if (snowfallEl) snowfallEl.innerText = spotData.snowfall || '-- cm';
                 }
             });
+
+            // 👇 加在這裡（緊接在 spots.forEach 結束之後，注意後面沒有右括號）
+            updateSnowGlobeFromPage();
         })
         .catch(err => {
             console.warn("讀取資料失敗:", err);
             const nightEl = document.getElementById('night-ski-list');
             if (nightEl) nightEl.innerText = "無";
+            updateSnowGlobeFromPage();
         });
 });
 
@@ -3121,6 +3328,105 @@ function searchShinkansen() {
             </div>
         `;
     }).join('');
+}
+  // ==========================================
+// 🔮 更新互動式雪球狀態（連動頁面四區積雪與降雪）
+// ==========================================
+function updateSnowGlobeFromPage() {
+    const spots = ['yakebitai', 'ichinose', 'hasuike', 'yokoteyama'];
+    let snowDepths = [];
+    let totalSnowfall = 0;
+
+    spots.forEach(spot => {
+        // 兼容兩種常見 ID 命名格式，直接讀取畫面上顯示的數值
+        const snowEl = document.getElementById(`w-snow-${spot}`) || document.getElementById(`w-${spot}-snow`);
+        const fallEl = document.getElementById(`w-snowfall-${spot}`) || document.getElementById(`w-${spot}-snowfall`);
+
+        if (snowEl) {
+            const val = parseFloat(snowEl.textContent.replace(/[^\d.]/g, ''));
+            if (!isNaN(val)) {
+                snowDepths.push(val);
+            }
+        }
+
+        if (fallEl) {
+            const fVal = parseFloat(fallEl.textContent.replace(/[^\d.]/g, ''));
+            if (!isNaN(fVal) && fVal > 0) {
+                totalSnowfall += fVal;
+            }
+        }
+    });
+
+    // 1. 計算四區積雪總和 & 最高積雪
+    const sumSnow = snowDepths.reduce((acc, cur) => acc + cur, 0);
+    const maxSnow = snowDepths.length > 0 ? Math.max(...snowDepths) : null;
+
+    // 2. 更新底座銘牌文字：「最高積雪 XX cm」
+    const maxSnowEl = document.getElementById('globe-max-snow');
+    if (maxSnowEl) {
+        maxSnowEl.textContent = (maxSnow !== null) ? `最高積雪 ${maxSnow} cm` : `最高積雪 -- cm`;
+    }
+
+    // 3. 根據「4個欄位的積雪高度總和」調整底部積雪層高度
+    // 設定基準：總和 0cm 時為 14% 基底薄雪；總和達 600cm（平均每區 150cm）時達到約 68% 高度
+    const pileEl = document.getElementById('globe-snow-pile');
+    if (pileEl) {
+        const heightPercent = Math.min(68, Math.max(14, 14 + (sumSnow / 600) * 54));
+        pileEl.style.height = `${heightPercent.toFixed(1)}%`;
+    }
+
+    // 4. 當「降雪」部分有數值 (> 0) 時，在雪球中產生下雪點
+    renderGlobeSnowflakes(totalSnowfall);
+}
+
+// 產生雪球內的飄雪粒子
+function renderGlobeSnowflakes(totalSnowfall, isBurst = false) {
+    const container = document.getElementById('globe-snowflakes');
+    if (!container) return;
+
+    container.innerHTML = '';
+
+    // 若沒有降雪且非手動搖晃，保持晴朗無雪點
+    if (totalSnowfall <= 0 && !isBurst) return;
+
+    // 依降雪總量決定雪點數量（最少 12 顆，最多 42 顆；點擊搖晃時固定 38 顆）
+    const count = isBurst ? 38 : Math.min(42, Math.max(12, Math.round(totalSnowfall * 18)));
+
+    for (let i = 0; i < count; i++) {
+        const flake = document.createElement('span');
+        flake.className = 'g-flake';
+
+        const size = (Math.random() * 3.5 + 2.5).toFixed(1); // 2.5px ~ 6px
+        const left = (Math.random() * 92 + 4).toFixed(1);    // 4% ~ 96%
+        const duration = isBurst
+            ? (Math.random() * 1.2 + 1.0).toFixed(2)
+            : (Math.random() * 2.2 + 2.0).toFixed(2);
+        const delay = (Math.random() * -3).toFixed(2);       // 負延遲讓畫面一載入就有雪在空中
+
+        flake.style.width = `${size}px`;
+        flake.style.height = `${size}px`;
+        flake.style.left = `${left}%`;
+        flake.style.animationDuration = `${duration}s`;
+        flake.style.animationDelay = `${delay}s`;
+
+        container.appendChild(flake);
+    }
+}
+
+// 點擊雪球時的搖晃互動彩蛋
+function shakeSnowGlobe() {
+    const widget = document.querySelector('.snow-globe-widget');
+    if (!widget) return;
+
+    widget.classList.remove('shaking');
+    void widget.offsetWidth; // 觸發重繪以重新播放動畫
+    widget.classList.add('shaking');
+
+    // 暫時捲起一陣雪花，3.5 秒後恢復成真實降雪狀態
+    renderGlobeSnowflakes(1, true);
+    setTimeout(() => {
+        updateSnowGlobeFromPage();
+    }, 3500);
 }
 </script>
 
