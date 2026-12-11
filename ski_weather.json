@@ -1,33 +1,33 @@
 {
-  "last_checked": "2026-12-11 08:03 JST",
+  "last_checked": "2026-12-11 09:03 JST",
   "night_ski": [
     "無"
   ],
   "yakebitai": {
-    "icon": "https://mwsgvs.weathernews.jp/s/img/telop/600.png",
-    "temp": "0°C",
-    "wind": "↖ 0 m/s",
+    "icon": "https://mwsgvs.weathernews.jp/s/img/telop/200.png",
+    "temp": "1°C",
+    "wind": "↗ 0 m/s",
     "snow": "30 cm",
     "snowfall": "0 cm"
   },
   "ichinose": {
     "icon": "https://mwsgvs.weathernews.jp/s/img/telop/600.png",
-    "temp": "0°C",
-    "wind": "↗ 0 m/s",
-    "snow": "20 cm",
+    "temp": "1°C",
+    "wind": "↗ 1 m/s",
+    "snow": "17 cm",
     "snowfall": "0 cm"
   },
   "hasuike": {
     "icon": "https://mwsgvs.weathernews.jp/s/img/telop/600.png",
-    "temp": "1°C",
-    "wind": "↗ 0 m/s",
+    "temp": "2°C",
+    "wind": "→ 0 m/s",
     "snow": "-- cm",
     "snowfall": "0 cm"
   },
   "yokoteyama": {
     "icon": "https://mwsgvs.weathernews.jp/s/img/telop/600.png",
-    "temp": "-1°C",
-    "wind": "↘ 0 m/s",
+    "temp": "1°C",
+    "wind": "↘ 1 m/s",
     "snow": "20 cm",
     "snowfall": "0 cm"
   },
@@ -56,7 +56,7 @@
       {
         "resort": "燒額山",
         "lift": "焼額山第4ロマンス",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "奧志賀高原",
@@ -123,7 +123,7 @@
       {
         "resort": "高天原猛獁",
         "lift": "21B 高天ヶ原第2トリプル",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "高天原猛獁",
@@ -257,7 +257,7 @@
       {
         "resort": "橫手山",
         "lift": "横手山第4ペア",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "橫手山",
