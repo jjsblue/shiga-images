@@ -8,6 +8,52 @@
     <title>2027 志賀高原滑雪攻略手冊</title>
     <link rel="icon" href="https://github.com/jjsblue/shiga-images/blob/main/favicon.png?raw=true">
 <style>
+/* TIPS 內文用的行內纜車編號＋名稱樣式（對齊纜車列表外觀・無點數與狀態） */
+.tip-lift-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    vertical-align: middle;
+    margin: 0 2px;
+}
+
+.tip-lift-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 20px;
+    padding: 0 4px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #475569;
+    font-weight: 700;
+    font-size: 0.82em;
+    border-radius: 3px;
+    line-height: 1;
+}
+
+.tip-lift-name {
+    color: #1e293b;
+    font-weight: 700;
+}  
+/* 雪道編號深藍色小方框（對齊中央區官方 コース情報 徽章樣式） */
+.course-num-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 20px;
+    padding: 0 5px;
+    margin-left: 3px;
+    background-color: #1e40af;
+    color: #ffffff;
+    font-size: 0.8em;
+    font-weight: 700;
+    border-radius: 5px;
+    vertical-align: middle;
+    line-height: 1;
+}
 /* 點選式切換按鈕群組（平假日 & 往長野/往東京） */
 .airport-field.full-row {
     flex: 1 1 100%;
@@ -1906,7 +1952,7 @@ const areaData = {
         title: "奧志賀・燒額山區域",
         enSub: "Okushiga / Yakebitai Area",
         resorts: ["焼額山スキー場", "奥志賀高原スキー場"],
-        transport: "<strong>🚗 交通方式：</strong> 可透過山頂纜車與雪道一路滑行至中央區；亦可搭乘免費接駁巴士往返蓮池等區域。",
+        transport: '<strong>TIPS：</strong> <br>搭 <span class="tip-lift-item"><span class="tip-lift-num">36</span><span class="tip-lift-name">焼額山第1ゴンドラ</span></span> 至山頂可往返奧志賀。<br>往第二區則需從燒額山左側搭 <span class="tip-lift-item"><span class="tip-lift-num">37</span><span class="tip-lift-name">焼額山第2ゴンドラ</span></span> 或 <span class="tip-lift-item"><span class="tip-lift-num">39</span><span class="tip-lift-name">焼額山第2高速</span></span>，順 <strong style="color:#dc2626;">唐松コース <span class="course-num-badge">C1</span></strong> 滑至西館左側接 <strong style="color:#15803d;">かもしかコース <span class="course-num-badge">33</span></strong> 進入「一の瀬山の神」。',
         elevation: "約 2,000m", slope: "39.1°", distance: "約 3,000m", chart: [30, 40, 30],
         images: [
             "https://github.com/jjsblue/shiga-images/blob/main/Gemini_Generated_Image_nbquv5nbquv5nbqu.jpeg?raw=true",
@@ -1930,7 +1976,7 @@ const areaData = {
             "西館山スキー場",
             "発哺ブナ平スキー場"
         ],
-        transport: "<strong>🚗 交通方式：</strong> 絕佳的滑行樞紐！可直接透過雪道與纜車連通第一區 (北) 與第三區 (門戶)。",
+        transport: '<strong>TIPS：</strong> <br> 搭 <span class="tip-lift-item"><span class="tip-lift-num">32</span><span class="tip-lift-name">一の瀬山の神第2ペア</span></span> 順 <strong style="color:#15803d;">連絡コース <span class="course-num-badge">29</span></strong> 可滑進第一區「燒額山（西館側）」。<br>順 <strong style="color:#15803d;">西館山初級コース <span class="course-num-badge">18</span></strong>／<strong style="color:#15803d;">ブナ平ゲレンデ <span class="course-num-badge">14</span></strong> 下滑至「Giant雪場」，搭 <span class="tip-lift-item"><span class="tip-lift-num">12</span><span class="tip-lift-name">ジャイアントペア</span></span> 即可連通第三區「蓮池／丸池」。',
         elevation: "2,060m", slope: "約 36°", distance: "2,500m～3,500m", chart: [40, 40, 20],
         images: [
             "https://github.com/jjsblue/shiga-images/blob/main/Gemini_Generated_Image_qr0penqr0penqr0p.jpeg?raw=true",
@@ -1949,7 +1995,7 @@ const areaData = {
             "丸池スキー場",
             "サンバレースキー場"
         ],
-        transport: "<strong>🚗 交通方式：</strong> 從外部搭乘巴士抵達的第一站。可透過雪道輕鬆滑行至中央區。",
+        transport: '<strong>TIPS：</strong> <br> 從山の駅搭 <span class="tip-lift-item"><span class="tip-lift-num">11</span><span class="tip-lift-name">志賀高原リゾートゴンドラ</span></span> 轉 <span class="tip-lift-item"><span class="tip-lift-num">15</span><span class="tip-lift-name">ブナ平ゴンドラ</span></span> 進入第二區（可再接 <span class="tip-lift-item"><span class="tip-lift-num">16</span><span class="tip-lift-name">東館山ゴンドラ</span></span> 上山頂)。<br>從丸池蓮池等出發則可順<strong style="color:#15803d;">ジャイアント連絡コース <span class="course-num-badge">25</span></strong> 接 <strong style="color:#15803d;">ジャイアント七曲りコース <span class="course-num-badge">17</span></strong> 滑至底部轉搭 <span class="tip-lift-item"><span class="tip-lift-num">15</span><span class="tip-lift-name">ブナ平ゴンドラ</span></span>）。',
         elevation: "約 1,500m", slope: "約 26°", distance: "1,000m～1,500m", chart: [60, 30, 10],
         images: [
             "https://github.com/jjsblue/shiga-images/blob/main/MAP_03.png?raw=true",
@@ -1961,7 +2007,7 @@ const areaData = {
         title: "熊之湯・橫手山・涉峠區域",
         enSub: "Kumanoyu / Yokoteyama / Shibutoge Area",
         resorts: ["渋峠スキー場", "横手山スキー場", "熊の湯スキー場"],
-        transport: "<strong>⚠️ 交通注意：</strong> 地理位置完全獨立！無法透過雪道滑行至其他區，<strong>必須</strong>依賴免費接駁巴士往返中央區或山之駅。",
+        transport: "<strong>⚠️ 交通注意：</strong> 無法透過雪道滑行至其他區，<strong>必須</strong>依賴免費接駁巴士往返中央區或山之駅，横手山至旅館車程至少1小時，<strong>回程末班車16:50發車。</strong>",
         elevation: "2,307m (最高)", slope: "約 30°", distance: "4,000m", chart: [30, 50, 20],
         images: [
             "https://github.com/jjsblue/shiga-images/blob/main/MAP_04.jpeg?raw=true",
