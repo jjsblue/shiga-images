@@ -603,11 +603,12 @@
     }
 
     /* 上方雪道地圖 + 整合區域資訊展示區 */
+    /* 中間層改為透明無框，把寬度完整讓給最裡面的纜車資訊框 */
     .top-trail-gallery {
-        background: #ffffff;
-        border-radius: 10px;
-        padding: 20px;
-        margin-top: 10px;
+        background: transparent;
+        border-radius: 0;
+        padding: 4px 0 0 0;
+        margin-top: 6px;
     }
     .top-trail-gallery-header {
         display: flex;
@@ -804,43 +805,59 @@
     .official-lift-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 2px 14px;
+        gap: 4px 16px;
     }
 
     .official-lift-row {
         display: flex;
-        align-items: center;
+        align-items: flex-start;
         justify-content: space-between;
-        padding: 4px 0;
+        padding: 5px 0;
         border-bottom: 1px solid #e2e8f0;
-        font-size: 0.84em;
-        gap: 4px;
+        font-size: 0.85em;
+        gap: 6px;
         min-width: 0;
-        overflow: hidden;
     }
 
     .lift-left-info {
         display: flex;
-        align-items: center;
-        gap: 5px;
+        align-items: flex-start;
+        gap: 6px;
         min-width: 0;
         flex: 1;
     }
 
+    /* 關鍵修正：允許纜車名稱自然換行，不再使用 nowrap 與 ... 截斷 */
     .lift-name-text {
         color: #1e293b;
         font-weight: 600;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        line-height: 1.35;
+        word-break: break-word;
+        overflow-wrap: anywhere;
         min-width: 0;
+    }
+
+    /* 點數改為精簡內嵌標籤，直接跟在纜車名稱後方流動換行，不佔用固定欄位寬度 */
+    .lift-pt-inline {
+        display: inline-block;
+        background: #fef9c3;
+        color: #854d0e;
+        border: 1px solid #fde047;
+        font-size: 0.82em;
+        font-weight: 700;
+        padding: 0 4px;
+        border-radius: 3px;
+        margin-left: 4px;
+        vertical-align: baseline;
+        line-height: 1.25;
+        white-space: nowrap;
     }
 
     .lift-num-square {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        min-width: 22px;
+        min-width: 24px;
         height: 20px;
         padding: 0 3px;
         background: #ffffff;
@@ -850,36 +867,24 @@
         font-size: 0.82em;
         border-radius: 3px;
         flex-shrink: 0;
+        margin-top: 1px;
     }
 
-    .lift-pt-tag {
-        background: #fef9c3;
-        color: #854d0e;
-        border: 1px solid #fde047;
-        font-size: 0.72em;
-        font-weight: 700;
-        padding: 0 4px;
-        border-radius: 3px;
-        flex-shrink: 0;
-        line-height: 1.35;
-    }
-
-    .st-box-run  { background: #16a34a; color: #fff; padding: 1px 5px; font-size: 0.76em; font-weight: bold; border-radius: 2px; flex-shrink: 0; line-height: 1.35; }
-    .st-box-prep { background: #f97316; color: #fff; padding: 1px 5px; font-size: 0.76em; font-weight: bold; border-radius: 2px; flex-shrink: 0; line-height: 1.35; }
-    .st-box-stop { background: #94a3b8; color: #fff; padding: 1px 5px; font-size: 0.76em; font-weight: bold; border-radius: 2px; flex-shrink: 0; line-height: 1.35; }
+    .st-box-run  { background: #16a34a; color: #fff; padding: 2px 6px; font-size: 0.78em; font-weight: bold; border-radius: 2px; flex-shrink: 0; line-height: 1.3; margin-top: 1px; }
+    .st-box-prep { background: #f97316; color: #fff; padding: 2px 6px; font-size: 0.78em; font-weight: bold; border-radius: 2px; flex-shrink: 0; line-height: 1.3; margin-top: 1px; }
+    .st-box-stop { background: #94a3b8; color: #fff; padding: 2px 6px; font-size: 0.78em; font-weight: bold; border-radius: 2px; flex-shrink: 0; line-height: 1.3; margin-top: 1px; }
 
     @media (max-width: 768px) {
-        .overview-selector-layout { gap: 10px; padding: 12px; }
-        /* 手機版維持雙欄緊湊排版，不再變單欄 */
-        .official-lift-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px 8px; }
+        .overview-selector-layout { gap: 10px; padding: 10px; }
+        .shiga-official-map-box { padding: 10px 6px; }
+        .top-trail-gallery { padding: 4px 0 0 0; }
         .bottom-lift-panel { padding: 10px 8px; }
-        .top-trail-gallery { padding: 12px 10px; }
-        .shiga-official-map-box { padding: 12px 8px; }
-        .official-lift-row { font-size: 0.75em; padding: 3px 0; gap: 3px; }
+        .official-lift-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 8px; }
+        .official-lift-row { font-size: 0.78em; padding: 4px 0; gap: 4px; }
         .lift-left-info { gap: 4px; }
-        .lift-num-square { min-width: 20px; height: 18px; font-size: 0.8em; }
-        .lift-pt-tag { font-size: 0.7em; padding: 0 3px; }
-        .st-box-run, .st-box-prep, .st-box-stop { padding: 1px 4px; font-size: 0.74em; }
+        .lift-num-square { min-width: 21px; height: 18px; font-size: 0.8em; padding: 0 2px; }
+        .lift-pt-inline { font-size: 0.8em; padding: 0 3px; margin-left: 3px; }
+        .st-box-run, .st-box-prep, .st-box-stop { padding: 1px 4px; font-size: 0.75em; }
     }
 
     /* =========================================
@@ -2082,16 +2087,14 @@ function renderAreaSpecificLifts(areaKey) {
         }
 
         const numText = item.meta.no || "--";
-        const ptHtml = item.meta.pts ? `<span class="lift-pt-tag">${item.meta.pts}點</span>` : "";
-        // 清掉開頭重複編號（例如 "21B 高天ヶ原第2トリプル" -> "高天ヶ原第2トリプル"）並移除重複雪場前綴
+        const ptHtml = item.meta.pts ? `<span class="lift-pt-inline">${item.meta.pts}點</span>` : "";
         const cleanLiftTitle = item.lift.replace(/^\d+[A-Z]?\s*/, '').trim();
 
         return `
             <div class="official-lift-row">
                 <div class="lift-left-info">
                     <span class="lift-num-square">${numText}</span>
-                    <span class="lift-name-text" title="${item.resort} ${cleanLiftTitle}（${item.status}）">${cleanLiftTitle}</span>
-                    ${ptHtml}
+                    <span class="lift-name-text" title="${item.resort} ${cleanLiftTitle}（${item.status}）">${cleanLiftTitle}${ptHtml}</span>
                 </div>
                 <span class="${stClass}" title="${item.status}">${shortStatus}</span>
             </div>
