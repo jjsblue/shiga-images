@@ -8,6 +8,50 @@
     <title>2027 志賀高原滑雪攻略手冊</title>
     <link rel="icon" href="https://github.com/jjsblue/shiga-images/blob/main/favicon.png?raw=true">
 <style>
+/* 點選式切換按鈕群組（平假日 & 往長野/往東京） */
+.airport-field.full-row {
+    flex: 1 1 100%;
+    width: 100%;
+}
+.pill-toggle-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+}
+.pill-toggle-btn {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 9px 6px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 6px;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 0.86em;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    line-height: 1.3;
+    transition: all 0.2s ease;
+    word-break: keep-all;
+}
+.pill-toggle-btn:hover {
+    border-color: #38bdf8;
+    background: #f0f9ff;
+}
+.pill-toggle-btn.active {
+    background: #0284c7;
+    color: #ffffff;
+    border-color: #0284c7;
+    box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
+}
+.pill-sub-text {
+    display: block;
+    font-size: 0.78em;
+    font-weight: 500;
+    opacity: 0.88;
+    margin-top: 2px;
+}
   /* ==========================================
    🔮 互動式雪況水晶球樣式
    ========================================== */
@@ -1511,54 +1555,68 @@
             </div>
         </div>
 
-        <!-- 🚄 北陸新幹線查詢區塊（完整收錄平日＋節假日・2小時一單位） -->
-        <div style="background:#e8f4fd; padding:15px; border-radius:8px; margin-bottom:18px; border-left: 5px solid #3498db; text-align: left; line-height: 1.6;">
-            <strong><a href="https://timetables.jreast.co.jp/#content4" target="_blank" rel="noopener noreferrer" style="color: #0284c7; font-weight: bold; text-decoration: underline;">北陸新幹線 ↗</a>（東京 / 上野 ↔ 長野站）：</strong>
-            搭乘「北陸新幹線」前往長野站，單程費用約為 8,000 至 9,000 日圓。完整收錄平日與節假日全日時刻表（<span style="color:#0284c7; font-weight:bold;">藍色徽章</span>為不停靠上野站直達車）。
+        <!-- 🚄 北陸新幹線查詢區塊（點選式平假日 + 方向切換・防破框版） -->
+    <div style="background:#e8f4fd; padding:15px; border-radius:8px; margin-bottom:18px; border-left: 5px solid #3498db; text-align: left; line-height: 1.6;">
+        <strong><a href="https://timetables.jreast.co.jp/#content4" target="_blank" rel="noopener noreferrer" style="color: #0284c7; font-weight: bold; text-decoration: underline;">北陸新幹線 ↗</a>（東京 / 上野 ↔ 長野站）：</strong>
+        搭乘「北陸新幹線」前往長野站，單程費用約為 8,000 至 9,000 日圓。完整收錄平日與節假日全日時刻表（<span style="color:#0284c7; font-weight:bold;">藍色徽章</span>為不停靠上野站直達車）。
 
-            <div class="airport-search-box">
-                <div class="airport-controls">
-                    <div class="airport-field">
-                        <label for="shinkansen-daytype">運行日</label>
-                        <select id="shinkansen-daytype">
-                            <option value="" selected disabled>請選擇...</option>
-                            <option value="weekday">平日（週一～週五）</option>
-                            <option value="holiday">土曜・休日（週末/國定假日）</option>
-                        </select>
+        <div class="airport-search-box" style="box-sizing: border-box; overflow: hidden;">
+            <div class="airport-controls">
+                <!-- 1. 運行日（點選式） -->
+                <div class="airport-field full-row">
+                    <label>運行日</label>
+                    <input type="hidden" id="shinkansen-daytype" value="">
+                    <div class="pill-toggle-group" id="shinkansen-daytype-group">
+                        <button type="button" class="pill-toggle-btn" onclick="selectShinkansenPill('daytype', 'weekday', this)">
+                            平日
+                            <span class="pill-sub-text">週一～週五</span>
+                        </button>
+                        <button type="button" class="pill-toggle-btn" onclick="selectShinkansenPill('daytype', 'holiday', this)">
+                            土曜・休日
+                            <span class="pill-sub-text">週末/國定假日</span>
+                        </button>
                     </div>
-
-                    <div class="airport-field">
-                        <label for="shinkansen-station">搭乘車站</label>
-                        <select id="shinkansen-station">
-                            <option value="" selected disabled>請選擇...</option>
-                            <option value="東京">東京（去程往長野）</option>
-                            <option value="上野">上野（去程往長野）</option>
-                            <option value="長野">長野（回程往上野/東京）</option>
-                        </select>
-                    </div>
-
-                    <div class="airport-field">
-                        <label for="shinkansen-time">搭乘時段（2小時一單位）</label>
-                        <select id="shinkansen-time">
-                            <option value="" selected disabled>請選擇...</option>
-                            <option value="06:00">06:00 - 08:00</option>
-                            <option value="08:00">08:00 - 10:00</option>
-                            <option value="10:00">10:00 - 12:00</option>
-                            <option value="12:00">12:00 - 14:00</option>
-                            <option value="14:00">14:00 - 16:00</option>
-                            <option value="16:00">16:00 - 18:00</option>
-                            <option value="18:00">18:00 - 20:00</option>
-                            <option value="20:00">20:00 - 22:00</option>
-                            <option value="22:00">22:00 - 24:00</option>
-                        </select>
-                    </div>
-
-                    <button type="button" class="airport-search-btn" onclick="searchShinkansen()">🔍 搜尋</button>
                 </div>
 
-                <div id="shinkansen-results" class="airport-results"></div>
+                <!-- 2. 搭乘方向（點選式：往長野 / 往東京） -->
+                <div class="airport-field full-row">
+                    <label>搭乘方向</label>
+                    <input type="hidden" id="shinkansen-direction" value="">
+                    <div class="pill-toggle-group" id="shinkansen-direction-group">
+                        <button type="button" class="pill-toggle-btn" onclick="selectShinkansenPill('direction', 'to_nagano', this)">
+                            往長野
+                            <span class="pill-sub-text">東京 / 上野出發</span>
+                        </button>
+                        <button type="button" class="pill-toggle-btn" onclick="selectShinkansenPill('direction', 'to_tokyo', this)">
+                            往東京
+                            <span class="pill-sub-text">長野出發</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3. 搭乘時段（維持 2 小時下拉選單） -->
+                <div class="airport-field full-row">
+                    <label for="shinkansen-time">搭乘時段（2小時一單位）</label>
+                    <select id="shinkansen-time">
+                        <option value="" selected disabled>請選擇...</option>
+                        <option value="06:00">06:00 - 08:00</option>
+                        <option value="08:00">08:00 - 10:00</option>
+                        <option value="10:00">10:00 - 12:00</option>
+                        <option value="12:00">12:00 - 14:00</option>
+                        <option value="14:00">14:00 - 16:00</option>
+                        <option value="16:00">16:00 - 18:00</option>
+                        <option value="18:00">18:00 - 20:00</option>
+                        <option value="20:00">20:00 - 22:00</option>
+                        <option value="22:00">22:00 - 24:00</option>
+                    </select>
+                </div>
+
+                <button type="button" class="airport-search-btn" style="width: 100%;" onclick="searchShinkansen()">🔍 搜尋</button>
             </div>
+
+            <div id="shinkansen-results" class="airport-results"></div>
         </div>
+    </div>
 
         <div style="background:#e8f4fd; padding:15px; border-radius:8px; border-left: 5px solid #3498db; text-align: left; line-height: 1.6;">
             <strong><a href="https://www.shigakogen.gr.jp/manage/wp-content/uploads/2026/11/26-27-EXP_Timetables.jpg" target="_blank" rel="noopener noreferrer">長野站 ↔ 志賀高原 ↗</a>：</strong>
@@ -2435,7 +2493,7 @@ function searchAirportTrains() {
     if (!stationEl || !timeEl || !resultsEl) return;
 
     if (!stationEl.value || !timeEl.value) {
-        resultsEl.innerHTML = `<div style="color:#b45309; font-size:0.88em; text-align:center; padding:8px; background:#fffbeb; border-radius:6px; border:1px solid #fde68a;">請先完整選擇「搭乘車站」與「搭乘時間」再按搜尋</div>`;
+        resultsEl.innerHTML = `<div style="color:#b45309; font-size:0.88em; text-align:center; padding:8px; background:#fffbeb; border-radius:6px; border:1px solid #fde68a;">請先完整選擇「搭乘車站」與「搭乘時段」再按搜尋</div>`;
         return;
     }
 
@@ -2458,6 +2516,37 @@ function searchAirportTrains() {
 
     resultsEl.innerHTML = headerHtml + hourTrains.map(t => {
         const badgeClass = t.line === "N'EX" ? "train-badge-nex" : "train-badge-sky";
+
+        // 依搭乘車站決定顯示順序，讓上車站固定排在第一行
+        let stationRows = [];
+        if (selectedStation === "成田") {
+            stationRows = [
+                { name: "成田", time: t.narita, isDep: true },
+                { name: "東京", time: t.tokyo, isDep: false },
+                { name: "京成上野", time: t.ueno, isDep: false }
+            ];
+        } else if (selectedStation === "京成上野") {
+            stationRows = [
+                { name: "京成上野", time: t.ueno, isDep: true },
+                { name: "東京", time: t.tokyo, isDep: false },
+                { name: "成田", time: t.narita, isDep: false }
+            ];
+        } else {
+            // 預設「東京」出發
+            stationRows = [
+                { name: "東京", time: t.tokyo, isDep: true },
+                { name: "京成上野", time: t.ueno, isDep: false },
+                { name: "成田", time: t.narita, isDep: false }
+            ];
+        }
+
+        const stationsHtml = stationRows.map(st => `
+            <div class="airport-st-item" style="${st.isDep ? 'background:#f0f9ff; border:1px solid #bae6fd;' : ''}">
+                <div class="airport-st-name" style="${st.isDep ? 'color:#0369a1; font-weight:800;' : ''}">${st.name}</div>
+                <div class="airport-st-time" style="${st.isDep ? 'color:#0284c7; font-weight:800;' : ''}">${st.time}</div>
+            </div>
+        `).join('');
+
         return `
             <div class="airport-train-card">
                 <div class="airport-train-header">
@@ -2465,18 +2554,7 @@ function searchAirportTrains() {
                     <span class="airport-dep-info">搭乘車站：${t.depStation}（${t.depTime} 發車）</span>
                 </div>
                 <div class="airport-stations-grid">
-                    <div class="airport-st-item">
-                        <div class="airport-st-name">東京</div>
-                        <div class="airport-st-time">${t.tokyo}</div>
-                    </div>
-                    <div class="airport-st-item">
-                        <div class="airport-st-name">京成上野</div>
-                        <div class="airport-st-time">${t.ueno}</div>
-                    </div>
-                    <div class="airport-st-item">
-                        <div class="airport-st-name">成田</div>
-                        <div class="airport-st-time">${t.narita}</div>
-                    </div>
+                    ${stationsHtml}
                 </div>
             </div>
         `;
@@ -3288,48 +3366,66 @@ const SHINKANSEN_TRAINS = [
     { days: "holiday", dir: "to_tokyo", name: "◆ かがやき 546", note: "土曜・休日/臨時", skipUeno: false, nagano: "22:15 (發車)", ueno: "23:32 (抵達)", tokyo: "23:38 (抵達)" }
 ];
 
+// 切換「運行日」與「搭乘方向」點選按鈕狀態
+function selectShinkansenPill(type, value, btnEl) {
+    const inputEl = document.getElementById(`shinkansen-${type}`);
+    const groupEl = document.getElementById(`shinkansen-${type}-group`);
+    if (!inputEl || !groupEl) return;
+
+    inputEl.value = value;
+    groupEl.querySelectorAll('.pill-toggle-btn').forEach(btn => btn.classList.remove('active'));
+    btnEl.classList.add('active');
+}
+
+// 搜尋北陸新幹線班次（對齊 SHINKANSEN_TRAINS 的 days 與 dir 屬性）
 function searchShinkansen() {
     const dayTypeEl = document.getElementById('shinkansen-daytype');
-    const stationEl = document.getElementById('shinkansen-station');
+    const dirEl = document.getElementById('shinkansen-direction');
     const timeEl = document.getElementById('shinkansen-time');
     const resultsEl = document.getElementById('shinkansen-results');
-    if (!stationEl || !timeEl || !resultsEl) return;
+    if (!dayTypeEl || !dirEl || !timeEl || !resultsEl) return;
 
-    if (!dayTypeEl.value || !stationEl.value || !timeEl.value) {
-        resultsEl.innerHTML = `<div style="color:#b45309; font-size:0.88em; text-align:center; padding:8px; background:#fffbeb; border-radius:6px; border:1px solid #fde68a;">請先完整選擇「運行日」、「搭乘車站」與「搭乘時段」再按搜尋</div>`;
+    const dayType = dayTypeEl.value;
+    const direction = dirEl.value;
+    const timeVal = timeEl.value;
+
+    if (!dayType || !direction || !timeVal) {
+        resultsEl.innerHTML = `<div style="color:#b45309; font-size:0.88em; text-align:center; padding:8px; background:#fffbeb; border-radius:6px; border:1px solid #fde68a;">請先完整點選「運行日」、「搭乘方向」並選擇「搭乘時段」再按搜尋</div>`;
         return;
     }
 
-    const dayType = dayTypeEl.value;
     const dayLabel = dayType === "weekday" ? "平日" : "土曜・休日";
-    const station = stationEl.value;
-    const startMins = timeToMinutes(timeEl.value);
-    const endMins = startMins + 120; // 2 小時為一單位
-    const startHourStr = timeEl.value;
+    const dirLabel = direction === "to_nagano" ? "往長野" : "往東京";
+    const startMins = timeToMinutes(timeVal);
+    const endMins = startMins + 120;
+    const startHourStr = timeVal;
     const endHourStr = String(Math.floor(endMins / 60)).padStart(2, '0') + ":00";
 
     const filtered = SHINKANSEN_TRAINS.filter(t => {
+        // 1. 比對運行日（t.days: "all" | "weekday" | "holiday"）
         if (t.days !== "all" && t.days !== dayType) return false;
+        // 2. 比對方向（t.dir: "to_nagano" | "to_tokyo"）
+        if (t.dir !== direction) return false;
 
-        if (station === "東京" || station === "上野") {
-            if (t.dir !== "to_nagano") return false;
-            const rawStr = station === "東京" ? t.tokyo : t.ueno;
-            if (!rawStr || rawStr.startsWith("—")) return false;
-            const depMins = timeToMinutes(rawStr.slice(0, 5));
-            return depMins >= startMins && depMins < endMins;
+        // 3. 取得基準發車時間（往長野優先看東京發車，若為上野始發則看上野發車；往東京看長野發車）
+        let rawStr = "";
+        if (direction === "to_nagano") {
+            rawStr = (t.tokyo && !t.tokyo.startsWith("—")) ? t.tokyo : t.ueno;
         } else {
-            if (t.dir !== "to_tokyo") return false;
-            const depMins = timeToMinutes(t.nagano.slice(0, 5));
-            return depMins >= startMins && depMins < endMins;
+            rawStr = t.nagano;
         }
+        if (!rawStr || rawStr.startsWith("—")) return false;
+
+        const depMins = timeToMinutes(rawStr.slice(0, 5));
+        return depMins >= startMins && depMins < endMins;
     });
 
     if (filtered.length === 0) {
-        resultsEl.innerHTML = `<div style="color:#64748b; font-size:0.9em; text-align:center; padding:10px; background:#fff; border-radius:6px; border:1px dashed #cbd5e1;">${station}站於【${dayLabel}】${startHourStr} - ${endHourStr} 時段無班次，請選擇其他時段</div>`;
+        resultsEl.innerHTML = `<div style="color:#64748b; font-size:0.9em; text-align:center; padding:10px; background:#fff; border-radius:6px; border:1px dashed #cbd5e1;">【${dayLabel}】${dirLabel}於 ${startHourStr} - ${endHourStr} 時段無班次，請選擇其他時段</div>`;
         return;
     }
 
-    const headerHtml = `<div style="font-size: 0.82em; color: #0369a1; font-weight: 700; margin-bottom: 2px;">✅ 【${dayLabel}】${station}出發（${startHourStr} - ${endHourStr}）共 ${filtered.length} 班列車：</div>`;
+    const headerHtml = `<div style="font-size: 0.82em; color: #0369a1; font-weight: 700; margin-bottom: 2px;">✅ 【${dayLabel}】${dirLabel}（${startHourStr} - ${endHourStr}）共 ${filtered.length} 班列車：</div>`;
 
     resultsEl.innerHTML = headerHtml + filtered.map(t => {
         const badgeStyle = t.skipUeno
@@ -3339,11 +3435,12 @@ function searchShinkansen() {
             ? `<span style="background:#e0f2fe; color:#0369a1; border:1px solid #7dd3fc; font-size:0.75em; font-weight:700; padding:1px 6px; border-radius:4px;">不停靠上野</span>`
             : "";
 
+        // 依方向排列車站順序，讓上車站固定排在第一行並微高亮
         const stationsHtml = t.dir === "to_nagano"
             ? `
-                <div class="airport-st-item">
-                    <div class="airport-st-name">東京</div>
-                    <div class="airport-st-time">${t.tokyo}</div>
+                <div class="airport-st-item" style="background:#f0f9ff; border:1px solid #bae6fd;">
+                    <div class="airport-st-name" style="color:#0369a1; font-weight:800;">東京</div>
+                    <div class="airport-st-time" style="color:#0284c7; font-weight:800;">${t.tokyo}</div>
                 </div>
                 <div class="airport-st-item">
                     <div class="airport-st-name">上野</div>
@@ -3355,9 +3452,9 @@ function searchShinkansen() {
                 </div>
             `
             : `
-                <div class="airport-st-item">
-                    <div class="airport-st-name">長野</div>
-                    <div class="airport-st-time">${t.nagano}</div>
+                <div class="airport-st-item" style="background:#f0f9ff; border:1px solid #bae6fd;">
+                    <div class="airport-st-name" style="color:#0369a1; font-weight:800;">長野</div>
+                    <div class="airport-st-time" style="color:#0284c7; font-weight:800;">${t.nagano}</div>
                 </div>
                 <div class="airport-st-item">
                     <div class="airport-st-name">上野</div>
