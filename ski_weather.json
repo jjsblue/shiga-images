@@ -1,31 +1,31 @@
 {
-  "last_checked": "2026-12-12 07:03 JST",
+  "last_checked": "2026-12-12 08:03 JST",
   "night_ski": [
     "無"
   ],
   "yakebitai": {
-    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
-    "temp": "-2°C",
-    "wind": "↗ 1 m/s",
+    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
+    "temp": "-3°C",
+    "wind": "↗ 2 m/s",
     "snow": "30 cm",
     "snowfall": "0 cm"
   },
   "ichinose": {
-    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
-    "temp": "-2°C",
-    "wind": "↗ 1 m/s",
+    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
+    "temp": "-3°C",
+    "wind": "↗ 2 m/s",
     "snow": "17 cm",
     "snowfall": "0 cm"
   },
   "hasuike": {
-    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
-    "temp": "0°C",
-    "wind": "↑ 0 m/s",
+    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
+    "temp": "-2°C",
+    "wind": "↗ 0 m/s",
     "snow": "-- cm",
     "snowfall": "0 cm"
   },
   "yokoteyama": {
-    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
+    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
     "temp": "-3°C",
     "wind": "↗ 1 m/s",
     "snow": "20 cm",
@@ -56,7 +56,7 @@
       {
         "resort": "燒額山",
         "lift": "焼額山第4ロマンス",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "奧志賀高原",
