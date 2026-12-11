@@ -39,6 +39,65 @@ ZONE_RESORTS = [
     ("第四區", "熊之湯", "熊の湯スキー場"),
 ]
 
+# 你的 GitHub 自製天氣圖示資料夾路徑
+MY_WEATHER_ICON_BASE = "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather"
+
+# 已上傳至 weather/ 資料夾的圖片編號清單
+AVAILABLE_WEATHER_CODES = {
+    "140", "160", "200", "230", "240", "260",
+    "300", "320", "400", "420", "430", "600", "650", "950"
+}
+
+# 相近編號對照表：把共用圖案或同系列細分編號，對應到你已上傳的圖片編號
+WEATHER_CODE_ALIAS = {
+    # 晴天 / 晴時多雲系列 -> 對應到 600.png (你上傳的純太陽圖示)
+    "100": "600", "101": "600", "102": "140", "104": "160",
+    "110": "600", "111": "600", "112": "140", "114": "140",
+    "115": "160", "116": "160", "117": "160",
+    "500": "600", "550": "600",
+
+    # 陰天 / 多雲系列 -> 對應到 200.png (你上傳的雲朵圖示)
+    "180": "200", "190": "200", "201": "200", "202": "240",
+    "204": "260", "210": "200", "211": "200", "212": "240",
+    "214": "240", "215": "260", "216": "260", "220": "200",
+    "222": "240", "224": "260", "225": "260",
+
+    # 雨天系列 -> 對應到 300.png / 320.png
+    "301": "320", "302": "300", "303": "950", "308": "300",
+    "311": "320", "313": "300", "314": "950", "350": "300",
+    "850": "300",
+
+    # 下雪 / 暴風雪系列 -> 對應到 400.png / 420.png / 430.png
+    "401": "420", "402": "430", "403": "950", "405": "400",
+    "406": "400", "407": "400", "411": "420", "413": "430",
+    "414": "950", "450": "400",
+}
+
+
+def map_to_my_weather_icon(telop_src, spot_key=""):
+    """解析 Weathernews 的 telop 編號，支援直接命中與相近編號歸併，並印出 Log 供檢查"""
+    prefix = f"[{spot_key}] " if spot_key else ""
+
+    if not telop_src:
+        print(f"{prefix}圖示對應: 未抓到 telopSrc -> default.png")
+        return f"{MY_WEATHER_ICON_BASE}/default.png"
+
+    m = re.search(r"/telop/(\d+)\.(?:png|svg|gif|jpg)", telop_src)
+    if m:
+        raw_code = m.group(1)
+        mapped_code = WEATHER_CODE_ALIAS.get(raw_code, raw_code)
+
+        if mapped_code in AVAILABLE_WEATHER_CODES:
+            status = "直接命中" if raw_code == mapped_code else f"歸併為 {mapped_code}"
+            print(f"{prefix}圖示對應: 原始編號 {raw_code} ({status}) -> {mapped_code}.png")
+            return f"{MY_WEATHER_ICON_BASE}/{mapped_code}.png"
+        else:
+            print(f"{prefix}圖示對應: 原始編號 {raw_code} (未收錄) -> default.png")
+            return f"{MY_WEATHER_ICON_BASE}/default.png"
+
+    print(f"{prefix}圖示對應: 無法解析網址 ({telop_src}) -> default.png")
+    return f"{MY_WEATHER_ICON_BASE}/default.png"
+
 
 def get_wind_arrow(wind_raw):
     """直接解析 Weathernews 風向圖檔編號 (wind_X_0.png ~ wind_X_15.png) 並轉為箭頭實際指向"""
@@ -119,12 +178,15 @@ def parse_weathernews_spot(page, spot_key, url):
         }""")
 
         if media_info and media_info.get("telopSrc"):
-            spot_data["icon"] = media_info["telopSrc"]
+            spot_data["icon"] = map_to_my_weather_icon(media_info["telopSrc"], spot_key)
+        else:
+            print(f"[{spot_key}] 圖示對應: 畫面上無可見 telop 圖片 -> default.png")
+            spot_data["icon"] = f"{MY_WEATHER_ICON_BASE}/default.png"
 
         visible_text = page.inner_text("body")
         lines = [line.strip() for line in visible_text.splitlines() if line.strip()]
 
-        # 2. 擷取畫面上方的「現在の積雪」 -> 存入 snow (原版邏輯)
+        # 2. 擷取畫面上方的「現在の積雪」 -> 存入 snow
         for i in range(len(lines) - 1):
             if lines[i] == "現在の積雪":
                 raw_depth = lines[i + 1].strip()
@@ -134,7 +196,7 @@ def parse_weathernews_spot(page, spot_key, url):
                     spot_data["snow"] = "-- cm"
                 break
 
-        # 3. 擷取逐時預報表的 気温 / 風 / 降雪 -> 降雪存入 snowfall (原版邏輯)
+        # 3. 擷取逐時預報表的 気温 / 風 / 降雪 -> 降雪存入 snowfall
         start_idx = -1
         for i in range(len(lines) - 1):
             if lines[i] == "降雪" and lines[i + 1] == "cm":
