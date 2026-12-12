@@ -222,7 +222,7 @@
     opacity: 0.88;
     margin-top: 2px;
 }
-  /* ==========================================
+/* ==========================================
    🔮 互動式雪況水晶球樣式
    ========================================== */
 .snow-globe-widget {
@@ -239,7 +239,6 @@
     box-shadow: 0 10px 24px rgba(14, 116, 144, 0.25), inset 0 -10px 20px rgba(255, 255, 255, 0.6);
 }
 
-/* 點擊搖晃動畫 */
 .snow-globe-widget.shaking {
     animation: globeShake 0.55s ease-in-out;
 }
@@ -252,7 +251,6 @@
     80% { transform: rotate(5deg); }
 }
 
-/* 1. 水晶球本體：放大至 176px，讓左右圓弧自然撐開對齊底座 */
 .globe-sphere {
     position: relative;
     width: 176px;
@@ -273,8 +271,6 @@
     transition: box-shadow 0.3s ease;
 }
 
-
-/* 玻璃左上角精緻小反光 */
 .globe-glare {
     position: absolute;
     top: 18px;
@@ -288,7 +284,6 @@
     z-index: 5;
 }
 
-/* 放大球內雪松，讓樹冠撐起水晶球視覺重心 */
 .globe-tree {
     position: absolute;
     bottom: 12px;
@@ -300,7 +295,6 @@
     pointer-events: none;
 }
 
-/* 允許積雪最高升至 72%（剛好淹到放大後雪松的樹頂，仍留出上方天空下雪） */
 .globe-snow-pile {
     position: absolute;
     bottom: 0;
@@ -329,7 +323,6 @@
     width: 100%;
 }
 
-/* 飄落雪點容器 */
 .globe-snowflakes {
     position: absolute;
     inset: 0;
@@ -337,7 +330,6 @@
     pointer-events: none;
 }
 
-/* 搖晃雪層的滑順淡出過渡 (不透明度 1 -> 0) */
 .globe-snowflakes.burst-layer {
     opacity: 1;
     transition: opacity 0.85s ease-out;
@@ -355,7 +347,7 @@
     box-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
     animation: snowFall linear infinite;
 }
-/* 搖晃時的激烈飛雪動畫（勻速持續飄落，絕不在半空定格） */
+
 .g-flake.burst {
     animation: burstSnowFall linear forwards;
 }
@@ -385,29 +377,11 @@
     }
 }
 
-@keyframes snowFall {
-    0% {
-        transform: translateY(0) translateX(0);
-        opacity: 0;
-    }
-    15% {
-        opacity: 0.95;
-    }
-    85% {
-        opacity: 0.9;
-    }
-    100% {
-        transform: translateY(155px) translateX(10px);
-        opacity: 0;
-    }
-}
-
-/* 2. 梯形底座：恢復小巧緊湊高度，往上嵌合球體下緣 */
 .globe-base {
     position: relative;
     width: 146px;
     height: 34px;
-    margin-top: -18px; /* 球體往下沉入底座 18px，兩側剛好接上底座頂角 */
+    margin-top: -18px;
     background: linear-gradient(180deg, #8c442b 0%, #ab5f38 25%, #75431e 80%, #572f1b 100%);
     clip-path: polygon(11% 0%, 89% 0%, 100% 100%, 0% 100%);
     border-radius: 0 0 8px 8px;
@@ -418,10 +392,9 @@
     box-shadow:
         0 5px 12px rgba(45, 25, 10, 0.25),
         inset 0 4px 6px rgba(30, 15, 5, 0.42);
-    z-index: 4; /* 壓在球體下緣前方完成鑲嵌 */
+    z-index: 4;
 }
 
-/* 3. 底座文字：移除外框與底色，純淨呈現 */
 .base-plaque {
     background: transparent;
     border: none;
@@ -497,7 +470,6 @@
         display: inline-block;
     }
 
-    /* 📱 手機版專屬：縮小時只顯示左上角小圓角圖示膠囊，不遮擋畫面 */
     @media (max-width: 768px) {
         .main-nav:not(.nav-expanded) {
             position: fixed;
@@ -537,7 +509,6 @@
             opacity: 0.9;
         }
 
-        /* 展開狀態：彈出完整選單 */
         .main-nav.nav-expanded {
             position: fixed;
             top: 0;
@@ -677,7 +648,7 @@
     }
 
     /* =========================================
-       官網風格：Lift map by area（01~04 橫排數字按鈕 + 小地圖輪廓 + 整合卡片）
+       官網風格：Lift map by area
        ========================================= */
     .shiga-official-map-box {
         background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
@@ -698,7 +669,6 @@
         margin-bottom: 18px;
     }
 
-    /* 01 ~ 04 由左至右橫排一列（僅顯示數字） */
     .area-horizontal-tabs {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
@@ -772,8 +742,6 @@
         filter: drop-shadow(0 4px 8px rgba(0, 153, 204, 0.35));
     }
 
-    /* 上方雪道地圖 + 整合區域資訊展示區 */
-    /* 中間層改為透明無框，把寬度完整讓給最裡面的纜車資訊框 */
     .top-trail-gallery {
         background: transparent;
         border-radius: 0;
@@ -788,7 +756,6 @@
         gap: 10px;
     }
 
-    /* 雪道地圖橫向左右滑動軌道 (零間距無殘影) */
     .gallery-carousel-wrapper {
         position: relative;
         width: 100%;
@@ -880,7 +847,6 @@
         background: #0284c7;
     }
 
-    /* 整合版區域資訊與橫向難易度比例條 */
     .integrated-area-details {
         margin-top: 20px;
         padding-top: 18px;
@@ -910,7 +876,6 @@
         line-height: 1.6;
     }
 
-    /* 橫向雪道難易度比例長條（一直線 + 色塊上方標註等級） */
     .difficulty-linear-box {
         margin-top: 18px;
         background: #f8fafc;
@@ -949,7 +914,6 @@
     .diff-seg-red   { background: #e74c3c; transition: width 0.4s ease; }
     .diff-seg-black { background: #34495e; transition: width 0.4s ease; }
 
-    /* 該區纜車運行列表（仿官網雙欄超緊湊版・手機電腦皆一眼看完） */
     .bottom-lift-panel {
         background: #f1f5f9;
         border: 1px solid #cbd5e1;
@@ -997,7 +961,6 @@
         flex: 1;
     }
 
-    /* 關鍵修正：允許纜車名稱自然換行，不再使用 nowrap 與 ... 截斷 */
     .lift-name-text {
         color: #1e293b;
         font-weight: 600;
@@ -1007,7 +970,6 @@
         min-width: 0;
     }
 
-    /* 點數改為精簡內嵌標籤，直接跟在纜車名稱後方流動換行，不佔用固定欄位寬度 */
     .lift-pt-inline {
         display: inline-block;
         background: #fef9c3;
@@ -1273,46 +1235,35 @@
 <!-- 1. 🌤️ 雪場天氣分頁 -->
 <div id="weather" class="tab-content">
     <div class="info-card" style="max-width: 850px; margin: 0 auto;">
-        <!-- 頂部標題（已移除紅色提示字） -->
-<div style="text-align: center; margin-bottom: 12px;">
-    <h2 style="margin: 0; color: #1e293b; font-size: 1.6em;">❄️ 志賀高原雪場天氣</h2>
-</div>
-
-<!-- 🔮 互動式雪況水晶球裝置（位於時間區塊上方） -->
-<div class="snow-globe-widget" onclick="shakeSnowGlobe()" title="點擊搖晃雪球！">
-    <div class="globe-sphere">
-        <!-- 玻璃高光反光 -->
-        <div class="globe-glare"></div>
-        
-        <!-- 飄落雪點容器 (JS 依「降雪」數值動態生成) -->
-        <div class="globe-snowflakes" id="globe-snowflakes"></div>
-      <!-- 日常飄落雪點容器 (依「降雪」數值持續運作) -->
-<div class="globe-snowflakes" id="globe-snowflakes"></div>
-<!-- 搖晃激起的短暫暴風雪容器 (滑順淡出用) -->
-<div class="globe-snowflakes burst-layer" id="globe-burst-snowflakes"></div>
-
-        <svg class="globe-tree" viewBox="0 0 80 90" aria-hidden="true">
-            <!-- 樹幹 -->
-            <rect x="36" y="66" width="8" height="16" rx="2" fill="#5c4033" />
-            <!-- 雙層綠色雪松輪廓 -->
-            <path d="M40 14 C36 28, 22 36, 16 32 C18 44, 28 48, 34 46 C26 56, 14 60, 10 56 C14 68, 28 70, 40 68 C52 70, 66 68, 70 56 C66 60, 54 56, 46 46 C52 48, 62 44, 64 32 C58 36, 44 28, 40 14 Z" 
-                  fill="#2e7d65" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
-        </svg>
-
-        <!-- 底部波浪狀積雪層 (JS 依四區「積雪總和」動態調整高度) -->
-        <div class="globe-snow-pile" id="globe-snow-pile" style="height: 22%;">
-            <svg class="snow-wave-svg" viewBox="0 0 200 24" preserveAspectRatio="none">
-                <path d="M0,12 Q12.5,2 25,12 T50,12 T75,12 T100,12 T125,12 T150,12 T175,12 T200,12 L200,24 L0,24 Z" fill="#ffffff"/>
-            </svg>
-            <div class="snow-pile-body"></div>
+        <div style="text-align: center; margin-bottom: 12px;">
+            <h2 style="margin: 0; color: #1e293b; font-size: 1.6em;">❄️ 志賀高原雪場天氣</h2>
         </div>
-    </div>
 
-    <!-- 雪球梯形底座：顯示最高積雪 -->
-    <div class="globe-base">
-        <span class="base-plaque" id="globe-max-snow">最高積雪 -- cm</span>
-    </div>
-</div>
+        <!-- 🔮 互動式雪況水晶球裝置 -->
+        <div class="snow-globe-widget" onclick="shakeSnowGlobe()" title="點擊搖晃雪球！">
+            <div class="globe-sphere">
+                <div class="globe-glare"></div>
+                <div class="globe-snowflakes" id="globe-snowflakes"></div>
+                <div class="globe-snowflakes burst-layer" id="globe-burst-snowflakes"></div>
+
+                <svg class="globe-tree" viewBox="0 0 80 90" aria-hidden="true">
+                    <rect x="36" y="66" width="8" height="16" rx="2" fill="#5c4033" />
+                    <path d="M40 14 C36 28, 22 36, 16 32 C18 44, 28 48, 34 46 C26 56, 14 60, 10 56 C14 68, 28 70, 40 68 C52 70, 66 68, 70 56 C66 60, 54 56, 46 46 C52 48, 62 44, 64 32 C58 36, 44 28, 40 14 Z" 
+                          fill="#2e7d65" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+                </svg>
+
+                <div class="globe-snow-pile" id="globe-snow-pile" style="height: 22%;">
+                    <svg class="snow-wave-svg" viewBox="0 0 200 24" preserveAspectRatio="none">
+                        <path d="M0,12 Q12.5,2 25,12 T50,12 T75,12 T100,12 T125,12 T150,12 T175,12 T200,12 L200,24 L0,24 Z" fill="#ffffff"/>
+                    </svg>
+                    <div class="snow-pile-body"></div>
+                </div>
+            </div>
+
+            <div class="globe-base">
+                <span class="base-plaque" id="globe-max-snow">最高積雪 -- cm</span>
+            </div>
+        </div>
 
         <div class="weather-status-banner">
             <div class="banner-time">
@@ -1393,7 +1344,6 @@
 <div id="trailmap" class="tab-content">
     <div class="shiga-official-map-box">
         <div class="overview-selector-layout">
-            <!-- 上方：01 ~ 04 由左至右橫排一列（僅顯示數字） -->
             <div class="area-horizontal-tabs">
                 <div class="area-num-pill map-node" data-target="area1">01</div>
                 <div class="area-num-pill map-node active" data-target="area2">02</div>
@@ -1401,7 +1351,6 @@
                 <div class="area-num-pill map-node" data-target="area4">04</div>
             </div>
 
-            <!-- 下方：志賀高原全區地理相對位置輪廓圖（含旅館紅點位置標註） -->
             <div class="silhouette-map-wrapper">
                 <svg viewBox="0 0 360 190" class="shiga-silhouette-svg" aria-label="志賀高原分區互動位置圖">
                     <line x1="95" y1="68" x2="145" y2="85" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,4"/>
@@ -1430,7 +1379,6 @@
                     </g>
                 </svg>
 
-                <!-- 下方圖例與提示文字 -->
                 <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; font-size: 0.78em; color: #475569; margin-top: 6px;">
                     <span style="display: inline-flex; align-items: center; gap: 5px; background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; padding: 2px 8px; border-radius: 999px; font-weight: 700;">
                         <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #dc2626;"></span>
@@ -1439,9 +1387,8 @@
                     <span style="color: #64748b;">👆 點擊數字或色塊切換區域（04區需搭接駁車）</span>
                 </div>
             </div>
-          </div>
+        </div>
 
-        <!-- 整合區塊：頂部整合中英文標題 + 左右滑動雪道地圖 + 該區纜車資訊 + 交通/數據 + 橫向難易度條 -->
         <div class="top-trail-gallery">
             <div class="top-trail-gallery-header" style="border-bottom: 1.5px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 14px;">
                 <div style="display: flex; align-items: flex-start; gap: 12px; text-align: left; flex: 1; min-width: 0;">
@@ -1454,7 +1401,6 @@
                 <span style="font-size: 0.8em; color: #0284c7; font-weight: bold; flex-shrink: 0; white-space: nowrap;">🔍 點擊放大</span>
             </div>
 
-            <!-- 左右滑動雪道地圖 -->
             <div class="gallery-carousel-wrapper">
                 <button type="button" class="gallery-nav-btn gallery-prev-btn" id="gallery-prev" onclick="scrollGallery(-1)" aria-label="上一張">‹</button>
                 <div class="gallery-images" id="gallery-container"></div>
@@ -1462,31 +1408,27 @@
             </div>
             <div class="gallery-dots" id="gallery-dots"></div>
 
-            <!-- 併入的區域資訊區 -->
             <div class="integrated-area-details">
-                <!-- 1. 該區纜車資訊 -->
                 <div class="bottom-lift-panel" style="margin-bottom: 16px; padding: 16px 18px; box-shadow: none;">
                     <div class="official-lift-title" style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;">
-    <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px; flex: 1; min-width: 0; text-align: left;">
-        <span>🚡 該區纜車資訊（左側方框為地圖編號）</span>
-        <span style="display: inline-block; background: #fef9c3; color: #854d0e; border: 1px solid #fde047; font-size: 0.78em; font-weight: 700; padding: 1px 6px; border-radius: 4px;">回數券點數</span>
-        <span style="display: block; width: 100%; text-align: left; font-size: 0.78em; color: #0284c7; font-weight: 700;">💡 長按纜車看雪道</span>
-    </div>
-    <a href="https://www.shigakogen-ski.or.jp/lift/index.php" target="_blank" rel="noopener noreferrer" style="font-size: 0.85em; color: #0284c7; text-decoration: none; font-weight: normal; flex-shrink: 0; margin-top: 2px;">
-        官網來源 ↗
-    </a>
-</div>
+                        <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px; flex: 1; min-width: 0; text-align: left;">
+                            <span>🚡 該區纜車資訊（左側方框為地圖編號）</span>
+                            <span style="display: inline-block; background: #fef9c3; color: #854d0e; border: 1px solid #fde047; font-size: 0.78em; font-weight: 700; padding: 1px 6px; border-radius: 4px;">回數券點數</span>
+                            <span style="display: block; width: 100%; text-align: left; font-size: 0.78em; color: #0284c7; font-weight: 700;">💡 長按纜車看雪道</span>
+                        </div>
+                        <a href="https://www.shigakogen-ski.or.jp/lift/index.php" target="_blank" rel="noopener noreferrer" style="font-size: 0.85em; color: #0284c7; text-decoration: none; font-weight: normal; flex-shrink: 0; margin-top: 2px;">
+                            官網來源 ↗
+                        </a>
+                    </div>
                     <div class="official-lift-grid" id="area-specific-lifts">
                         <div style="color: #64748b; font-size: 0.9em;">載入該區纜車運行狀態中...</div>
                     </div>
                 </div>
 
-                <!-- 2. 交通提醒 -->
                 <div class="highlight-transport" id="area-transport">
                     <strong>🚗 交通方式：</strong> 絕佳的滑行樞紐！可直接透過雪道與纜車連通第一區 (北) 與第三區 (門戶)。
                 </div>
 
-                <!-- 3. 三項數據卡片 -->
                 <div class="data-grid">
                     <div class="data-card">
                         <h4>最高海拔</h4>
@@ -1502,7 +1444,6 @@
                     </div>
                 </div>
 
-                <!-- 4. 橫向一直線雪道難易度比例條 -->
                 <div class="difficulty-linear-box">
                     <div class="difficulty-linear-title">📊 雪道難易度比例</div>
                     <div class="diff-labels-row" id="diff-labels-row"></div>
@@ -1696,7 +1637,7 @@
             <span style="font-size: 0.85em; color: #666;">（點擊時刻表圖片可放大檢視）</span>
         </div>
 
-        <!-- ✈️ 機場交通查詢區塊（含購票入口超連結） -->
+        <!-- ✈️ 機場交通查詢區塊 -->
         <div style="background:#e8f4fd; padding:15px; border-radius:8px; margin-bottom:18px; border-left: 5px solid #3498db; text-align: left; line-height: 1.6;">
             <strong>✈️ 機場交通（成田機場 ↔ 東京 / 京成上野）：</strong>
             可查詢 <a href="https://japantravel.navitime.com/zh-tw/v-reserve/jr/express/narita-express/" target="_blank" rel="noopener noreferrer" style="color: #0284c7; font-weight: bold; text-decoration: underline;">JR 成田特快 N'EX ↗</a>（停靠東京）與 <a href="https://www.keisei.co.jp/keisei/tetudou/skyliner/e-ticket/zht/" target="_blank" rel="noopener noreferrer" style="color: #0284c7; font-weight: bold; text-decoration: underline;">京成電鐵 Skyliner ↗</a>（停靠京成上野）在選擇時間段中的所有班次。
@@ -1746,14 +1687,13 @@
             </div>
         </div>
 
-        <!-- 🚄 北陸新幹線查詢區塊（點選式平假日 + 方向切換・防破框版） -->
+        <!-- 🚄 北陸新幹線查詢區塊 -->
     <div style="background:#e8f4fd; padding:15px; border-radius:8px; margin-bottom:18px; border-left: 5px solid #3498db; text-align: left; line-height: 1.6;">
         <strong><a href="https://timetables.jreast.co.jp/#content4" target="_blank" rel="noopener noreferrer" style="color: #0284c7; font-weight: bold; text-decoration: underline;">北陸新幹線 ↗</a>（東京 / 上野 ↔ 長野站）：</strong>
         搭乘「北陸新幹線」前往長野站，單程費用約為 8,000 至 9,000 日圓。完整收錄平日與節假日全日時刻表（<span style="color:#0284c7; font-weight:bold;">藍色徽章</span>為不停靠上野站直達車）。
 
         <div class="airport-search-box" style="box-sizing: border-box; overflow: hidden;">
             <div class="airport-controls">
-                <!-- 1. 運行日（點選式） -->
                 <div class="airport-field full-row">
                     <label>運行日</label>
                     <input type="hidden" id="shinkansen-daytype" value="">
@@ -1769,7 +1709,6 @@
                     </div>
                 </div>
 
-                <!-- 2. 搭乘方向（點選式：往長野 / 往東京） -->
                 <div class="airport-field full-row">
                     <label>搭乘方向</label>
                     <input type="hidden" id="shinkansen-direction" value="">
@@ -1785,7 +1724,6 @@
                     </div>
                 </div>
 
-                <!-- 3. 搭乘時段（維持 2 小時下拉選單） -->
                 <div class="airport-field full-row">
                     <label for="shinkansen-time">搭乘時段（2小時一單位）</label>
                     <select id="shinkansen-time">
@@ -1840,7 +1778,6 @@
             </p>
         </div>
 
-        <!-- 🚌 區內接駁車快速查詢器（單一小時區間篩選・防破框版） -->
         <div class="airport-search-box" style="margin-top: 16px; border-color: #fcd34d; box-sizing: border-box; overflow: hidden;">
             <div class="airport-controls">
                 <div class="airport-field">
@@ -1897,7 +1834,7 @@
     </div>
 </div>
 
-<!-- 6. ✈️ 出入境資訊分頁（已改為純白底色卡片） -->
+<!-- 6. ✈️ 出入境資訊分頁 -->
 <div id="flights" class="tab-content">
     <div style="text-align: center;">
         <div class="info-card">
@@ -1915,20 +1852,20 @@
                      onmouseover="this.style.opacity='0.8'" 
                      onmouseout="this.style.opacity='1'">
             </div> 
-          <!-- 成田機場消費稅退稅手續地圖按鈕 -->
-<div style="margin: 16px 0; text-align: center;">
-  <a href="https://www.narita-airport.jp/zh-tc/map/?mode=fromSitePage&poiList=21482951&poiList=21481553&poiList=21482952&poiList=21480248&poiList=21483798&poiList=21483743&poiList=21483691&poiList=21483127&poiList=21483133&poiList=18280958&poiList=21483947&textAfterTransition=%E9%9D%A2%E5%90%91%E8%A8%AA%E6%97%A5%E5%A4%96%E5%9C%8B%E6%97%85%E5%AE%A2%E7%9A%84%E6%B6%88%E8%B2%BB%E7%A8%85%E9%80%80%E7%A8%85%E6%89%8B%E7%BA%8C&bearing=59.5&zoom=15.40847312840892&pitch=0&lat=35.77568977478663&lng=140.38762382843493&floor=3F"
-     target="_blank"
-     rel="noopener noreferrer"
-     style="display: inline-flex; align-items: center; gap: 8px; background-color: #0284c7; color: #ffffff; font-weight: bold; font-size: 1rem; padding: 12px 22px; border-radius: 9999px; text-decoration: none; box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);">
-    <span style="font-size: 0.9em;">查看成田機場退稅櫃檯</span>
-</div></a>
-          <a href="https://tokyo-haneda.com/zh-CHT/service/facilities/tax_refund.html"
-     target="_blank"
-     rel="noopener noreferrer"
-     style="display: inline-flex; align-items: center; gap: 8px; background-color: #0284c7; color: #ffffff; font-weight: bold; font-size: 1rem; padding: 12px 22px; border-radius: 9999px; text-decoration: none; box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);">
-    <span style="font-size: 0.9em;">查看羽田機場退稅櫃檯</span>
-</div></a>
+          <div style="margin: 16px 0; text-align: center; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+            <a href="https://www.narita-airport.jp/zh-tc/map/?mode=fromSitePage&poiList=21482951&poiList=21481553&poiList=21482952&poiList=21480248&poiList=21483798&poiList=21483743&poiList=21483691&poiList=21483127&poiList=21483133&poiList=18280958&poiList=21483947&textAfterTransition=%E9%9D%A2%E5%90%91%E8%A8%AA%E6%97%A5%E5%A4%96%E5%9C%8B%E6%97%85%E5%AE%A2%E7%9A%84%E6%B6%88%E8%B2%BB%E7%A8%85%E9%80%80%E7%A8%85%E6%89%8B%E7%BA%8C&bearing=59.5&zoom=15.40847312840892&pitch=0&lat=35.77568977478663&lng=140.38762382843493&floor=3F"
+               target="_blank"
+               rel="noopener noreferrer"
+               style="display: inline-flex; align-items: center; gap: 8px; background-color: #0284c7; color: #ffffff; font-weight: bold; font-size: 0.95rem; padding: 12px 22px; border-radius: 9999px; text-decoration: none; box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);">
+              <span>查看成田機場退稅櫃檯 ↗</span>
+            </a>
+            <a href="https://tokyo-haneda.com/zh-CHT/service/facilities/tax_refund.html"
+               target="_blank"
+               rel="noopener noreferrer"
+               style="display: inline-flex; align-items: center; gap: 8px; background-color: #0284c7; color: #ffffff; font-weight: bold; font-size: 0.95rem; padding: 12px 22px; border-radius: 9999px; text-decoration: none; box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);">
+              <span>查看羽田機場退稅櫃檯 ↗</span>
+            </a>
+          </div>
         </div> 
     </div>
 </div>
@@ -2142,7 +2079,6 @@ const areaData = {
     }
 };
 
-// 渲染一直線橫向難易度比例條（色塊上方標註等級與%）
 function renderLinearDifficultyBar(chartArr) {
     const labelsRow = document.getElementById('diff-labels-row');
     const barTrack = document.getElementById('diff-bar-track');
@@ -2165,7 +2101,6 @@ function renderLinearDifficultyBar(chartArr) {
     `).join('');
 }
 
-// 輔助函式：去除空白與「リフト」後進行比對，並將編號轉為可排序數值
 function lookupLiftMeta(rawLiftName) {
     const clean = rawLiftName
         .normalize('NFKC')
@@ -2190,11 +2125,12 @@ function getLiftSortOrder(noStr) {
     const match = String(noStr).match(/^(\d+)([A-Z]?)$/);
     if (!match) return 9998;
     const num = parseInt(match[1], 10);
-    const suffix = match[2] ? (match[2].charCodeAt(0) - 64) * 0.1 : 0; // 例如 21B -> 21.2
+    const suffix = match[2] ? (match[2].charCodeAt(0) - 64) * 0.1 : 0;
     return num + suffix;
 }
-  // ==========================================
-// 2.5 纜車編號 ➔ 可銜接雪道對照表（全區 01～04 完整收錄）
+
+// ==========================================
+// 2.5 纜車編號 ➔ 可銜接雪道對照表（全區 01～04 依官方圖精確校對版）
 // ==========================================
 const LIFT_CONNECTED_COURSES = {
     // --- 第一區：焼額山スキー場 (36 ~ 45) ---
@@ -2264,79 +2200,75 @@ const LIFT_CONNECTED_COURSES = {
         { code: "CN6", name: "第6ゲレンデ", level: "green", slope: "12°" }
     ],
 
-    // --- 第二區：中央區 & 西館山 (15 ~ 34) ---
+    // --- 第二區：中央區 & 西館山 (15 ~ 34，依中央區公式「コース情報」校對) ---
     "15": [
-        { code: "14", name: "ブナ平ゲレンデ", level: "green", slope: "17°" },
-        { code: "15", name: "西館連絡コース", level: "green", slope: "14°" }
+        { code: "14", name: "ブナ平ゲレンデ", level: "green", slope: "" },
+        { code: "18", name: "西館山初級コース", level: "green", slope: "" }
     ],
     "16": [
-        { code: "8",  name: "東館山オリンピックコース", level: "black", slope: "36°" },
-        { code: "9",  name: "東館山林間コース", level: "green", slope: "15°" },
-        { code: "11", name: "高天ヶ原連絡コース", level: "green", slope: "14°" }
+        { code: "12", name: "東館山オリンピックコース", level: "black", slope: "36°" },
+        { code: "13", name: "東館山林間コース", level: "green", slope: "" }
     ],
     "17": [
-        { code: "16", name: "ワールドカップコース", level: "red", slope: "28°" },
-        { code: "19", name: "西館山中級コース", level: "red", slope: "24°" },
-        { code: "18", name: "西館山初級コース", level: "green", slope: "16°" }
+        { code: "16", name: "ワールドカップコース", level: "red", slope: "" },
+        { code: "18", name: "西館山初級コース", level: "green", slope: "" }
     ],
     "18": [
-        { code: "20", name: "西館山大壁コース", level: "black", slope: "32°" },
-        { code: "19", name: "西館山中級コース", level: "red", slope: "24°" },
-        { code: "18", name: "西館山初級コース", level: "green", slope: "16°" }
+        { code: "19", name: "西館山高天ヶ原側ゲレンデ", level: "red", slope: "" },
+        { code: "18", name: "西館山初級コース", level: "green", slope: "" }
     ],
     "19": [
-        { code: "19", name: "西館山中級コース", level: "red", slope: "24°" },
-        { code: "18", name: "西館山初級コース", level: "green", slope: "16°" }
+        { code: "19", name: "西館山高天ヶ原側ゲレンデ", level: "red", slope: "" },
+        { code: "18", name: "西館山初級コース", level: "green", slope: "" }
     ],
     "20": [
-        { code: "12", name: "チャンピオンコース", level: "black", slope: "31°" },
-        { code: "10", name: "高天ヶ原マンモスゲレンデ", level: "red", slope: "29°" },
-        { code: "13", name: "高天ヶ原林間コース", level: "green", slope: "14°" }
+        { code: "15", name: "高天ヶ原マンモスゲレンデ", level: "red", slope: "" },
+        { code: "20", name: "タンネの森オコジョゲレンデ", level: "green", slope: "" }
     ],
     "21B": [
-        { code: "10", name: "高天ヶ原マンモスゲレンデ", level: "red", slope: "29°" },
-        { code: "13", name: "高天ヶ原林間コース", level: "green", slope: "14°" }
+        { code: "15", name: "高天ヶ原マンモスゲレンデ", level: "red", slope: "" }
     ],
     "22": [
-        { code: "13", name: "高天ヶ原林間コース", level: "green", slope: "14°" }
+        { code: "15", name: "高天ヶ原マンモスゲレンデ", level: "red", slope: "" },
+        { code: "20", name: "タンネの森オコジョゲレンデ", level: "green", slope: "" }
     ],
     "23": [
-        { code: "4",  name: "パーフェクターコース", level: "black", slope: "32°" },
-        { code: "1",  name: "一の瀬正面ゲレンデ", level: "red", slope: "26°" },
-        { code: "3",  name: "パノラマコース", level: "red", slope: "22°" },
-        { code: "2",  name: "天狗コース", level: "green", slope: "16°" }
+        { code: "24", name: "パーフェクターコース", level: "black", slope: "" },
+        { code: "21", name: "一の瀬ファミリー正面ゲレンデ", level: "red", slope: "" },
+        { code: "23", name: "パノラマコース", level: "red", slope: "" },
+        { code: "22", name: "天狗コース", level: "green", slope: "" }
     ],
     "24": [
-        { code: "1",  name: "一の瀬正面ゲレンデ", level: "red", slope: "26°" },
-        { code: "2",  name: "天狗コース", level: "green", slope: "16°" }
+        { code: "21", name: "一の瀬ファミリー正面ゲレンデ", level: "red", slope: "" },
+        { code: "22", name: "天狗コース", level: "green", slope: "" }
     ],
     "25": [
-        { code: "1",  name: "一の瀬正面ゲレンデ", level: "red", slope: "26°" },
-        { code: "2",  name: "天狗コース", level: "green", slope: "16°" }
+        { code: "21", name: "一の瀬ファミリー正面ゲレンデ", level: "red", slope: "" },
+        { code: "22", name: "天狗コース", level: "green", slope: "" }
     ],
     "26": [
-        { code: "2",  name: "天狗コース", level: "green", slope: "16°" },
-        { code: "5",  name: "タンネの森オコジョゲレンデ", level: "green", slope: "15°" }
+        { code: "22", name: "天狗コース", level: "green", slope: "" },
+        { code: "20", name: "タンネの森オコジョゲレンデ", level: "green", slope: "" }
     ],
     "28": [
-        { code: "5",  name: "タンネの森オコジョゲレンデ", level: "green", slope: "15°" }
+        { code: "20", name: "タンネの森オコジョゲレンデ", level: "green", slope: "" }
     ],
     "29": [
-        { code: "6",  name: "ダイヤモンドゲレンデ", level: "red", slope: "22°" },
-        { code: "7",  name: "ラビットコース", level: "green", slope: "14°" }
+        { code: "30", name: "ダイヤモンドゲレンデ", level: "red", slope: "" },
+        { code: "31", name: "ラビットコース", level: "green", slope: "14°" }
     ],
     "30": [
-        { code: "6",  name: "ダイヤモンドゲレンデ", level: "red", slope: "22°" },
-        { code: "7",  name: "ラビットコース", level: "green", slope: "14°" }
+        { code: "30", name: "ダイヤモンドゲレンデ", level: "red", slope: "" },
+        { code: "31", name: "ラビットコース", level: "green", slope: "14°" }
     ],
     "32": [
-        { code: "34", name: "モンキーコース", level: "red", slope: "22°" },
-        { code: "33", name: "かもしかコース", level: "green", slope: "14°" },
+        { code: "32", name: "モンキーコース", level: "red", slope: "" },
+        { code: "33", name: "かもしかコース", level: "green", slope: "" },
         { code: "29", name: "連絡コース（往焼額山）", level: "green", slope: "13°" }
     ],
     "33": [
-        { code: "27", name: "フィロソフィーコース", level: "red", slope: "19°" },
-        { code: "26", name: "エターナルコース", level: "red", slope: "14°" },
+        { code: "27", name: "Philosophyコース", level: "red", slope: "19°" },
+        { code: "26", name: "Eternalコース", level: "red", slope: "14°" },
         { code: "28", name: "LIPSコース", level: "green", slope: "15°" }
     ],
     "34": [
@@ -2344,84 +2276,88 @@ const LIFT_CONNECTED_COURSES = {
         { code: "29", name: "連絡コース", level: "green", slope: "13°" }
     ],
 
-    // --- 第三區：門戶玄關區 (1 ~ 12) ---
+    // --- 第三區：門戶玄關區 (1 ~ 12，依中央區公式「コース情報」校對) ---
     "1": [
-        { code: "28", name: "法坂コース", level: "red", slope: "23°" },
-        { code: "27", name: "サンバレーゲレンデ", level: "green", slope: "18°" }
+        { code: "1",  name: "サンバレーA+白熊コース", level: "red", slope: "" },
+        { code: "2",  name: "サンバレーB+メインコース", level: "red", slope: "" },
+        { code: "10", name: "サンバレー初級コース", level: "green", slope: "" }
     ],
     "5": [
-        { code: "26", name: "丸池Aコース", level: "black", slope: "32°" },
-        { code: "24", name: "丸池ゲレンデ", level: "green", slope: "17°" },
-        { code: "25", name: "ジャイアント連絡コース", level: "green", slope: "14°" }
+        { code: "3",  name: "丸池Aコース", level: "black", slope: "" },
+        { code: "4",  name: "丸池Bコース", level: "red", slope: "" },
+        { code: "5",  name: "丸池Cコース", level: "green", slope: "" },
+        { code: "6",  name: "丸池第2ゲレンデ", level: "green", slope: "" }
     ],
     "6": [
-        { code: "24", name: "丸池ゲレンデ", level: "green", slope: "17°" }
+        { code: "4",  name: "丸池Bコース", level: "red", slope: "" },
+        { code: "6",  name: "丸池第2ゲレンデ", level: "green", slope: "" }
     ],
     "7": [
-        { code: "23", name: "蓮池ゲレンデ", level: "green", slope: "15°" },
-        { code: "25", name: "ジャイアント連絡コース", level: "green", slope: "14°" }
+        { code: "7",  name: "蓮池Aコース", level: "green", slope: "" },
+        { code: "8",  name: "蓮池Bコース", level: "green", slope: "" },
+        { code: "9",  name: "蓮池ジュニアコース", level: "green", slope: "" }
     ],
-    "11": [
-        { code: "14", name: "ブナ平ゲレンデ（接15・16號）", level: "green", slope: "17°" },
-        { code: "22", name: "ジャイアントゲレンデ", level: "red", slope: "26°" },
-        { code: "17", name: "ジャイアント七曲りコース", level: "green", slope: "15°" }
-    ],
+    "11": [],
     "12": [
-        { code: "22", name: "ジャイアントゲレンデ", level: "red", slope: "26°" },
-        { code: "17", name: "ジャイアント七曲りコース", level: "green", slope: "15°" },
-        { code: "25", name: "ジャイアント連絡コース", level: "green", slope: "14°" }
+        { code: "11", name: "ジャイアントゲレンデ", level: "red", slope: "" },
+        { code: "17", name: "ジャイアント七曲りコース", level: "green", slope: "" },
+        { code: "25", name: "ジャイアント連絡コース", level: "green", slope: "" }
     ],
 
-    // --- 第四區：熊之湯 & 横手山・渋峠 (60 ~ 74) ---
+    // --- 第四區：熊之湯 & 横手山・渋峠 (60 ~ 74，依官方高清雪道圖校對) ---
     "60": [
-        { code: "K2", name: "馬の背コース", level: "red", slope: "24°" },
-        { code: "K1", name: "第1初心者コース", level: "green", slope: "13°" }
+        { code: "7",  name: "第1Aコース", level: "black", slope: "27°" },
+        { code: "8",  name: "白樺コース", level: "red", slope: "23°" }
     ],
     "61": [
-        { code: "K5", name: "第2A上級コース", level: "black", slope: "30°" },
-        { code: "K4", name: "第2中級コース", level: "red", slope: "25°" },
-        { code: "K3", name: "第2初級コース", level: "green", slope: "16°" }
+        { code: "3",  name: "第2Aコース", level: "black", slope: "30°" },
+        { code: "4",  name: "イベントコース", level: "black", slope: "29°" },
+        { code: "2",  name: "馬の背コース", level: "red", slope: "27°" },
+        { code: "10", name: "第2緩斜面", level: "green", slope: "15°" },
+        { code: "9",  name: "林間～第3緩斜面", level: "green", slope: "15°" }
     ],
     "62": [
-        { code: "K4", name: "第2中級コース", level: "red", slope: "25°" },
-        { code: "K3", name: "第2初級コース", level: "green", slope: "16°" }
+        { code: "3",  name: "第2Aコース", level: "black", slope: "30°" },
+        { code: "4",  name: "イベントコース", level: "black", slope: "29°" },
+        { code: "2",  name: "馬の背コース", level: "red", slope: "27°" },
+        { code: "10", name: "第2緩斜面", level: "green", slope: "15°" },
+        { code: "9",  name: "林間～第3緩斜面", level: "green", slope: "15°" }
     ],
     "64": [
-        { code: "K8", name: "第3A上級コース", level: "black", slope: "32°" },
-        { code: "K6", name: "第3初級コース", level: "green", slope: "17°" },
-        { code: "K7", name: "第3林間コース", level: "green", slope: "15°" }
+        { code: "1",  name: "第3Aコース", level: "black", slope: "32°" },
+        { code: "2",  name: "馬の背コース", level: "red", slope: "27°" },
+        { code: "9",  name: "林間～第3緩斜面", level: "green", slope: "15°" },
+        { code: "-",  name: "横手山スキー場連絡コース", level: "green", slope: "" }
     ],
     "65": [
-        { code: "K9", name: "第4イベントコース", level: "red", slope: "24°" },
-        { code: "K7", name: "第3林間コース", level: "green", slope: "15°" }
+        { code: "6",  name: "モーグルコース", level: "black", slope: "32°" },
+        { code: "5",  name: "第4Aコース", level: "black", slope: "27°" },
+        { code: "11", name: "第4緩斜面", level: "green", slope: "15°" }
     ],
     "68": [
-        { code: "Y1", name: "海和ゲレンデ", level: "red", slope: "22°" },
-        { code: "Y2", name: "第1ゲレンデ", level: "green", slope: "15°" }
+        { code: "-",  name: "第1ゲレンデ（1st skiing-slope）", level: "green", slope: "" }
     ],
     "69": [
-        { code: "Y5", name: "キングコース", level: "black", slope: "30°" },
-        { code: "Y3", name: "ジャンボコース", level: "red", slope: "26°" },
-        { code: "Y4", name: "クイーン第1ゲレンデ", level: "red", slope: "24°" }
+        { code: "-",  name: "ジャンボコース（Jumbo course）", level: "red", slope: "" },
+        { code: "-",  name: "第2ゲレンデ（2nd skiing-slope）", level: "green", slope: "" }
     ],
     "70": [
-        { code: "Y5", name: "キングコース", level: "black", slope: "30°" },
-        { code: "Y3", name: "ジャンボコース", level: "red", slope: "26°" },
-        { code: "S1", name: "渋峠ウェイバーコース（往渋峠）", level: "red", slope: "22°" }
+        { code: "-",  name: "キングコース（King course）", level: "black", slope: "" },
+        { code: "-",  name: "ジャンボコース（Jumbo course）", level: "red", slope: "" },
+        { code: "-",  name: "第2ゲレンデ（2nd skiing-slope）", level: "green", slope: "" }
     ],
     "71": [
-        { code: "Y4", name: "クイーン第1ゲレンデ", level: "red", slope: "24°" },
-        { code: "Y6", name: "クイーン第2ゲレンデ", level: "green", slope: "15°" }
+        { code: "-",  name: "第4ゲレンデ／海和ゲレンデ", level: "red", slope: "" }
     ],
     "72": [
-        { code: "Y6", name: "クイーン第2ゲレンデ", level: "green", slope: "15°" }
+        { code: "-",  name: "クイーンゲレンデ（Queen skiing-slope）", level: "green", slope: "" }
     ],
     "73": [
-        { code: "Y7", name: "クイーン第6ゲレンデ", level: "green", slope: "14°" }
+        { code: "-",  name: "クイーンゲレンデ（Queen skiing-slope）", level: "green", slope: "" }
     ],
     "74": [
-        { code: "S1", name: "渋峠ウェイバーコース", level: "red", slope: "22°" },
-        { code: "S2", name: "渋峠ゲレンデ", level: "green", slope: "14°" }
+        { code: "-",  name: "ウェーバーコース（Weber course）", level: "black", slope: "" },
+        { code: "-",  name: "ゲミュートコース（Gemute course）", level: "green", slope: "" }
     ]
 };
 
@@ -2445,25 +2381,31 @@ function showLiftCoursePopover(rowEl, liftNo, liftName) {
         black: { text: "高級", cls: "c-level-black" }
     };
 
-    const bodyHtml = (courses && courses.length > 0)
-        ? `<div class="popover-course-list">
-            ${courses.map(c => {
-                const lv = levelLabelMap[c.level] || levelLabelMap.green;
-                const codeStr = (c.code && c.code !== "-") ? `[${c.code}] ` : "";
-                return `
-                    <div class="popover-course-item">
-                        <div class="popover-course-left">
-                            <span class="c-level-dot ${lv.cls}">${lv.text}</span>
-                            <span class="popover-course-name">${codeStr}${c.name}</span>
-                        </div>
-                        <span class="popover-course-slope">最大 ${c.slope}</span>
-                    </div>
-                `;
-            }).join('')}
+    const bodyHtml = (liftNo === "11")
+        ? `<div style="font-size: 0.84em; color: #e0f2fe; line-height: 1.5;">
+               🚡 <strong>純聯絡用箱型纜車（無對應雪道）</strong><br>
+               往返「志賀高原山の駅」與「ジャイアント山腳（轉乘 15・12 號纜車）」。
            </div>`
-        : `<div style="font-size: 0.82em; color: #cbd5e1; line-height: 1.5;">
-               此區（編號 ${liftNo}）雪道資料庫建置中，敬請期待！
-           </div>`;
+        : (courses && courses.length > 0)
+            ? `<div class="popover-course-list">
+                ${courses.map(c => {
+                    const lv = levelLabelMap[c.level] || levelLabelMap.green;
+                    const codeStr = (c.code && c.code !== "-") ? `[${c.code}] ` : "";
+                    const slopeHtml = c.slope ? `<span class="popover-course-slope">最大 ${c.slope}</span>` : "";
+                    return `
+                        <div class="popover-course-item">
+                            <div class="popover-course-left">
+                                <span class="c-level-dot ${lv.cls}">${lv.text}</span>
+                                <span class="popover-course-name">${codeStr}${c.name}</span>
+                            </div>
+                            ${slopeHtml}
+                        </div>
+                    `;
+                }).join('')}
+               </div>`
+            : `<div style="font-size: 0.82em; color: #cbd5e1; line-height: 1.5;">
+                   此纜車（編號 ${liftNo}）無對應雪道或建置中。
+               </div>`;
 
     const pop = document.createElement('div');
     pop.className = 'lift-course-popover';
@@ -2559,7 +2501,6 @@ function renderAreaSpecificLifts(areaKey) {
         const rawZoneItems = [...(cachedLiftStatus[zoneMap[areaKey]] || [])];
 
         if (areaKey === 'area2') {
-            // 第二區：自動併入原本在第三區的「西館山」纜車（17、18、19）
             const thirdZoneItems = cachedLiftStatus["第三區"] || [];
             thirdZoneItems.forEach(item => {
                 if (item.resort.includes("西館山") || item.lift.includes("西館山")) {
@@ -2570,12 +2511,10 @@ function renderAreaSpecificLifts(areaKey) {
             });
             targetItems = rawZoneItems;
         } else if (areaKey === 'area3') {
-            // 第三區：過濾掉「西館山」纜車
             targetItems = rawZoneItems.filter(
                 item => !item.resort.includes("西館山") && !item.lift.includes("西館山")
             );
         } else if (areaKey === 'area4') {
-            // 第四區：過濾掉魔毯與重複的横手山第1スカイA線，對齊 60~74 清單
             targetItems = rawZoneItems.filter(item => {
                 const noSpace = item.lift.normalize('NFKC').replace(/[\s\u3000]+/g, '');
                 return !noSpace.includes("スカイレーター") && !noSpace.includes("横手山第1スカイA線");
@@ -2590,7 +2529,6 @@ function renderAreaSpecificLifts(areaKey) {
         return;
     }
 
-    // 查詢編號與點數，並依地圖編號由小到大排序
     const enrichedItems = targetItems.map(item => ({
         ...item,
         meta: lookupLiftMeta(item.lift)
@@ -2615,7 +2553,7 @@ function renderAreaSpecificLifts(areaKey) {
         const ptHtml = item.meta.pts ? `<span class="lift-pt-inline">${item.meta.pts}點</span>` : "";
         const cleanLiftTitle = item.lift.replace(/^\d+[A-Z]?\s*/, '').trim();
 
-       return `
+        return `
             <div class="official-lift-row" data-lift-no="${numText}" data-lift-name="${cleanLiftTitle}">
                 <div class="lift-left-info">
                     <span class="lift-num-square">${numText}</span>
@@ -2634,12 +2572,10 @@ function updateDashboard(areaKey) {
     currentSelectedArea = areaKey;
     const data = areaData[areaKey];
 
-    // 同步亮起總覽縮圖輪廓與上方 01~04 數字按鈕
     document.querySelectorAll('.map-node').forEach(node => {
         node.classList.toggle('active', node.getAttribute('data-target') === areaKey);
     });
 
-    // 1. 更新整合後的大區塊頂部標題：數字 + 中英文名稱
     const bigNumEl = document.getElementById('area-big-num');
     const titleEl = document.getElementById('area-title');
     const enSubEl = document.getElementById('area-en-sub');
@@ -2647,7 +2583,6 @@ function updateDashboard(areaKey) {
     if (titleEl) titleEl.innerText = data.title;
     if (enSubEl) enSubEl.innerText = data.enSub;
 
-    // 2. 更新左右滑動雪道地圖
     const galleryContainer = document.getElementById('gallery-container');
     const dotsContainer = document.getElementById('gallery-dots');
     const prevBtn = document.getElementById('gallery-prev');
@@ -2698,7 +2633,6 @@ function updateDashboard(areaKey) {
         };
     }
 
-    // 3. 更新交通方式與三項數據
     const transportBox = document.getElementById('area-transport');
     if (transportBox) {
         transportBox.innerHTML = data.transport;
@@ -2720,14 +2654,10 @@ function updateDashboard(areaKey) {
     if (slopeEl) slopeEl.innerText = data.slope;
     if (distEl) distEl.innerText = data.distance;
 
-    // 4. 更新一直線難易度比例條
     renderLinearDifficultyBar(data.chart);
-
-    // 5. 更新該區纜車運行列表
     renderAreaSpecificLifts(areaKey);
 }
 
-// 左右切換雪道地圖按鈕控制
 function scrollGallery(direction) {
     const container = document.getElementById('gallery-container');
     if (!container) return;
@@ -2745,7 +2675,6 @@ function scrollGallery(direction) {
     });
 }
 
-// 綁定 SVG 總覽輪廓與 01~04 按鈕的點擊事件
 document.querySelectorAll('.map-node').forEach(node => {
     node.addEventListener('click', function() {
         const target = this.getAttribute('data-target');
@@ -2855,7 +2784,6 @@ document.addEventListener("DOMContentLoaded", function() {
                 }
             });
 
-            // 👇 加在這裡（緊接在 spots.forEach 結束之後，注意後面沒有右括號）
             updateSnowGlobeFromPage();
         })
         .catch(err => {
@@ -3068,7 +2996,6 @@ function searchAirportTrains() {
     resultsEl.innerHTML = headerHtml + hourTrains.map(t => {
         const badgeClass = t.line === "N'EX" ? "train-badge-nex" : "train-badge-sky";
 
-        // 依搭乘車站決定顯示順序，讓上車站固定排在第一行
         let stationRows = [];
         if (selectedStation === "成田") {
             stationRows = [
@@ -3083,7 +3010,6 @@ function searchAirportTrains() {
                 { name: "成田", time: t.narita, isDep: false }
             ];
         } else {
-            // 預設「東京」出發
             stationRows = [
                 { name: "東京", time: t.tokyo, isDep: true },
                 { name: "京成上野", time: t.ueno, isDep: false },
@@ -3113,10 +3039,9 @@ function searchAirportTrains() {
 }
 
 // ==========================================
-// 7. 2026-27 志賀高原區內接駁車查詢（已對齊官方圖片時刻・含付費班次警示）
+// 7. 2026-27 志賀高原區內接駁車查詢
 // ==========================================
 const SHUTTLE_SCHEDULES = {
-    // 方向 1：往橫手山滑雪場（S25 一の瀬スキー場 -> S18 山の駅 轉乘 -> K25 熊の湯 -> K28/K29 橫手山）
     to_yokote: [
         {
             isFree: false,
@@ -3374,7 +3299,6 @@ const SHUTTLE_SCHEDULES = {
         }
     ],
 
-    // 方向 2：往旅館 S25 一の瀬スキー場（K29/K28 -> K25 熊の湯 -> S18 山の駅 轉乘 -> S25 一の瀬スキー場）
     to_ichinose: [
         {
             isFree: false,
@@ -3725,12 +3649,8 @@ function searchShuttleBuses() {
 // ==========================================
 // 8. 北陸新幹線時刻表查詢（完整收錄 26-27 平日＋節假日＋全車次號）
 // ==========================================
-// days: "all" (平日/假日皆行駛), "weekday" (僅平日), "holiday" (僅土曜・休日)
 const SHINKANSEN_TRAINS = [
-    // ==========================================
     // 去程：東京 / 上野 → 長野（06:16 首班 ~ 22:08 末班）
-    // ==========================================
-    // 06:00 - 08:00
     { days: "all", dir: "to_nagano", name: "かがやき 501", note: "每日運行", skipUeno: false, tokyo: "06:16 (發車)", ueno: "06:22 (發車)", nagano: "07:43 (抵達)" },
     { days: "all", dir: "to_nagano", name: "◆ かがやき 521", note: "臨時/特定日", skipUeno: false, tokyo: "06:24 (發車)", ueno: "06:30 (發車)", nagano: "07:51 (抵達)" },
     { days: "all", dir: "to_nagano", name: "はくたか 551", note: "每日運行", skipUeno: false, tokyo: "06:28 (發車)", ueno: "06:34 (發車)", nagano: "08:03 (抵達)" },
@@ -3742,7 +3662,6 @@ const SHINKANSEN_TRAINS = [
     { days: "all", dir: "to_nagano", name: "◆ かがやき 523", note: "臨時/特定日", skipUeno: false, tokyo: "07:28 (發車)", ueno: "07:34 (發車)", nagano: "08:51 (抵達)" },
     { days: "all", dir: "to_nagano", name: "◆ はくたか 553", note: "臨時/季節", skipUeno: false, tokyo: "07:52 (發車)", ueno: "07:58 (發車)", nagano: "09:26 (抵達)" },
 
-    // 08:00 - 10:00
     { days: "all", dir: "to_nagano", name: "◆ あさま 679", note: "臨時/特定日", skipUeno: false, tokyo: "08:00 (發車)", ueno: "08:06 (發車)", nagano: "09:39 (抵達)" },
     { days: "all", dir: "to_nagano", name: "かがやき 505", note: "每日運行", skipUeno: false, tokyo: "08:11 (發車)", ueno: "08:17 (發車)", nagano: "09:30 (抵達)" },
     { days: "all", dir: "to_nagano", name: "◆ あさま 671 ●", note: "臨時/季節（上野始發）", skipUeno: false, tokyo: "— (上野始發)", ueno: "08:21 (發車)", nagano: "09:50 (抵達)" },
@@ -3757,7 +3676,6 @@ const SHINKANSEN_TRAINS = [
     { days: "all", dir: "to_nagano", name: "あさま 607", note: "每日運行", skipUeno: false, tokyo: "09:44 (發車)", ueno: "09:50 (發車)", nagano: "11:25 (抵達)" },
     { days: "holiday", dir: "to_nagano", name: "◆ かがやき 527", note: "土曜・休日/季節", skipUeno: false, tokyo: "09:56 (發車)", ueno: "10:02 (發車)", nagano: "11:16 (抵達)" },
 
-    // 10:00 - 12:00
     { days: "all", dir: "to_nagano", name: "◆ あさま 635 / はくたか 635", note: "臨時/特定日", skipUeno: false, tokyo: "10:07 (發車)", ueno: "10:13 (發車)", nagano: "11:42 (抵達)" },
     { days: "all", dir: "to_nagano", name: "かがやき 509", note: "每日運行", skipUeno: false, tokyo: "10:22 (發車)", ueno: "10:28 (發車)", nagano: "11:46 (抵達)" },
     { days: "all", dir: "to_nagano", name: "◆ はくたか 559", note: "臨時/特定日", skipUeno: false, tokyo: "10:33 (發車)", ueno: "10:39 (發車)", nagano: "12:08 (抵達)" },
@@ -3767,7 +3685,6 @@ const SHINKANSEN_TRAINS = [
     { days: "all", dir: "to_nagano", name: "◆ あさま 637", note: "臨時/特定日", skipUeno: false, tokyo: "11:32 (發車)", ueno: "11:38 (發車)", nagano: "13:05 (抵達)" },
     { days: "all", dir: "to_nagano", name: "◆ かがやき 531", note: "臨時/特定日", skipUeno: false, tokyo: "11:48 (發車)", ueno: "11:54 (發車)", nagano: "13:08 (抵達)" },
 
-    // 12:00 - 14:00
     { days: "all", dir: "to_nagano", name: "あさま 611", note: "每日運行", skipUeno: false, tokyo: "12:04 (發車)", ueno: "12:10 (發車)", nagano: "13:37 (抵達)" },
     { days: "all", dir: "to_nagano", name: "はくたか 563", note: "每日運行", skipUeno: false, tokyo: "12:24 (發車)", ueno: "12:30 (發車)", nagano: "13:53 (抵達)" },
     { days: "all", dir: "to_nagano", name: "◆ あさま 639 / はくたか 639", note: "臨時/特定日", skipUeno: false, tokyo: "12:32 (發車)", ueno: "12:38 (發車)", nagano: "14:05 (抵達)" },
@@ -3779,7 +3696,6 @@ const SHINKANSEN_TRAINS = [
     { days: "holiday", dir: "to_nagano", name: "◆ あさま 485", note: "土曜・休日/特定日", skipUeno: false, tokyo: "13:48 (發車)", ueno: "13:54 (發車)", nagano: "15:20 (抵達)" },
     { days: "all", dir: "to_nagano", name: "◆ かがやき 537", note: "臨時/季節", skipUeno: false, tokyo: "13:52 (發車)", ueno: "13:58 (發車)", nagano: "15:12 (抵達)" },
 
-    // 14:00 - 16:00
     { days: "all", dir: "to_nagano", name: "あさま 615", note: "每日運行", skipUeno: false, tokyo: "14:04 (發車)", ueno: "14:10 (發車)", nagano: "15:37 (抵達)" },
     { days: "all", dir: "to_nagano", name: "はくたか 567", note: "每日運行", skipUeno: false, tokyo: "14:24 (發車)", ueno: "14:30 (發車)", nagano: "15:53 (抵達)" },
     { days: "all", dir: "to_nagano", name: "◆ はくたか 643 / あさま 643", note: "臨時/特定日", skipUeno: false, tokyo: "14:32 (發車)", ueno: "14:38 (發車)", nagano: "16:05 (抵達)" },
@@ -3791,7 +3707,6 @@ const SHINKANSEN_TRAINS = [
     { days: "all", dir: "to_nagano", name: "◆ かがやき 541", note: "臨時/季節", skipUeno: false, tokyo: "15:48 (發車)", ueno: "15:54 (發車)", nagano: "17:08 (抵達)" },
     { days: "all", dir: "to_nagano", name: "あさま 619", note: "每日運行", skipUeno: false, tokyo: "15:52 (發車)", ueno: "15:58 (發車)", nagano: "17:25 (抵達)" },
 
-    // 16:00 - 18:00
     { days: "all", dir: "to_nagano", name: "◆ あさま 647", note: "臨時/特定日", skipUeno: false, tokyo: "16:04 (發車)", ueno: "16:10 (發車)", nagano: "17:37 (抵達)" },
     { days: "all", dir: "to_nagano", name: "かがやき 511", note: "每日運行", skipUeno: false, tokyo: "16:24 (發車)", ueno: "16:30 (發車)", nagano: "17:44 (抵達)" },
     { days: "all", dir: "to_nagano", name: "はくたか 571", note: "每日運行", skipUeno: false, tokyo: "16:32 (發車)", ueno: "16:38 (發車)", nagano: "18:01 (抵達)" },
@@ -3801,7 +3716,6 @@ const SHINKANSEN_TRAINS = [
     { days: "all", dir: "to_nagano", name: "あさま 623", note: "每日運行", skipUeno: false, tokyo: "17:40 (發車)", ueno: "17:46 (發車)", nagano: "19:13 (抵達)" },
     { days: "weekday", dir: "to_nagano", name: "◆ かがやき 545", note: "平日/季節臨時", skipUeno: false, tokyo: "17:48 (發車)", ueno: "17:54 (發車)", nagano: "19:08 (抵達)" },
 
-    // 18:00 - 20:00
     { days: "all", dir: "to_nagano", name: "はくたか 573", note: "每日運行", skipUeno: false, tokyo: "18:04 (發車)", ueno: "18:10 (發車)", nagano: "19:33 (抵達)" },
     { days: "all", dir: "to_nagano", name: "かがやき 515", note: "每日運行", skipUeno: false, tokyo: "18:24 (發車)", ueno: "18:30 (發車)", nagano: "19:44 (抵達)" },
     { days: "all", dir: "to_nagano", name: "あさま 625", note: "每日運行", skipUeno: false, tokyo: "18:40 (發車)", ueno: "18:46 (發車)", nagano: "20:13 (抵達)" },
@@ -3809,7 +3723,6 @@ const SHINKANSEN_TRAINS = [
     { days: "all", dir: "to_nagano", name: "◆ かがやき 547 / 585", note: "臨時/季節", skipUeno: false, tokyo: "19:24 (發車)", ueno: "19:30 (發車)", nagano: "20:44 (抵達)" },
     { days: "all", dir: "to_nagano", name: "あさま 627", note: "每日運行", skipUeno: false, tokyo: "19:32 (發車)", ueno: "19:38 (發車)", nagano: "21:05 (抵達)" },
 
-    // 20:00 - 22:00
     { days: "all", dir: "to_nagano", name: "かがやき 517", note: "每日運行", skipUeno: false, tokyo: "20:00 (發車)", ueno: "20:06 (發車)", nagano: "21:20 (抵達)" },
     { days: "all", dir: "to_nagano", name: "はくたか 577", note: "每日運行", skipUeno: false, tokyo: "20:12 (發車)", ueno: "20:18 (發車)", nagano: "21:41 (抵達)" },
     { days: "all", dir: "to_nagano", name: "◆ あさま 667 / はくたか 667", note: "臨時/季節", skipUeno: false, tokyo: "20:20 (發車)", ueno: "20:26 (發車)", nagano: "21:53 (抵達)" },
@@ -3819,14 +3732,9 @@ const SHINKANSEN_TRAINS = [
     { days: "weekday", dir: "to_nagano", name: "◆ あさま 659", note: "平日/臨時", skipUeno: false, tokyo: "21:44 (發車)", ueno: "21:50 (發車)", nagano: "23:17 (抵達)" },
     { days: "weekday", dir: "to_nagano", name: "◆ あさま 649", note: "平日/臨時", skipUeno: false, tokyo: "21:52 (發車)", ueno: "21:58 (發車)", nagano: "23:25 (抵達)" },
 
-    // 22:00 - 24:00
     { days: "all", dir: "to_nagano", name: "あさま 633", note: "每日運行（末班往長野）", skipUeno: false, tokyo: "22:08 (發車)", ueno: "22:14 (發車)", nagano: "23:41 (抵達)" },
 
-
-    // ==========================================
     // 回程：長野 → 上野 / 東京（06:02 首班 ~ 22:15 末班）
-    // ==========================================
-    // 06:00 - 08:00
     { days: "all", dir: "to_tokyo", name: "あさま 600 ●", note: "每日運行（長野始發）", skipUeno: false, nagano: "06:02 (發車)", ueno: "07:32 (抵達)", tokyo: "07:38 (抵達)" },
     { days: "all", dir: "to_tokyo", name: "あさま 602 ●", note: "每日運行（長野始發）", skipUeno: false, nagano: "06:21 (發車)", ueno: "07:50 (抵達)", tokyo: "07:56 (抵達)" },
     { days: "all", dir: "to_tokyo", name: "あさま 604 ●", note: "每日運行（長野始發）", skipUeno: false, nagano: "06:44 (發車)", ueno: "08:14 (抵達)", tokyo: "08:20 (抵達)" },
@@ -3836,7 +3744,6 @@ const SHINKANSEN_TRAINS = [
     { days: "all", dir: "to_tokyo", name: "はくたか 552", note: "每日運行", skipUeno: false, nagano: "07:45 (發車)", ueno: "09:10 (抵達)", tokyo: "09:16 (抵達)" },
     { days: "all", dir: "to_tokyo", name: "◆ あさま 634 ●", note: "臨時/特定日（長野始發）", skipUeno: false, nagano: "07:59 (發車)", ueno: "09:26 (抵達)", tokyo: "09:32 (抵達)" },
 
-    // 08:00 - 10:00
     { days: "all", dir: "to_tokyo", name: "かがやき 502", note: "每日運行", skipUeno: false, nagano: "08:10 (發車)", ueno: "09:26 (抵達)", tokyo: "09:32 (抵達)" },
     { days: "all", dir: "to_tokyo", name: "◆ かがやき 520 / 580", note: "臨時/特定日", skipUeno: false, nagano: "08:23 (發車)", ueno: "09:38 (抵達)", tokyo: "09:44 (抵達)" },
     { days: "all", dir: "to_tokyo", name: "あさま 610 ●", note: "每日運行（長野始發）", skipUeno: false, nagano: "08:25 (發車)", ueno: "09:54 (抵達)", tokyo: "10:00 (抵達)" },
@@ -3847,7 +3754,6 @@ const SHINKANSEN_TRAINS = [
     { days: "all", dir: "to_tokyo", name: "あさま 612 ●", note: "每日運行（長野始發）", skipUeno: false, nagano: "09:30 (發車)", ueno: "10:58 (抵達)", tokyo: "11:04 (抵達)" },
     { days: "all", dir: "to_tokyo", name: "はくたか 556", note: "每日運行", skipUeno: false, nagano: "09:47 (發車)", ueno: "11:12 (抵達)", tokyo: "11:16 (抵達)" },
 
-    // 10:00 - 12:00
     { days: "all", dir: "to_tokyo", name: "かがやき 506 / 508", note: "每日運行", skipUeno: false, nagano: "10:14 (發車)", ueno: "11:32 (抵達)", tokyo: "11:36 (抵達)" },
     { days: "all", dir: "to_tokyo", name: "◆ かがやき 524", note: "臨時/季節", skipUeno: true, nagano: "10:26 (發車)", ueno: "— (不停靠)", tokyo: "11:48 (抵達)" },
     { days: "all", dir: "to_tokyo", name: "◆ あさま 636 ●", note: "臨時/特定日（長野始發）", skipUeno: false, nagano: "10:34 (發車)", ueno: "12:02 (抵達)", tokyo: "12:08 (抵達)" },
@@ -3857,7 +3763,6 @@ const SHINKANSEN_TRAINS = [
     { days: "all", dir: "to_tokyo", name: "あさま 614 ●", note: "每日運行（長野始發）", skipUeno: false, nagano: "11:28 (發車)", ueno: "12:54 (抵達)", tokyo: "13:00 (抵達)" },
     { days: "weekday", dir: "to_tokyo", name: "◆ かがやき 528", note: "平日運行", skipUeno: false, nagano: "11:59 (發車)", ueno: "13:16 (抵達)", tokyo: "13:20 (抵達)" },
 
-    // 12:00 - 14:00
     { days: "holiday", dir: "to_tokyo", name: "◆ かがやき 528", note: "土曜・休日運行", skipUeno: false, nagano: "12:04 (發車)", ueno: "13:16 (抵達)", tokyo: "13:20 (抵達)" },
     { days: "all", dir: "to_tokyo", name: "◆ あさま 638 / はくたか 594", note: "臨時/季節", skipUeno: false, nagano: "12:12 (發車)", ueno: "13:38 (抵達)", tokyo: "13:44 (抵達)" },
     { days: "holiday", dir: "to_tokyo", name: "◆ あさま 450 ●", note: "土曜・休日/臨時（上野終點）", skipUeno: false, nagano: "12:20 (發車)", ueno: "13:48 (抵達)", tokyo: "— (上野終點)" },
@@ -3869,7 +3774,6 @@ const SHINKANSEN_TRAINS = [
     { days: "all", dir: "to_tokyo", name: "あさま 618 ●", note: "每日運行（長野始發）", skipUeno: false, nagano: "13:26 (發車)", ueno: "14:54 (抵達)", tokyo: "15:00 (抵達)" },
     { days: "all", dir: "to_tokyo", name: "◆ かがやき 532", note: "臨時/季節", skipUeno: false, nagano: "13:58 (發車)", ueno: "15:16 (抵達)", tokyo: "15:20 (抵達)" },
 
-    // 14:00 - 16:00
     { days: "all", dir: "to_tokyo", name: "◆ あさま 642 ●", note: "臨時/特定日（長野始發）", skipUeno: false, nagano: "14:03 (發車)", ueno: "15:30 (抵達)", tokyo: "15:36 (抵達)" },
     { days: "all", dir: "to_tokyo", name: "はくたか 564", note: "每日運行", skipUeno: false, nagano: "14:26 (發車)", ueno: "15:56 (抵達)", tokyo: "16:00 (抵達)" },
     { days: "all", dir: "to_tokyo", name: "あさま 620 ●", note: "每日運行（長野始發）", skipUeno: false, nagano: "14:29 (發車)", ueno: "15:58 (抵達)", tokyo: "16:04 (抵達)" },
@@ -3879,7 +3783,6 @@ const SHINKANSEN_TRAINS = [
     { days: "all", dir: "to_tokyo", name: "あさま 622 ●", note: "每日運行（長野始發）", skipUeno: false, nagano: "15:25 (發車)", ueno: "16:54 (抵達)", tokyo: "17:00 (抵達)" },
     { days: "all", dir: "to_tokyo", name: "◆ はくたか 624 / あさま 624", note: "臨時/季節", skipUeno: false, nagano: "15:52 (發車)", ueno: "17:16 (抵達)", tokyo: "17:20 (抵達)" },
 
-    // 16:00 - 18:00
     { days: "all", dir: "to_tokyo", name: "◆ かがやき 536", note: "臨時/特定日（上野終點）", skipUeno: false, nagano: "16:11 (發車)", ueno: "17:32 (抵達)", tokyo: "— (上野終點)" },
     { days: "all", dir: "to_tokyo", name: "はくたか 568", note: "每日運行", skipUeno: false, nagano: "16:20 (發車)", ueno: "17:46 (抵達)", tokyo: "17:50 (抵達)" },
     { days: "all", dir: "to_tokyo", name: "あさま 626 ●", note: "每日運行（長野始發）", skipUeno: false, nagano: "16:25 (發車)", ueno: "17:54 (抵達)", tokyo: "18:00 (抵達)" },
@@ -3891,7 +3794,6 @@ const SHINKANSEN_TRAINS = [
     { days: "all", dir: "to_tokyo", name: "はくたか 570", note: "每日運行", skipUeno: false, nagano: "17:37 (發車)", ueno: "19:02 (抵達)", tokyo: "19:08 (抵達)" },
     { days: "all", dir: "to_tokyo", name: "かがやき 512", note: "每日運行", skipUeno: false, nagano: "17:56 (發車)", ueno: "19:14 (抵達)", tokyo: "19:20 (抵達)" },
 
-    // 18:00 - 20:00
     { days: "all", dir: "to_tokyo", name: "◆ かがやき 538", note: "臨時/季節", skipUeno: false, nagano: "18:17 (發車)", ueno: "19:34 (抵達)", tokyo: "19:40 (抵達)" },
     { days: "all", dir: "to_tokyo", name: "◆ あさま 678 ●", note: "臨時/季節（上野終點）", skipUeno: false, nagano: "18:20 (發車)", ueno: "19:46 (抵達)", tokyo: "— (上野終點)" },
     { days: "all", dir: "to_tokyo", name: "はくたか 572", note: "每日運行", skipUeno: false, nagano: "18:25 (發車)", ueno: "19:50 (抵達)", tokyo: "19:56 (抵達)" },
@@ -3903,7 +3805,6 @@ const SHINKANSEN_TRAINS = [
     { days: "all", dir: "to_tokyo", name: "はくたか 574", note: "每日運行", skipUeno: false, nagano: "19:41 (發車)", ueno: "21:06 (抵達)", tokyo: "21:12 (抵達)" },
     { days: "all", dir: "to_tokyo", name: "◆ かがやき 582 / 542", note: "臨時/季節", skipUeno: false, nagano: "19:56 (發車)", ueno: "21:14 (抵達)", tokyo: "21:20 (抵達)" },
 
-    // 20:00 - 22:00
     { days: "holiday", dir: "to_tokyo", name: "◆ あさま 658 ●", note: "土曜・休日/臨時（上野終點）", skipUeno: false, nagano: "20:02 (發車)", ueno: "21:30 (抵達)", tokyo: "— (上野終點)" },
     { days: "all", dir: "to_tokyo", name: "かがやき 516", note: "每日運行", skipUeno: false, nagano: "20:29 (發車)", ueno: "21:46 (抵達)", tokyo: "21:52 (抵達)" },
     { days: "all", dir: "to_tokyo", name: "はくたか 576", note: "每日運行", skipUeno: false, nagano: "20:37 (發車)", ueno: "22:02 (抵達)", tokyo: "22:08 (抵達)" },
@@ -3912,12 +3813,10 @@ const SHINKANSEN_TRAINS = [
     { days: "all", dir: "to_tokyo", name: "あさま 632 ●", note: "每日運行（長野始發）", skipUeno: false, nagano: "21:17 (發車)", ueno: "22:46 (抵達)", tokyo: "22:52 (抵達)" },
     { days: "all", dir: "to_tokyo", name: "はくたか 578", note: "每日運行", skipUeno: false, nagano: "21:49 (發車)", ueno: "23:14 (抵達)", tokyo: "23:20 (抵達)" },
 
-    // 22:00 - 24:00
     { days: "all", dir: "to_tokyo", name: "かがやき 518", note: "每日運行（末班往東京）", skipUeno: false, nagano: "22:11 (發車)", ueno: "23:28 (抵達)", tokyo: "23:34 (抵達)" },
     { days: "holiday", dir: "to_tokyo", name: "◆ かがやき 546", note: "土曜・休日/臨時", skipUeno: false, nagano: "22:15 (發車)", ueno: "23:32 (抵達)", tokyo: "23:38 (抵達)" }
 ];
 
-// 切換「運行日」與「搭乘方向」點選按鈕狀態
 function selectShinkansenPill(type, value, btnEl) {
     const inputEl = document.getElementById(`shinkansen-${type}`);
     const groupEl = document.getElementById(`shinkansen-${type}-group`);
@@ -3928,7 +3827,6 @@ function selectShinkansenPill(type, value, btnEl) {
     btnEl.classList.add('active');
 }
 
-// 搜尋北陸新幹線班次（對齊 SHINKANSEN_TRAINS 的 days 與 dir 屬性）
 function searchShinkansen() {
     const dayTypeEl = document.getElementById('shinkansen-daytype');
     const dirEl = document.getElementById('shinkansen-direction');
@@ -3953,12 +3851,9 @@ function searchShinkansen() {
     const endHourStr = String(Math.floor(endMins / 60)).padStart(2, '0') + ":00";
 
     const filtered = SHINKANSEN_TRAINS.filter(t => {
-        // 1. 比對運行日（t.days: "all" | "weekday" | "holiday"）
         if (t.days !== "all" && t.days !== dayType) return false;
-        // 2. 比對方向（t.dir: "to_nagano" | "to_tokyo"）
         if (t.dir !== direction) return false;
 
-        // 3. 取得基準發車時間（往長野優先看東京發車，若為上野始發則看上野發車；往東京看長野發車）
         let rawStr = "";
         if (direction === "to_nagano") {
             rawStr = (t.tokyo && !t.tokyo.startsWith("—")) ? t.tokyo : t.ueno;
@@ -3986,7 +3881,6 @@ function searchShinkansen() {
             ? `<span style="background:#e0f2fe; color:#0369a1; border:1px solid #7dd3fc; font-size:0.75em; font-weight:700; padding:1px 6px; border-radius:4px;">不停靠上野</span>`
             : "";
 
-        // 依方向排列車站順序，讓上車站固定排在第一行並微高亮
         const stationsHtml = t.dir === "to_nagano"
             ? `
                 <div class="airport-st-item" style="background:#f0f9ff; border:1px solid #bae6fd;">
@@ -4033,7 +3927,8 @@ function searchShinkansen() {
         `;
     }).join('');
 }
-  // ==========================================
+
+// ==========================================
 // 🔮 更新互動式雪球狀態（連動頁面四區積雪與降雪）
 // ==========================================
 function updateSnowGlobeFromPage() {
@@ -4042,7 +3937,6 @@ function updateSnowGlobeFromPage() {
     let totalSnowfall = 0;
 
     spots.forEach(spot => {
-        // 兼容兩種常見 ID 命名格式，直接讀取畫面上顯示的數值
         const snowEl = document.getElementById(`w-snow-${spot}`) || document.getElementById(`w-${spot}-snow`);
         const fallEl = document.getElementById(`w-snowfall-${spot}`) || document.getElementById(`w-${spot}-snowfall`);
 
@@ -4061,18 +3955,14 @@ function updateSnowGlobeFromPage() {
         }
     });
 
-    // 1. 計算四區積雪總和 & 最高積雪
     const sumSnow = snowDepths.reduce((acc, cur) => acc + cur, 0);
     const maxSnow = snowDepths.length > 0 ? Math.max(...snowDepths) : null;
 
-    // 2. 更新底座銘牌文字：「最高積雪 XX cm」
     const maxSnowEl = document.getElementById('globe-max-snow');
     if (maxSnowEl) {
         maxSnowEl.textContent = (maxSnow !== null) ? `最高積雪 ${maxSnow} cm` : `最高積雪 -- cm`;
     }
 
-    // 3. 根據「4個欄位的積雪高度總和」調整底部積雪層高度
-    // 設定基準：總和 0cm 時為 14% 基底薄雪；總和達 600cm（平均每區 150cm）時達到約 68% 高度
     const pileEl = document.getElementById('globe-snow-pile');
     if (pileEl) {
         const maxTotalSnow = 1000;
@@ -4080,15 +3970,12 @@ function updateSnowGlobeFromPage() {
         pileEl.style.height = `${heightPercent.toFixed(1)}%`;
     }
 
-    // 4. 當「降雪」部分有數值 (> 0) 時，在雪球中產生下雪點
     renderGlobeSnowflakes(totalSnowfall);
 }
 
-// 產生雪球內的飄雪粒子
 let burstFadeTimer = null;
 let burstClearTimer = null;
 
-// 產生雪球內的日常飄雪粒子（依頁面「降雪」數值）
 function renderGlobeSnowflakes(totalSnowfall) {
     const container = document.getElementById('globe-snowflakes');
     if (!container) return;
@@ -4116,7 +4003,6 @@ function renderGlobeSnowflakes(totalSnowfall) {
     }
 }
 
-// 點擊雪球時的搖晃互動：激烈下雪 1.1 秒後，花 0.85 秒滑順淡出 (opacity 1 -> 0)
 function shakeSnowGlobe() {
     const widget = document.querySelector('.snow-globe-widget');
     const burstLayer = document.getElementById('globe-burst-snowflakes');
@@ -4125,12 +4011,10 @@ function shakeSnowGlobe() {
     clearTimeout(burstFadeTimer);
     clearTimeout(burstClearTimer);
 
-    // 1. 觸發球體搖晃動畫
     widget.classList.remove('shaking');
     void widget.offsetWidth;
     widget.classList.add('shaking');
 
-    // 2. 重置不透明度為 100% 並生成 48 顆持續下墜的雪點
     burstLayer.classList.remove('fading-out');
     burstLayer.innerHTML = '';
 
@@ -4142,7 +4026,6 @@ function shakeSnowGlobe() {
         const left = (Math.random() * 90 + 5).toFixed(1);
         const startTop = (Math.random() * 70 - 15).toFixed(0);
         const swayX = ((Math.random() - 0.5) * 40).toFixed(0);
-        // 關鍵：飄落時間設為 2.2s ~ 2.9s（大於總淡出時間 1.85s），確保消失前每一顆都在移動
         const duration = (Math.random() * 0.7 + 2.2).toFixed(2);
 
         flake.style.width = `${size}px`;
@@ -4155,12 +4038,10 @@ function shakeSnowGlobe() {
         burstLayer.appendChild(flake);
     }
 
-    // 3. 0.95 秒後啟動整層不透明度 100% -> 0% 的滑順淡出（耗時 0.85s）
     burstFadeTimer = setTimeout(() => {
         burstLayer.classList.add('fading-out');
     }, 950);
 
-    // 4. 1.85 秒後（已完全透明）再清理 DOM 元素
     burstClearTimer = setTimeout(() => {
         burstLayer.innerHTML = '';
         burstLayer.classList.remove('fading-out');
