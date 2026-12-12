@@ -1374,9 +1374,9 @@
 
                     <!-- 🔴 住宿旅館紅點標記（位於 02 中央區北端一之瀨） -->
                     <g style="pointer-events: none;">
-                        <circle cx="152" cy="48" r="7" fill="rgba(220, 38, 38, 0.3)"/>
-                        <circle cx="152" cy="48" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
-                    </g>
+    <circle cx="116" cy="44" r="7" fill="rgba(220, 38, 38, 0.3)"/>
+    <circle cx="116" cy="44" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.5"/>
+</g>
                 </svg>
 
                 <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; font-size: 0.78em; color: #475569; margin-top: 6px;">
@@ -2133,33 +2133,31 @@ function getLiftSortOrder(noStr) {
 // 2.5 纜車編號 ➔ 可銜接雪道對照表（全區 01～04 依官方圖精確校對版）
 // ==========================================
 const LIFT_CONNECTED_COURSES = {
-    // --- 第一區：焼額山スキー場 (36 ~ 45) ---
+    // --- 第一區：焼額山スキー場 (36 ~ 45，對照 Google 地圖與官方等級表) ---
     "36": [
         { code: "A6", name: "スーパージャイアントスラロームコース", level: "black", slope: "27°" },
         { code: "A5", name: "YAKEBI WALL", level: "black", slope: "28°" },
         { code: "A4", name: "オリンピックコース", level: "black", slope: "19°" },
         { code: "A1", name: "ジャイアントスラロームコース", level: "red", slope: "21°" },
-        { code: "A3", name: "ゴンドラ迂回コース", level: "red", slope: "15°" },
-        { code: "O1", name: "奥志賀連絡コース", level: "red", slope: "19°" }
+        { code: "B2", name: "パノラマインコース", level: "red", slope: "19°" },
+        { code: "O1", name: "奥志賀連絡コース", level: "red", slope: "19°" },
+        { code: "B1", name: "パノラマコース", level: "green", slope: "19°" }
     ],
     "37": [
-        { code: "A6", name: "スーパージャイアントスラロームコース", level: "black", slope: "27°" },
-        { code: "A5", name: "YAKEBI WALL", level: "black", slope: "28°" },
         { code: "C4", name: "YAKEBI COAST", level: "black", slope: "25°" },
-        { code: "B1", name: "パノラマコース", level: "red", slope: "19°" },
         { code: "B2", name: "パノラマインコース", level: "red", slope: "19°" },
         { code: "C2", name: "白樺コース", level: "red", slope: "19°" },
-        { code: "-",  name: "一の瀬連絡コース（初級繞道）", level: "green", slope: "14°" }
+        { code: "B1", name: "パノラマコース", level: "green", slope: "19°" }
     ],
     "39": [
-        { code: "C4", name: "YAKEBI COAST", level: "black", slope: "25°" },
         { code: "C1", name: "唐松コース（往一之瀨）", level: "red", slope: "17°" },
-        { code: "C3", name: "ブナコース", level: "red", slope: "22°" },
-        { code: "-",  name: "一の瀬連絡コース（左側初級道）", level: "green", slope: "14°" }
+        { code: "C2", name: "白樺コース", level: "red", slope: "19°" },
+        { code: "C3", name: "ブナコース（Buna Course）", level: "red", slope: "22°" }
     ],
     "40": [
-        { code: "D3", name: "ミドルコース", level: "black", slope: "24°" },
-        { code: "D2", name: "イーストコース", level: "red", slope: "14°" },
+        { code: "A5", name: "YAKEBI WALL", level: "black", slope: "28°" },
+        { code: "D3", name: "ミドルコース", level: "red", slope: "24°" },
+        { code: "D2", name: "イーストコース", level: "green", slope: "14°" },
         { code: "D1", name: "ミドル連絡コース", level: "green", slope: "20°" }
     ],
     "45": [
@@ -2200,33 +2198,35 @@ const LIFT_CONNECTED_COURSES = {
         { code: "CN6", name: "第6ゲレンデ", level: "green", slope: "12°" }
     ],
 
-    // --- 第二區：中央區 & 西館山 (15 ~ 34，依中央區公式「コース情報」校對) ---
+    // --- 第二區：中央區 & 西館山 (15 ~ 34，對照 Google 地圖與中央區公式表) ---
     "15": [
         { code: "14", name: "ブナ平ゲレンデ", level: "green", slope: "" },
-        { code: "18", name: "西館山初級コース", level: "green", slope: "" }
+        { code: "18", name: "西館山初級コース（往 Giant）", level: "green", slope: "" }
     ],
     "16": [
         { code: "12", name: "東館山オリンピックコース", level: "black", slope: "36°" },
-        { code: "13", name: "東館山林間コース", level: "green", slope: "" }
+        { code: "13", name: "東館山林間コース", level: "green", slope: "" },
+        { code: "29", name: "東館山・寺小屋連絡コース", level: "green", slope: "13°" }
     ],
     "17": [
-        { code: "16", name: "ワールドカップコース", level: "red", slope: "" },
-        { code: "18", name: "西館山初級コース", level: "green", slope: "" }
+        { code: "16", name: "ワールドカップ下部コース", level: "red", slope: "" },
+        { code: "18", name: "西館山初級下部コース", level: "green", slope: "" }
     ],
     "18": [
-        { code: "19", name: "西館山高天ヶ原側ゲレンデ", level: "red", slope: "" },
-        { code: "18", name: "西館山初級コース", level: "green", slope: "" }
+        { code: "19", name: "西館山中級上部コース", level: "red", slope: "" },
+        { code: "16", name: "ワールドカップ上部コース", level: "red", slope: "" },
+        { code: "18", name: "西館山初級上部コース", level: "green", slope: "" }
     ],
     "19": [
-        { code: "19", name: "西館山高天ヶ原側ゲレンデ", level: "red", slope: "" },
-        { code: "18", name: "西館山初級コース", level: "green", slope: "" }
+        { code: "19", name: "西館山中級上部コース", level: "red", slope: "" },
+        { code: "18", name: "西館山初級上部コース", level: "green", slope: "" }
     ],
     "20": [
         { code: "15", name: "高天ヶ原マンモスゲレンデ", level: "red", slope: "" },
         { code: "20", name: "タンネの森オコジョゲレンデ", level: "green", slope: "" }
     ],
     "21B": [
-        { code: "15", name: "高天ヶ原マンモスゲレンデ", level: "red", slope: "" }
+        { code: "15", name: "高天ヶ原マンモスゲレンデ（下部）", level: "green", slope: "" }
     ],
     "22": [
         { code: "15", name: "高天ヶ原マンモスゲレンデ", level: "red", slope: "" },
@@ -2234,16 +2234,16 @@ const LIFT_CONNECTED_COURSES = {
     ],
     "23": [
         { code: "24", name: "パーフェクターコース", level: "black", slope: "" },
-        { code: "21", name: "一の瀬ファミリー正面ゲレンデ", level: "red", slope: "" },
-        { code: "23", name: "パノラマコース", level: "red", slope: "" },
+        { code: "21", name: "一の瀬ファミリー正面ゲレンデ（上部）", level: "black", slope: "" },
+        { code: "23", name: "パノラマコース", level: "green", slope: "" },
         { code: "22", name: "天狗コース", level: "green", slope: "" }
     ],
     "24": [
-        { code: "21", name: "一の瀬ファミリー正面ゲレンデ", level: "red", slope: "" },
+        { code: "21", name: "一の瀬ファミリー正面ゲレンデ（上部）", level: "black", slope: "" },
         { code: "22", name: "天狗コース", level: "green", slope: "" }
     ],
     "25": [
-        { code: "21", name: "一の瀬ファミリー正面ゲレンデ", level: "red", slope: "" },
+        { code: "21", name: "一の瀬ファミリー正面ゲレンデ（上部）", level: "black", slope: "" },
         { code: "22", name: "天狗コース", level: "green", slope: "" }
     ],
     "26": [
@@ -2255,45 +2255,42 @@ const LIFT_CONNECTED_COURSES = {
     ],
     "29": [
         { code: "30", name: "ダイヤモンドゲレンデ", level: "red", slope: "" },
-        { code: "31", name: "ラビットコース", level: "green", slope: "14°" }
+        { code: "31", name: "ラビットコース", level: "red", slope: "14°" }
     ],
     "30": [
         { code: "30", name: "ダイヤモンドゲレンデ", level: "red", slope: "" },
-        { code: "31", name: "ラビットコース", level: "green", slope: "14°" }
+        { code: "31", name: "ラビットコース", level: "red", slope: "14°" }
     ],
     "32": [
-        { code: "32", name: "モンキーコース", level: "red", slope: "" },
-        { code: "33", name: "かもしかコース", level: "green", slope: "" },
-        { code: "29", name: "連絡コース（往焼額山）", level: "green", slope: "13°" }
+        { code: "33", name: "かもしかコース", level: "red", slope: "" },
+        { code: "29", name: "ゴンドラ連絡コース（往焼額山）", level: "green", slope: "13°" }
     ],
     "33": [
         { code: "27", name: "Philosophyコース", level: "red", slope: "19°" },
         { code: "26", name: "Eternalコース", level: "red", slope: "14°" },
-        { code: "28", name: "LIPSコース", level: "green", slope: "15°" }
+        { code: "28", name: "LIPSコース", level: "red", slope: "15°" },
+        { code: "29", name: "東館山・寺小屋連絡コース", level: "green", slope: "13°" }
     ],
     "34": [
-        { code: "28", name: "LIPSコース", level: "green", slope: "15°" },
-        { code: "29", name: "連絡コース", level: "green", slope: "13°" }
+        { code: "28", name: "LIPSコース", level: "red", slope: "15°" },
+        { code: "29", name: "東館山・寺小屋連絡コース", level: "green", slope: "13°" }
     ],
 
-    // --- 第三區：門戶玄關區 (1 ~ 12，依中央區公式「コース情報」校對) ---
+    // --- 第三區：門戶玄關區 (1 ~ 12，對照 Google 地圖與中央區公式表) ---
     "1": [
         { code: "1",  name: "サンバレーA+白熊コース", level: "red", slope: "" },
-        { code: "2",  name: "サンバレーB+メインコース", level: "red", slope: "" },
-        { code: "10", name: "サンバレー初級コース", level: "green", slope: "" }
+        { code: "2",  name: "サンバレーB+メインコース", level: "green", slope: "" }
     ],
     "5": [
-        { code: "3",  name: "丸池Aコース", level: "black", slope: "" },
-        { code: "4",  name: "丸池Bコース", level: "red", slope: "" },
-        { code: "5",  name: "丸池Cコース", level: "green", slope: "" },
-        { code: "6",  name: "丸池第2ゲレンデ", level: "green", slope: "" }
+        { code: "3",  name: "丸池Aコース", level: "green", slope: "" },
+        { code: "5",  name: "丸池Cコース", level: "green", slope: "" }
     ],
     "6": [
         { code: "4",  name: "丸池Bコース", level: "red", slope: "" },
         { code: "6",  name: "丸池第2ゲレンデ", level: "green", slope: "" }
     ],
     "7": [
-        { code: "7",  name: "蓮池Aコース", level: "green", slope: "" },
+        { code: "7",  name: "蓮池Aコース", level: "red", slope: "" },
         { code: "8",  name: "蓮池Bコース", level: "green", slope: "" },
         { code: "9",  name: "蓮池ジュニアコース", level: "green", slope: "" }
     ],
