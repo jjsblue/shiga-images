@@ -8,6 +8,130 @@
     <title>2027 志賀高原滑雪攻略手冊</title>
     <link rel="icon" href="https://github.com/jjsblue/shiga-images/blob/main/favicon.png?raw=true">
 <style>
+/* ==========================================
+   🚡 長按纜車列：半透明毛玻璃浮動視窗（防破框強化版）
+   ========================================== */
+.official-lift-row {
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    transition: background-color 0.15s ease;
+}
+.official-lift-row.pressing {
+    background-color: #e0f2fe;
+    border-radius: 4px;
+}
+
+.lift-course-popover {
+    position: fixed;
+    z-index: 9500;
+    box-sizing: border-box;
+    width: max-content;
+    min-width: 220px;
+    max-width: min(330px, calc(100vw - 20px));
+    max-height: 58vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: rgba(15, 23, 42, 0.88);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #f8fafc;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    border-radius: 12px;
+    padding: 11px 13px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+    pointer-events: auto;
+    animation: popFadeUp 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes popFadeUp {
+    from { opacity: 0; transform: translateY(6px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.popover-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    font-size: 0.84em;
+    font-weight: 800;
+    color: #7dd3fc;
+    line-height: 1.3;
+}
+
+.popover-close-x {
+    background: rgba(255, 255, 255, 0.14);
+    border: none;
+    color: #e2e8f0;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 12px;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.popover-course-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.popover-course-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82em;
+    line-height: 1.35;
+}
+
+.popover-course-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    flex: 1;
+}
+
+.c-level-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.78em;
+    font-weight: 800;
+    color: #ffffff;
+    flex-shrink: 0;
+}
+.c-level-green { background: #16a34a; }
+.c-level-red   { background: #dc2626; }
+.c-level-black { background: #334155; border: 1px solid #94a3b8; }
+
+.popover-course-name {
+    color: #f1f5f9;
+    font-weight: 600;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+
+.popover-course-slope {
+    color: #fde047;
+    font-weight: 800;
+    font-size: 0.9em;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
 /* TIPS 內文用的行內纜車編號＋名稱樣式（對齊纜車列表外觀・無點數與狀態） */
 .tip-lift-item {
     display: inline-flex;
@@ -1342,15 +1466,16 @@
             <div class="integrated-area-details">
                 <!-- 1. 該區纜車資訊 -->
                 <div class="bottom-lift-panel" style="margin-bottom: 16px; padding: 16px 18px; box-shadow: none;">
-                    <div class="official-lift-title">
-                        <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px;">
-                            <span>🚡 該區纜車資訊（左側方框為地圖編號）</span>
-                            <span style="display: inline-block; background: #fef9c3; color: #854d0e; border: 1px solid #fde047; font-size: 0.78em; font-weight: 700; padding: 1px 6px; border-radius: 4px;">回數券點數</span>
-                        </div>
-                        <a href="https://www.shigakogen-ski.or.jp/lift/index.php" target="_blank" rel="noopener noreferrer" style="font-size: 0.85em; color: #0284c7; text-decoration: none; font-weight: normal; flex-shrink: 0;">
-                            官網來源 ↗
-                        </a>
-                    </div>
+                    <div class="official-lift-title" style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;">
+    <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px; flex: 1; min-width: 0; text-align: left;">
+        <span>🚡 該區纜車資訊（左側方框為地圖編號）</span>
+        <span style="display: inline-block; background: #fef9c3; color: #854d0e; border: 1px solid #fde047; font-size: 0.78em; font-weight: 700; padding: 1px 6px; border-radius: 4px;">回數券點數</span>
+        <span style="display: block; width: 100%; text-align: left; font-size: 0.78em; color: #0284c7; font-weight: 700;">💡 長按纜車看雪道</span>
+    </div>
+    <a href="https://www.shigakogen-ski.or.jp/lift/index.php" target="_blank" rel="noopener noreferrer" style="font-size: 0.85em; color: #0284c7; text-decoration: none; font-weight: normal; flex-shrink: 0; margin-top: 2px;">
+        官網來源 ↗
+    </a>
+</div>
                     <div class="official-lift-grid" id="area-specific-lifts">
                         <div style="color: #64748b; font-size: 0.9em;">載入該區纜車運行狀態中...</div>
                     </div>
@@ -2068,6 +2193,194 @@ function getLiftSortOrder(noStr) {
     const suffix = match[2] ? (match[2].charCodeAt(0) - 64) * 0.1 : 0; // 例如 21B -> 21.2
     return num + suffix;
 }
+  // ==========================================
+// 2.5 纜車編號 ➔ 可銜接雪道對照表（01 區 36～52 完整日文版）
+// ==========================================
+const LIFT_CONNECTED_COURSES = {
+    // --- 第一區：焼額山スキー場 (36 ~ 45) ---
+    "36": [
+        { code: "A6", name: "スーパーGコース", level: "red", slope: "27°" },
+        { code: "A5", name: "ヤケビウォール", level: "black", slope: "28°" },
+        { code: "A1", name: "ジャイアントスラロームコース", level: "green", slope: "21°" },
+        { code: "A4", name: "オリンピックコース", level: "red", slope: "19°" },
+        { code: "A3", name: "ゴンドラ迂回コース", level: "green", slope: "15°" },
+        { code: "O1", name: "奥志賀連絡コース", level: "green", slope: "19°" }
+    ],
+    "37": [
+        { code: "A6", name: "スーパーGコース", level: "red", slope: "27°" },
+        { code: "A5", name: "ヤケビウォール", level: "black", slope: "28°" },
+        { code: "B1", name: "パノラマコース", level: "green", slope: "19°" },
+        { code: "C2", name: "白樺コース", level: "green", slope: "19°" },
+        { code: "B2", name: "パノラマインコース", level: "green", slope: "19°" }
+    ],
+    "39": [
+        { code: "C1", name: "唐松コース", level: "green", slope: "17°" }
+    ],
+    "40": [
+        { code: "D1", name: "ミドル連絡コース", level: "black", slope: "20°" },
+        { code: "D2", name: "イーストコース", level: "green", slope: "14°" },
+        { code: "D3", name: "ミドルコース", level: "red", slope: "24°" }
+    ],
+    "45": [
+        { code: "E1", name: "サウスコース", level: "black", slope: "16°" },
+        { code: "D4", name: "イースト連絡コース", level: "black", slope: "17°" }
+    ],
+
+    // --- 第一區：奥志賀高原スキー場 (47 ~ 52) ---
+    "47": [
+        { code: "DCU", name: "ダウンヒルコース（上部）", level: "green", slope: "17°" },
+        { code: "DCL", name: "ダウンヒルコース（下部）", level: "red", slope: "20°" },
+        { code: "HCU", name: "ヒルサイドコース（上部）", level: "green", slope: "18°" },
+        { code: "KOC", name: "熊落としコース", level: "red", slope: "28°" },
+        { code: "CN3", name: "第3ゲレンデ", level: "green", slope: "16°" },
+        { code: "RC",  name: "林間コース", level: "black", slope: "17°" }
+    ],
+    "48": [
+        { code: "KFC", name: "キッズ林間コース", level: "black", slope: "10°" },
+        { code: "CN1", name: "第1ゲレンデ", level: "black", slope: "8°" }
+    ],
+    "49": [
+        { code: "RC",  name: "林間コース", level: "black", slope: "17°" },
+        { code: "E",   name: "エキスパートコース", level: "red", slope: "24°" }
+    ],
+    "50": [
+        { code: "DCU", name: "ダウンヒルコース（上部）", level: "green", slope: "17°" },
+        { code: "DCL", name: "ダウンヒルコース（下部）", level: "red", slope: "20°" },
+        { code: "HCU", name: "ヒルサイドコース（上部）", level: "green", slope: "18°" },
+        { code: "KOC", name: "熊落としコース", level: "red", slope: "28°" },
+        { code: "CN3", name: "第3ゲレンデ", level: "green", slope: "16°" },
+        { code: "RC",  name: "林間コース", level: "black", slope: "17°" }
+    ],
+    "51": [
+        { code: "CN4", name: "第4ゲレンデ", level: "green", slope: "8°" }
+    ],
+    "52": [
+        { code: "CN6", name: "第6ゲレンデ", level: "green", slope: "12°" }
+    ]
+};
+
+let activeLiftPopover = null;
+
+function closeLiftCoursePopover() {
+    if (activeLiftPopover) {
+        activeLiftPopover.remove();
+        activeLiftPopover = null;
+    }
+    document.querySelectorAll('.official-lift-row.pressing').forEach(el => el.classList.remove('pressing'));
+}
+
+function showLiftCoursePopover(rowEl, liftNo, liftName) {
+    closeLiftCoursePopover();
+
+    const courses = LIFT_CONNECTED_COURSES[liftNo];
+    const levelLabelMap = {
+        green: { text: "初級", cls: "c-level-green" },
+        red:   { text: "中級", cls: "c-level-red" },
+        black: { text: "高級", cls: "c-level-black" }
+    };
+
+    const bodyHtml = (courses && courses.length > 0)
+        ? `<div class="popover-course-list">
+            ${courses.map(c => {
+                const lv = levelLabelMap[c.level] || levelLabelMap.green;
+                const codeStr = (c.code && c.code !== "-") ? `[${c.code}] ` : "";
+                return `
+                    <div class="popover-course-item">
+                        <div class="popover-course-left">
+                            <span class="c-level-dot ${lv.cls}">${lv.text}</span>
+                            <span class="popover-course-name">${codeStr}${c.name}</span>
+                        </div>
+                        <span class="popover-course-slope">最大 ${c.slope}</span>
+                    </div>
+                `;
+            }).join('')}
+           </div>`
+        : `<div style="font-size: 0.82em; color: #cbd5e1; line-height: 1.5;">
+               此區（編號 ${liftNo}）雪道資料庫建置中，敬請期待！
+           </div>`;
+
+    const pop = document.createElement('div');
+    pop.className = 'lift-course-popover';
+    pop.innerHTML = `
+        <div class="popover-header">
+            <span>🎿 [${liftNo}] ${liftName} 可銜接雪道</span>
+            <button type="button" class="popover-close-x" onclick="closeLiftCoursePopover()" aria-label="關閉">✕</button>
+        </div>
+        ${bodyHtml}
+    `;
+
+    pop.addEventListener('pointerdown', e => e.stopPropagation());
+    document.body.appendChild(pop);
+    activeLiftPopover = pop;
+
+    const rect = rowEl.getBoundingClientRect();
+    const popRect = pop.getBoundingClientRect();
+    const rowCenterX = rect.left + rect.width / 2;
+
+    let left = rowCenterX - popRect.width / 2;
+    left = Math.max(10, Math.min(window.innerWidth - popRect.width - 10, left));
+
+    let top = rect.top - popRect.height - 10;
+    if (top < 10) {
+        top = rect.bottom + 10;
+    }
+
+    pop.style.left = `${left}px`;
+    pop.style.top = `${top}px`;
+
+    const arrowOffset = Math.max(16, Math.min(popRect.width - 16, rowCenterX - left));
+    pop.style.setProperty('--arrow-left', `${arrowOffset}px`);
+}
+
+function bindLongPressToLiftRows() {
+    const rows = document.querySelectorAll('.official-lift-row[data-lift-no]');
+    rows.forEach(row => {
+        let pressTimer = null;
+        let startX = 0;
+        let startY = 0;
+        let triggered = false;
+
+        const cancelPress = () => {
+            if (pressTimer) {
+                clearTimeout(pressTimer);
+                pressTimer = null;
+            }
+            if (!triggered) {
+                row.classList.remove('pressing');
+            }
+        };
+
+        row.addEventListener('pointerdown', e => {
+            if (e.button !== 0 && e.pointerType === 'mouse') return;
+            triggered = false;
+            startX = e.clientX;
+            startY = e.clientY;
+            row.classList.add('pressing');
+
+            pressTimer = setTimeout(() => {
+                triggered = true;
+                if (navigator.vibrate) navigator.vibrate(25);
+                const liftNo = row.getAttribute('data-lift-no');
+                const liftName = row.getAttribute('data-lift-name');
+                showLiftCoursePopover(row, liftNo, liftName);
+            }, 380);
+        });
+
+        row.addEventListener('pointermove', e => {
+            if (!pressTimer) return;
+            if (Math.abs(e.clientX - startX) > 8 || Math.abs(e.clientY - startY) > 8) {
+                cancelPress();
+            }
+        });
+
+        row.addEventListener('pointerup', cancelPress);
+        row.addEventListener('pointercancel', cancelPress);
+        row.addEventListener('contextmenu', e => e.preventDefault());
+    });
+}
+
+document.addEventListener('pointerdown', closeLiftCoursePopover);
+window.addEventListener('scroll', closeLiftCoursePopover, { passive: true });
 
 function renderAreaSpecificLifts(areaKey) {
     const grid = document.getElementById('area-specific-lifts');
@@ -2136,8 +2449,8 @@ function renderAreaSpecificLifts(areaKey) {
         const ptHtml = item.meta.pts ? `<span class="lift-pt-inline">${item.meta.pts}點</span>` : "";
         const cleanLiftTitle = item.lift.replace(/^\d+[A-Z]?\s*/, '').trim();
 
-        return `
-            <div class="official-lift-row">
+       return `
+            <div class="official-lift-row" data-lift-no="${numText}" data-lift-name="${cleanLiftTitle}">
                 <div class="lift-left-info">
                     <span class="lift-num-square">${numText}</span>
                     <span class="lift-name-text" title="${item.resort} ${cleanLiftTitle}（${item.status}）">${cleanLiftTitle}${ptHtml}</span>
@@ -2146,6 +2459,8 @@ function renderAreaSpecificLifts(areaKey) {
             </div>
         `;
     }).join('');
+
+    bindLongPressToLiftRows();
 }
 
 function updateDashboard(areaKey) {
