@@ -2194,68 +2194,234 @@ function getLiftSortOrder(noStr) {
     return num + suffix;
 }
   // ==========================================
-// 2.5 纜車編號 ➔ 可銜接雪道對照表（01 區 36～52 完整日文版）
+// 2.5 纜車編號 ➔ 可銜接雪道對照表（全區 01～04 完整收錄）
 // ==========================================
 const LIFT_CONNECTED_COURSES = {
     // --- 第一區：焼額山スキー場 (36 ~ 45) ---
     "36": [
-        { code: "A6", name: "スーパーGコース", level: "red", slope: "27°" },
-        { code: "A5", name: "ヤケビウォール", level: "black", slope: "28°" },
-        { code: "A1", name: "ジャイアントスラロームコース", level: "green", slope: "21°" },
-        { code: "A4", name: "オリンピックコース", level: "red", slope: "19°" },
-        { code: "A3", name: "ゴンドラ迂回コース", level: "green", slope: "15°" },
-        { code: "O1", name: "奥志賀連絡コース", level: "green", slope: "19°" }
+        { code: "A6", name: "スーパージャイアントスラロームコース", level: "black", slope: "27°" },
+        { code: "A5", name: "YAKEBI WALL", level: "black", slope: "28°" },
+        { code: "A4", name: "オリンピックコース", level: "black", slope: "19°" },
+        { code: "A1", name: "ジャイアントスラロームコース", level: "red", slope: "21°" },
+        { code: "A3", name: "ゴンドラ迂回コース", level: "red", slope: "15°" },
+        { code: "O1", name: "奥志賀連絡コース", level: "red", slope: "19°" }
     ],
     "37": [
-        { code: "A6", name: "スーパーGコース", level: "red", slope: "27°" },
-        { code: "A5", name: "ヤケビウォール", level: "black", slope: "28°" },
-        { code: "B1", name: "パノラマコース", level: "green", slope: "19°" },
-        { code: "C2", name: "白樺コース", level: "green", slope: "19°" },
-        { code: "B2", name: "パノラマインコース", level: "green", slope: "19°" }
+        { code: "A6", name: "スーパージャイアントスラロームコース", level: "black", slope: "27°" },
+        { code: "A5", name: "YAKEBI WALL", level: "black", slope: "28°" },
+        { code: "C4", name: "YAKEBI COAST", level: "black", slope: "25°" },
+        { code: "B1", name: "パノラマコース", level: "red", slope: "19°" },
+        { code: "B2", name: "パノラマインコース", level: "red", slope: "19°" },
+        { code: "C2", name: "白樺コース", level: "red", slope: "19°" },
+        { code: "-",  name: "一の瀬連絡コース（初級繞道）", level: "green", slope: "14°" }
     ],
     "39": [
-        { code: "C1", name: "唐松コース", level: "green", slope: "17°" }
+        { code: "C4", name: "YAKEBI COAST", level: "black", slope: "25°" },
+        { code: "C1", name: "唐松コース（往一之瀨）", level: "red", slope: "17°" },
+        { code: "C3", name: "ブナコース", level: "red", slope: "22°" },
+        { code: "-",  name: "一の瀬連絡コース（左側初級道）", level: "green", slope: "14°" }
     ],
     "40": [
-        { code: "D1", name: "ミドル連絡コース", level: "black", slope: "20°" },
-        { code: "D2", name: "イーストコース", level: "green", slope: "14°" },
-        { code: "D3", name: "ミドルコース", level: "red", slope: "24°" }
+        { code: "D3", name: "ミドルコース", level: "black", slope: "24°" },
+        { code: "D2", name: "イーストコース", level: "red", slope: "14°" },
+        { code: "D1", name: "ミドル連絡コース", level: "green", slope: "20°" }
     ],
     "45": [
-        { code: "E1", name: "サウスコース", level: "black", slope: "16°" },
-        { code: "D4", name: "イースト連絡コース", level: "black", slope: "17°" }
+        { code: "E1", name: "サウスコース", level: "green", slope: "16°" },
+        { code: "E2", name: "サウス連絡コース", level: "green", slope: "8°" },
+        { code: "D4", name: "イースト連絡コース", level: "green", slope: "17°" }
     ],
 
     // --- 第一區：奥志賀高原スキー場 (47 ~ 52) ---
     "47": [
-        { code: "DCU", name: "ダウンヒルコース（上部）", level: "green", slope: "17°" },
-        { code: "DCL", name: "ダウンヒルコース（下部）", level: "red", slope: "20°" },
+        { code: "KOC", name: "熊落としコース", level: "black", slope: "28°" },
+        { code: "DCL", name: "ダウンヒルコース（下部）", level: "black", slope: "20°" },
+        { code: "DCU", name: "ダウンヒルコース（上部）", level: "red", slope: "17°" },
+        { code: "CN3", name: "第3ゲレンデ", level: "red", slope: "16°" },
         { code: "HCU", name: "ヒルサイドコース（上部）", level: "green", slope: "18°" },
-        { code: "KOC", name: "熊落としコース", level: "red", slope: "28°" },
-        { code: "CN3", name: "第3ゲレンデ", level: "green", slope: "16°" },
-        { code: "RC",  name: "林間コース", level: "black", slope: "17°" }
+        { code: "RC",  name: "林間コース", level: "green", slope: "17°" }
     ],
     "48": [
-        { code: "KFC", name: "キッズ林間コース", level: "black", slope: "10°" },
-        { code: "CN1", name: "第1ゲレンデ", level: "black", slope: "8°" }
+        { code: "KFC", name: "キッズ林間コース", level: "green", slope: "10°" },
+        { code: "CN1", name: "第1ゲレンデ", level: "green", slope: "8°" }
     ],
     "49": [
-        { code: "RC",  name: "林間コース", level: "black", slope: "17°" },
-        { code: "E",   name: "エキスパートコース", level: "red", slope: "24°" }
+        { code: "E",   name: "エキスパートコース", level: "black", slope: "24°" },
+        { code: "RC",  name: "林間コース", level: "green", slope: "17°" }
     ],
     "50": [
-        { code: "DCU", name: "ダウンヒルコース（上部）", level: "green", slope: "17°" },
-        { code: "DCL", name: "ダウンヒルコース（下部）", level: "red", slope: "20°" },
+        { code: "KOC", name: "熊落としコース", level: "black", slope: "28°" },
+        { code: "DCL", name: "ダウンヒルコース（下部）", level: "black", slope: "20°" },
+        { code: "DCU", name: "ダウンヒルコース（上部）", level: "red", slope: "17°" },
+        { code: "CN3", name: "第3ゲレンデ", level: "red", slope: "16°" },
         { code: "HCU", name: "ヒルサイドコース（上部）", level: "green", slope: "18°" },
-        { code: "KOC", name: "熊落としコース", level: "red", slope: "28°" },
-        { code: "CN3", name: "第3ゲレンデ", level: "green", slope: "16°" },
-        { code: "RC",  name: "林間コース", level: "black", slope: "17°" }
+        { code: "RC",  name: "林間コース", level: "green", slope: "17°" }
     ],
     "51": [
         { code: "CN4", name: "第4ゲレンデ", level: "green", slope: "8°" }
     ],
     "52": [
         { code: "CN6", name: "第6ゲレンデ", level: "green", slope: "12°" }
+    ],
+
+    // --- 第二區：中央區 & 西館山 (15 ~ 34) ---
+    "15": [
+        { code: "14", name: "ブナ平ゲレンデ", level: "green", slope: "17°" },
+        { code: "15", name: "西館連絡コース", level: "green", slope: "14°" }
+    ],
+    "16": [
+        { code: "8",  name: "東館山オリンピックコース", level: "black", slope: "36°" },
+        { code: "9",  name: "東館山林間コース", level: "green", slope: "15°" },
+        { code: "11", name: "高天ヶ原連絡コース", level: "green", slope: "14°" }
+    ],
+    "17": [
+        { code: "16", name: "ワールドカップコース", level: "red", slope: "28°" },
+        { code: "19", name: "西館山中級コース", level: "red", slope: "24°" },
+        { code: "18", name: "西館山初級コース", level: "green", slope: "16°" }
+    ],
+    "18": [
+        { code: "20", name: "西館山大壁コース", level: "black", slope: "32°" },
+        { code: "19", name: "西館山中級コース", level: "red", slope: "24°" },
+        { code: "18", name: "西館山初級コース", level: "green", slope: "16°" }
+    ],
+    "19": [
+        { code: "19", name: "西館山中級コース", level: "red", slope: "24°" },
+        { code: "18", name: "西館山初級コース", level: "green", slope: "16°" }
+    ],
+    "20": [
+        { code: "12", name: "チャンピオンコース", level: "black", slope: "31°" },
+        { code: "10", name: "高天ヶ原マンモスゲレンデ", level: "red", slope: "29°" },
+        { code: "13", name: "高天ヶ原林間コース", level: "green", slope: "14°" }
+    ],
+    "21B": [
+        { code: "10", name: "高天ヶ原マンモスゲレンデ", level: "red", slope: "29°" },
+        { code: "13", name: "高天ヶ原林間コース", level: "green", slope: "14°" }
+    ],
+    "22": [
+        { code: "13", name: "高天ヶ原林間コース", level: "green", slope: "14°" }
+    ],
+    "23": [
+        { code: "4",  name: "パーフェクターコース", level: "black", slope: "32°" },
+        { code: "1",  name: "一の瀬正面ゲレンデ", level: "red", slope: "26°" },
+        { code: "3",  name: "パノラマコース", level: "red", slope: "22°" },
+        { code: "2",  name: "天狗コース", level: "green", slope: "16°" }
+    ],
+    "24": [
+        { code: "1",  name: "一の瀬正面ゲレンデ", level: "red", slope: "26°" },
+        { code: "2",  name: "天狗コース", level: "green", slope: "16°" }
+    ],
+    "25": [
+        { code: "1",  name: "一の瀬正面ゲレンデ", level: "red", slope: "26°" },
+        { code: "2",  name: "天狗コース", level: "green", slope: "16°" }
+    ],
+    "26": [
+        { code: "2",  name: "天狗コース", level: "green", slope: "16°" },
+        { code: "5",  name: "タンネの森オコジョゲレンデ", level: "green", slope: "15°" }
+    ],
+    "28": [
+        { code: "5",  name: "タンネの森オコジョゲレンデ", level: "green", slope: "15°" }
+    ],
+    "29": [
+        { code: "6",  name: "ダイヤモンドゲレンデ", level: "red", slope: "22°" },
+        { code: "7",  name: "ラビットコース", level: "green", slope: "14°" }
+    ],
+    "30": [
+        { code: "6",  name: "ダイヤモンドゲレンデ", level: "red", slope: "22°" },
+        { code: "7",  name: "ラビットコース", level: "green", slope: "14°" }
+    ],
+    "32": [
+        { code: "34", name: "モンキーコース", level: "red", slope: "22°" },
+        { code: "33", name: "かもしかコース", level: "green", slope: "14°" },
+        { code: "29", name: "連絡コース（往焼額山）", level: "green", slope: "13°" }
+    ],
+    "33": [
+        { code: "27", name: "フィロソフィーコース", level: "red", slope: "19°" },
+        { code: "26", name: "エターナルコース", level: "red", slope: "14°" },
+        { code: "28", name: "LIPSコース", level: "green", slope: "15°" }
+    ],
+    "34": [
+        { code: "28", name: "LIPSコース", level: "green", slope: "15°" },
+        { code: "29", name: "連絡コース", level: "green", slope: "13°" }
+    ],
+
+    // --- 第三區：門戶玄關區 (1 ~ 12) ---
+    "1": [
+        { code: "28", name: "法坂コース", level: "red", slope: "23°" },
+        { code: "27", name: "サンバレーゲレンデ", level: "green", slope: "18°" }
+    ],
+    "5": [
+        { code: "26", name: "丸池Aコース", level: "black", slope: "32°" },
+        { code: "24", name: "丸池ゲレンデ", level: "green", slope: "17°" },
+        { code: "25", name: "ジャイアント連絡コース", level: "green", slope: "14°" }
+    ],
+    "6": [
+        { code: "24", name: "丸池ゲレンデ", level: "green", slope: "17°" }
+    ],
+    "7": [
+        { code: "23", name: "蓮池ゲレンデ", level: "green", slope: "15°" },
+        { code: "25", name: "ジャイアント連絡コース", level: "green", slope: "14°" }
+    ],
+    "11": [
+        { code: "14", name: "ブナ平ゲレンデ（接15・16號）", level: "green", slope: "17°" },
+        { code: "22", name: "ジャイアントゲレンデ", level: "red", slope: "26°" },
+        { code: "17", name: "ジャイアント七曲りコース", level: "green", slope: "15°" }
+    ],
+    "12": [
+        { code: "22", name: "ジャイアントゲレンデ", level: "red", slope: "26°" },
+        { code: "17", name: "ジャイアント七曲りコース", level: "green", slope: "15°" },
+        { code: "25", name: "ジャイアント連絡コース", level: "green", slope: "14°" }
+    ],
+
+    // --- 第四區：熊之湯 & 横手山・渋峠 (60 ~ 74) ---
+    "60": [
+        { code: "K2", name: "馬の背コース", level: "red", slope: "24°" },
+        { code: "K1", name: "第1初心者コース", level: "green", slope: "13°" }
+    ],
+    "61": [
+        { code: "K5", name: "第2A上級コース", level: "black", slope: "30°" },
+        { code: "K4", name: "第2中級コース", level: "red", slope: "25°" },
+        { code: "K3", name: "第2初級コース", level: "green", slope: "16°" }
+    ],
+    "62": [
+        { code: "K4", name: "第2中級コース", level: "red", slope: "25°" },
+        { code: "K3", name: "第2初級コース", level: "green", slope: "16°" }
+    ],
+    "64": [
+        { code: "K8", name: "第3A上級コース", level: "black", slope: "32°" },
+        { code: "K6", name: "第3初級コース", level: "green", slope: "17°" },
+        { code: "K7", name: "第3林間コース", level: "green", slope: "15°" }
+    ],
+    "65": [
+        { code: "K9", name: "第4イベントコース", level: "red", slope: "24°" },
+        { code: "K7", name: "第3林間コース", level: "green", slope: "15°" }
+    ],
+    "68": [
+        { code: "Y1", name: "海和ゲレンデ", level: "red", slope: "22°" },
+        { code: "Y2", name: "第1ゲレンデ", level: "green", slope: "15°" }
+    ],
+    "69": [
+        { code: "Y5", name: "キングコース", level: "black", slope: "30°" },
+        { code: "Y3", name: "ジャンボコース", level: "red", slope: "26°" },
+        { code: "Y4", name: "クイーン第1ゲレンデ", level: "red", slope: "24°" }
+    ],
+    "70": [
+        { code: "Y5", name: "キングコース", level: "black", slope: "30°" },
+        { code: "Y3", name: "ジャンボコース", level: "red", slope: "26°" },
+        { code: "S1", name: "渋峠ウェイバーコース（往渋峠）", level: "red", slope: "22°" }
+    ],
+    "71": [
+        { code: "Y4", name: "クイーン第1ゲレンデ", level: "red", slope: "24°" },
+        { code: "Y6", name: "クイーン第2ゲレンデ", level: "green", slope: "15°" }
+    ],
+    "72": [
+        { code: "Y6", name: "クイーン第2ゲレンデ", level: "green", slope: "15°" }
+    ],
+    "73": [
+        { code: "Y7", name: "クイーン第6ゲレンデ", level: "green", slope: "14°" }
+    ],
+    "74": [
+        { code: "S1", name: "渋峠ウェイバーコース", level: "red", slope: "22°" },
+        { code: "S2", name: "渋峠ゲレンデ", level: "green", slope: "14°" }
     ]
 };
 
