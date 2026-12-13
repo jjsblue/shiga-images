@@ -1,18 +1,18 @@
 {
-  "last_checked": "2026-12-13 10:03 JST",
+  "last_checked": "2026-12-13 11:03 JST",
   "night_ski": [
     "無"
   ],
   "yakebitai": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
-    "temp": "-3°C",
+    "temp": "-2°C",
     "wind": "↗ 1 m/s",
     "snow": "30 cm",
     "snowfall": "0 cm"
   },
   "ichinose": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
-    "temp": "-3°C",
+    "temp": "-2°C",
     "wind": "↗ 2 m/s",
     "snow": "17 cm",
     "snowfall": "0 cm"
