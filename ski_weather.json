@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-13 17:03 JST",
+  "last_checked": "2026-12-13 18:03 JST",
   "night_ski": [
     "無"
   ],
@@ -19,14 +19,14 @@
   },
   "hasuike": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
-    "temp": "1°C",
-    "wind": "↗ 0 m/s",
+    "temp": "0°C",
+    "wind": "↑ 0 m/s",
     "snow": "-- cm",
     "snowfall": "0 cm"
   },
   "yokoteyama": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
-    "temp": "-1°C",
+    "temp": "-2°C",
     "wind": "↗ 1 m/s",
     "snow": "15 cm",
     "snowfall": "0 cm"
