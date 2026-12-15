@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-16 06:03 JST",
+  "last_checked": "2026-12-16 07:03 JST",
   "night_ski": [
     "無"
   ],
@@ -13,7 +13,7 @@
   "ichinose": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
     "temp": "-6°C",
-    "wind": "↗ 1 m/s",
+    "wind": "↗ 0 m/s",
     "snow": "15 cm",
     "snowfall": "0 cm"
   },
