@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-15 09:03 JST",
+  "last_checked": "2026-12-15 10:03 JST",
   "night_ski": [
     "無"
   ],
@@ -13,14 +13,14 @@
   "ichinose": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
     "temp": "-5°C",
-    "wind": "→ 0 m/s",
+    "wind": "→ 1 m/s",
     "snow": "17 cm",
     "snowfall": "0 cm"
   },
   "hasuike": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
     "temp": "-4°C",
-    "wind": "↓ 0 m/s",
+    "wind": "↘ 0 m/s",
     "snow": "-- cm",
     "snowfall": "0 cm"
   },
@@ -257,7 +257,7 @@
       {
         "resort": "橫手山",
         "lift": "横手山第4ペア",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "橫手山",
