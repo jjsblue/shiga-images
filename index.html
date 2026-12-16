@@ -1215,6 +1215,10 @@
             text-align: left;
         }
     }
+  /* かがやき 橘色標籤與自由席提示微調 */
+.airport-train-header > div {
+    max-width: 100%;
+}
 </style>
 </head>
 <body>
@@ -1623,6 +1627,7 @@
         allowfullscreen>
     </iframe>
 </div>
+             
             </div>
         </div>
     </div>
@@ -1689,7 +1694,7 @@
         <!-- 🚄 北陸新幹線查詢區塊 -->
     <div style="background:#e8f4fd; padding:15px; border-radius:8px; margin-bottom:18px; border-left: 5px solid #3498db; text-align: left; line-height: 1.6;">
         <strong><a href="https://timetables.jreast.co.jp/#content4" target="_blank" rel="noopener noreferrer" style="color: #0284c7; font-weight: bold; text-decoration: underline;">北陸新幹線 ↗</a>（東京 / 上野 ↔ 長野站）：</strong>
-        搭乘「北陸新幹線」前往長野站，單程費用約為 8,000 至 9,000 日圓。完整收錄平日與節假日全日時刻表（<span style="color:#0284c7; font-weight:bold;">藍色徽章</span>為不停靠上野站直達車）。
+        搭乘「北陸新幹線」前往長野站，單程費用約為 8,000 至 9,000 日圓。完整收錄平日與節假日全日時刻表（<span style="color:#0284c7; font-weight:bold;">藍色徽章</span>為不停靠上野站直達車），<span style="color:#0284c7; font-weight:bold;">持當日有效票可以搭乘車票紀載時間之後班次的自由席</span>，基本無須走人工窗口，直接刷票進入即可。
 
         <div class="airport-search-box" style="box-sizing: border-box; overflow: hidden;">
             <div class="airport-controls">
@@ -3870,9 +3875,17 @@ function searchShinkansen() {
     const headerHtml = `<div style="font-size: 0.82em; color: #0369a1; font-weight: 700; margin-bottom: 2px;">✅ 【${dayLabel}】${dirLabel}（${startHourStr} - ${endHourStr}）共 ${filtered.length} 班列車：</div>`;
 
     resultsEl.innerHTML = headerHtml + filtered.map(t => {
-        const badgeStyle = t.skipUeno
-            ? "background:#0284c7; color:#fff; font-size:0.82em; font-weight:700; padding:2px 8px; border-radius:4px;"
-            : "background:#1e293b; color:#fff; font-size:0.82em; font-weight:700; padding:2px 8px; border-radius:4px;";
+        const isKagayaki = t.name.includes("かがやき");
+        const kagayakiPrefix = isKagayaki
+            ? `<span style="color:#ea580c; font-size:0.78em; font-weight:800; background:#fff7ed; border:1px solid #fdba74; padding:1px 6px; border-radius:4px; white-space:nowrap;">全車指定，自由席票不可搭乘</span>`
+            : "";
+
+        const badgeStyle = isKagayaki
+            ? "background:#ea580c; color:#fff; font-size:0.82em; font-weight:700; padding:2px 8px; border-radius:4px;"
+            : (t.skipUeno
+                ? "background:#0284c7; color:#fff; font-size:0.82em; font-weight:700; padding:2px 8px; border-radius:4px;"
+                : "background:#1e293b; color:#fff; font-size:0.82em; font-weight:700; padding:2px 8px; border-radius:4px;");
+
         const skipTag = t.skipUeno
             ? `<span style="background:#e0f2fe; color:#0369a1; border:1px solid #7dd3fc; font-size:0.75em; font-weight:700; padding:1px 6px; border-radius:4px;">不停靠上野</span>`
             : "";
@@ -3907,10 +3920,13 @@ function searchShinkansen() {
                 </div>
             `;
 
+        const borderColor = isKagayaki ? '#ea580c' : (t.skipUeno ? '#0284c7' : '#334155');
+
         return `
-            <div class="airport-train-card" style="border-left: 4px solid ${t.skipUeno ? '#0284c7' : '#334155'};">
+            <div class="airport-train-card" style="border-left: 4px solid ${borderColor};">
                 <div class="airport-train-header">
                     <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                        ${kagayakiPrefix}
                         <span style="${badgeStyle}">${t.name}</span>
                         ${skipTag}
                     </div>
@@ -3923,7 +3939,6 @@ function searchShinkansen() {
         `;
     }).join('');
 }
-
 // ==========================================
 // 🔮 更新互動式雪球狀態（連動頁面四區積雪與降雪）
 // ==========================================
