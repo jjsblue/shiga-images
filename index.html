@@ -8,6 +8,24 @@
     <title>2027 志賀高原滑雪攻略手冊</title>
     <link rel="icon" href="https://github.com/jjsblue/shiga-images/blob/main/favicon.png?raw=true">
 <style>
+  .night-ski-item {
+    margin-bottom: 6px;
+}
+.night-ski-item:last-child {
+    margin-bottom: 0;
+}
+.night-ski-name {
+    font-weight: 800;
+    color: #ffffff;
+    font-size: 0.96em;
+}
+.night-ski-meta {
+    font-size: 0.8em;
+    color: #e0f2fe;
+    font-weight: 500;
+    line-height: 1.35;
+    margin-top: 1px;
+}
 /* ==========================================
    🚡 長按纜車列：半透明毛玻璃浮動視窗（防破框強化版）
    ========================================== */
@@ -2753,10 +2771,8 @@ document.addEventListener("DOMContentLoaded", function() {
             }
 
             if (nightEl) {
-                nightEl.innerHTML = (Array.isArray(data.night_ski) && data.night_ski.length > 0)
-                    ? data.night_ski.join('<br>')
-                    : "無";
-            }
+    nightEl.innerHTML = formatNightSkiHtml(data.night_ski);
+}
 
             cachedLiftStatus = data.lift_status || null;
             renderAreaSpecificLifts(currentSelectedArea);
@@ -2812,6 +2828,56 @@ document.addEventListener('DOMContentLoaded', () => {
     const observer = new MutationObserver(() => forceTextArrows());
     observer.observe(document.body, { childList: true, subtree: true, characterData: true });
 });
+  // 2026-27 志賀高原主要夜滑雪場時間與票券價格參考（依官網公告彙整）
+const NIGHT_SKI_INFO = [
+    {
+        keywords: ["焼額", "燒額", "yakebitai"],
+        displayName: "燒額山滑雪場",
+        time: "18:00～20:00",
+        price: "成人・中高生・長者 ¥3,000（Web ¥2,800）"
+    },
+    {
+        keywords: ["一之瀬", "一の瀬", "一之瀨", "ichinose"],
+        displayName: "一之瀨家庭滑雪場",
+        time: "18:30～21:00",
+        price: "成人・長者・中高生 ¥3,200 / 兒童 ¥1,600"
+    },
+    {
+        keywords: ["熊の湯", "熊之湯", "kumanoyu"],
+        displayName: "熊之湯滑雪場",
+        time: "18:30～21:00",
+        price: "成人 ¥3,000 / 小學生以下 ¥1,500"
+    }
+];
+
+function formatNightSkiHtml(nightList) {
+    if (!Array.isArray(nightList) || nightList.length === 0) {
+        return "無";
+    }
+
+    return nightList.map(rawItem => {
+        const text = String(rawItem || "").trim();
+        const lower = text.toLowerCase();
+        const matched = NIGHT_SKI_INFO.find(info =>
+            info.keywords.some(kw => lower.includes(kw.toLowerCase()))
+        );
+
+        if (matched) {
+            return `
+                <div class="night-ski-item">
+                    <div class="night-ski-name">${text}</div>
+                    <div class="night-ski-meta">🕒 ${matched.time}｜💴 ${matched.price}</div>
+                </div>
+            `;
+        }
+
+        return `
+            <div class="night-ski-item">
+                <div class="night-ski-name">${text}</div>
+            </div>
+        `;
+    }).join('');
+}
 
 // ==========================================
 // 6. 機場交通時刻表查詢（成田特快 N'EX & 京成 Skyliner）
