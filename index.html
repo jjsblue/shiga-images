@@ -137,11 +137,12 @@
     width: 100%;
     max-width: 420px;
     max-height: 85vh;
-    overflow-y: auto;
+    overflow: hidden;
     background: linear-gradient(180deg, #fffbeb 0%, #ffffff 28%);
     border: 3px solid #f59e0b;
     border-radius: 20px;
-    padding: 22px 20px 20px 20px;
+    padding: 0;
+    box-sizing: border-box;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.38), 0 0 0 4px rgba(225, 29, 72, 0.25);
     text-align: center;
     animation: modalPopIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -294,6 +295,14 @@
     opacity: 0.92;
     transform: translateY(-1px);
 }
+  .jb-modal-scroll {
+    max-height: calc(85vh - 6px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 22px 20px 20px 20px;
+    box-sizing: border-box;
+}
+
   /* ==========================================
    🚡 夜滑資料
    ========================================== */
@@ -4683,6 +4692,24 @@ function closeJiaobeiModal(event) {
     <span class="close-btn" onclick="closeModal(event)">&times;</span>
     <img class="modal-content" id="modalImg">
 </div>
+<div id="jiaobeiModal" class="jb-modal-backdrop" onclick="closeJiaobeiModal(event)">
+    <div id="jb-confetti-layer" class="jb-confetti-layer"></div>
+    <div class="jb-modal-card" onclick="event.stopPropagation()">
+        <button type="button" class="jb-close-btn" onclick="closeJiaobeiModal()">✕</button>
+        <div class="jb-modal-scroll">
+            <div class="jb-cast-stage">
+                <div class="jb-sheng-jiao">
+                    <span class="jb-block-anim b1">🌙</span>
+                    <span class="jb-block-anim b2">🌙</span>
+                </div>
+                <div class="jb-fortune-badge">✨ 聖筊！神明指路 ✨</div>
+            </div>
 
+            <h3 class="jb-title">🏆 本日最佳雪場</h3>
+            <p class="jb-subtitle" id="jb-eval-summary">綜合積雪、降雪、風速、天氣、氣溫與纜車開放率評選</p>
+
+            <div id="jb-best-list" class="jb-best-list"></div>
+        </div>
+    </div>
 </body>
 </html>
