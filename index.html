@@ -14,18 +14,25 @@
 /* ==========================================
    🧧 無外框精簡「求籤擲筊」按鈕（圓潤胖筊杯）
    ========================================== */
-.jiaobei-trigger-btn {
-    position: static !important;
-    left: auto !important;
+.jiaobei-footer-wrap {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-end;
+    margin-top: 6px;
+    padding: 0;
+}
+  .jiaobei-trigger-btn {
+    position: relative !important;
+    left: -10px !important;
+    bottom: -6px !important;
     right: auto !important;
     top: auto !important;
-    bottom: auto !important;
-    align-self: flex-start;
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
-    padding: 2px 4px;
-    margin: 12px 0 0 0;
+    padding: 0 4px 2px 4px;
+    margin: 0;
     width: fit-content !important;
     min-width: 0 !important;
     cursor: pointer;
@@ -37,9 +44,7 @@
 }
 
 .jiaobei-trigger-btn:hover {
-    transform: translateY(-2px) scale(1.05);
-    background: transparent !important;
-    box-shadow: none !important;
+    transform: translate(-10px, -8px) scale(1.05);
 }
 
 .jiaobei-trigger-btn:active {
@@ -1605,6 +1610,7 @@
                     <div class="spot-name">燒額山</div>
                     <div class="spot-zone">(第一區)</div>
                 </div>
+            
                 <div class="spot-metrics">
                     <div class="metric-row"><span class="metric-label">氣溫</span><span class="metric-val"><span id="w-yakebitai-icon" class="weather-icon">--</span> <span id="w-yakebitai-temp">--°C</span></span></div>
                     <div class="metric-row"><span class="metric-label">風速</span><span class="metric-val"><span id="w-yakebitai-wind">-- m/s</span></span></div>
@@ -1658,11 +1664,7 @@
                     Weathernews 志賀高原エリア ↗
                 </a>
             </div>
-        </div>
-    </div>
-</div>
-
-    <!-- 🧧 固定在雪場天氣分頁最尾端（隨頁面捲動，不浮動跟隨） -->
+          <!-- ✅ 放在 #weather 內部最尾端：只在雪場天氣分頁顯示，且隨頁面捲動停在最底 -->
     <div class="jiaobei-footer-wrap">
         <button type="button" class="jiaobei-trigger-btn" onclick="castJiaobei()" title="擲筊問神明：今日哪座雪場最佳？">
             <div class="jiaobei-pair">
@@ -1695,8 +1697,11 @@
                           fill="none" stroke="#991b1b" stroke-width="2" stroke-dasharray="3.5,2.5" stroke-linecap="round"/>
                 </svg>
             </div>
-            <span class="jiaobei-label">求籤擲筊</span>
+            <span class="jiaobei-label">擲筊求籤</span>
         </button>
+    </div>
+</div>
+        </div>
     </div>
 </div>
 <!-- 2. 🗺️ 雪道地圖分頁 -->
@@ -4644,8 +4649,8 @@ function castJiaobei() {
 
     if (summaryEl) {
         summaryEl.innerText = isTie
-            ? `✨ 經綜合比對，共有 ${winners.length} 座雪場條件並列最優！`
-            : '✨ 根據積雪、降雪、風速、天氣、氣溫與纜車開放率選出最佳解';
+            ? `經綜合比對，共有 ${winners.length} 座雪場條件並列最優！`
+            : '根據積雪、降雪、風速、天氣、氣溫與纜車開放率選出最佳解';
     }
 
     // 渲染最佳雪場卡片與底部雪道頁籤內連結
@@ -4659,7 +4664,7 @@ function castJiaobei() {
                 ${w.reasons.map(r => `<span class="jb-reason-tag">${r}</span>`).join('')}
             </div>
             <button type="button" class="jb-trail-link-btn" onclick="jumpFromJiaobeiToTrail('${w.targetArea}')">
-                🗺️ 前往「${w.zoneLabel}」雪道地圖頁籤 ➔
+                🗺️ 看看「${w.zoneLabel}」雪道地圖 ➔
             </button>
         </div>
     `).join('');
@@ -4698,14 +4703,10 @@ function closeJiaobeiModal(event) {
         <button type="button" class="jb-close-btn" onclick="closeJiaobeiModal()">✕</button>
         <div class="jb-modal-scroll">
             <div class="jb-cast-stage">
-                <div class="jb-sheng-jiao">
-                    <span class="jb-block-anim b1">🌙</span>
-                    <span class="jb-block-anim b2">🌙</span>
-                </div>
                 <div class="jb-fortune-badge">✨ 聖筊！神明指路 ✨</div>
             </div>
 
-            <h3 class="jb-title">🏆 本日最佳雪場</h3>
+            <h3 class="jb-title">🏆 本日最佳雪場 🏆</h3>
             <p class="jb-subtitle" id="jb-eval-summary">綜合積雪、降雪、風速、天氣、氣溫與纜車開放率評選</p>
 
             <div id="jb-best-list" class="jb-best-list"></div>
