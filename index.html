@@ -8,6 +8,295 @@
     <title>2027 志賀高原滑雪攻略手冊</title>
     <link rel="icon" href="https://github.com/jjsblue/shiga-images/blob/main/favicon.png?raw=true">
 <style>
+  /* ==========================================
+   🧧 中式擲筊按鈕與聖筊彩蛋彈窗樣式
+   ========================================== */
+/* ==========================================
+   🧧 無外框精簡「求籤擲筊」按鈕（圓潤胖筊杯）
+   ========================================== */
+.jiaobei-trigger-btn {
+    position: static !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    align-self: flex-start;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 2px 4px;
+    margin: 12px 0 0 0;
+    width: fit-content !important;
+    min-width: 0 !important;
+    cursor: pointer;
+    display: inline-flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.jiaobei-trigger-btn:hover {
+    transform: translateY(-2px) scale(1.05);
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.jiaobei-trigger-btn:active {
+    transform: scale(0.95);
+}
+
+.jiaobei-pair {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    height: 34px;
+}
+
+.moon-block {
+    display: inline-block;
+    width: 28px;
+    height: 34px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 2px 3px rgba(127, 29, 29, 0.22));
+    transition: transform 0.25s ease;
+}
+
+.left-block  { transform: rotate(-10deg); }
+.right-block { transform: rotate(10deg); }
+
+.jiaobei-trigger-btn:hover .left-block  { transform: rotate(-16deg) translateY(-1px); }
+.jiaobei-trigger-btn:hover .right-block { transform: rotate(16deg) translateY(-1px); }
+
+.jiaobei-label {
+    font-size: 0.68em;
+    font-weight: 800;
+    color: #be123c;
+    line-height: 1.15;
+    margin-top: 2px;
+    white-space: nowrap;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* 彈窗遮罩 */
+.jb-modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(4px);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow: hidden;
+}
+
+.jb-modal-backdrop.show {
+    display: flex;
+}
+
+/* 背後彩蛋噴發層 (z-index 低於卡片，從卡片背後爆出) */
+.jb-confetti-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.jb-confetti-piece {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    font-size: 20px;
+    user-select: none;
+    animation: confettiBurst var(--dur, 1.8s) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes confettiBurst {
+    0% {
+        transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+        opacity: 1;
+    }
+    65% {
+        opacity: 1;
+    }
+    100% {
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.15) rotate(var(--rot));
+        opacity: 0;
+    }
+}
+
+/* 彈窗卡片本體 (z-index 高於彩蛋層) */
+.jb-modal-card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 420px;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: linear-gradient(180deg, #fffbeb 0%, #ffffff 28%);
+    border: 3px solid #f59e0b;
+    border-radius: 20px;
+    padding: 22px 20px 20px 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.38), 0 0 0 4px rgba(225, 29, 72, 0.25);
+    text-align: center;
+    animation: modalPopIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes modalPopIn {
+    0%   { opacity: 0; transform: scale(0.72) translateY(20px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.jb-close-btn {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    background: #fee2e2;
+    color: #be123c;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.jb-close-btn:hover { background: #fecdd3; }
+
+/* 聖筊跳動與紅金徽章 */
+.jb-cast-stage {
+    margin-bottom: 10px;
+}
+.jb-sheng-jiao {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    font-size: 28px;
+    margin-bottom: 6px;
+}
+.jb-block-anim.b1 { display: inline-block; animation: jiaoTossLeft 0.55s ease-out forwards; }
+.jb-block-anim.b2 { display: inline-block; animation: jiaoTossRight 0.55s ease-out forwards; }
+
+@keyframes jiaoTossLeft {
+    0%   { transform: translateY(-25px) rotate(-180deg); }
+    60%  { transform: translateY(4px) rotate(15deg); }
+    100% { transform: translateY(0) rotate(-15deg); }
+}
+@keyframes jiaoTossRight {
+    0%   { transform: translateY(-25px) rotate(180deg); }
+    60%  { transform: translateY(4px) rotate(-15deg); }
+    100% { transform: translateY(0) rotate(165deg); } /* 一正一反聖筊 */
+}
+
+.jb-fortune-badge {
+    display: inline-block;
+    background: linear-gradient(90deg, #dc2626, #b91c1c);
+    color: #fef08a;
+    font-size: 0.82em;
+    font-weight: 800;
+    padding: 4px 14px;
+    border-radius: 999px;
+    letter-spacing: 1px;
+    box-shadow: 0 3px 8px rgba(185, 28, 28, 0.3);
+}
+
+.jb-title {
+    margin: 6px 0 4px 0;
+    font-size: 1.45em;
+    font-weight: 900;
+    color: #1e293b;
+}
+
+.jb-subtitle {
+    margin: 0 0 14px 0;
+    font-size: 0.8em;
+    color: #64748b;
+}
+
+/* 最佳雪場卡片列表 */
+.jb-best-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+
+.jb-resort-card {
+    background: #ffffff;
+    border: 2px solid #fde68a;
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 4px 10px rgba(245, 158, 11, 0.1);
+}
+
+.jb-resort-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.jb-resort-name {
+    font-size: 1.2em;
+    font-weight: 900;
+    color: #b91c1c;
+}
+
+.jb-resort-zone {
+    font-size: 0.8em;
+    font-weight: 700;
+    color: #92400e;
+    background: #fef3c7;
+    padding: 2px 8px;
+    border-radius: 6px;
+}
+
+.jb-reasons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.jb-reason-tag {
+    font-size: 0.8em;
+    font-weight: 700;
+    color: #0f172a;
+    background: #f1f5f9;
+    border-left: 3px solid #0284c7;
+    padding: 4px 8px;
+    border-radius: 4px;
+    line-height: 1.35;
+}
+
+.jb-trail-link-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+    color: #ffffff;
+    font-size: 0.9em;
+    font-weight: 800;
+    padding: 9px 12px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.15s;
+}
+.jb-trail-link-btn:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+}
+  /* ==========================================
+   🚡 夜滑資料
+   ========================================== */
   .night-ski-item {
     margin-bottom: 6px;
 }
@@ -1256,34 +1545,36 @@
  
 <!-- 1. 🌤️ 雪場天氣分頁 -->
 <div id="weather" class="tab-content">
-    <div class="info-card" style="max-width: 850px; margin: 0 auto;">
+    <div class="info-card" style="position: relative; max-width: 850px; margin: 0 auto;">
         <div style="text-align: center; margin-bottom: 12px;">
             <h2 style="margin: 0; color: #1e293b; font-size: 1.6em;">❄️ 志賀高原雪場天氣</h2>
         </div>
 
-        <!-- 🔮 互動式雪況水晶球裝置 -->
-        <div class="snow-globe-widget" onclick="shakeSnowGlobe()" title="點擊搖晃雪球！">
-            <div class="globe-sphere">
-                <div class="globe-glare"></div>
-                <div class="globe-snowflakes" id="globe-snowflakes"></div>
-                <div class="globe-snowflakes burst-layer" id="globe-burst-snowflakes"></div>
+        <!-- 🔮 互動式雪況水晶球裝置（保留原本的連動與搖晃互動） -->
+        <div class="snow-globe-wrapper" style="max-width: 340px; margin: 0 auto 18px auto;">
+            <div class="snow-globe-widget" onclick="shakeSnowGlobe()" title="點擊搖晃雪球！">
+                <div class="globe-sphere">
+                    <div class="globe-glare"></div>
+                    <div class="globe-snowflakes" id="globe-snowflakes"></div>
+                    <div class="globe-snowflakes burst-layer" id="globe-burst-snowflakes"></div>
 
-                <svg class="globe-tree" viewBox="0 0 80 90" aria-hidden="true">
-                    <rect x="36" y="66" width="8" height="16" rx="2" fill="#5c4033" />
-                    <path d="M40 14 C36 28, 22 36, 16 32 C18 44, 28 48, 34 46 C26 56, 14 60, 10 56 C14 68, 28 70, 40 68 C52 70, 66 68, 70 56 C66 60, 54 56, 46 46 C52 48, 62 44, 64 32 C58 36, 44 28, 40 14 Z" 
-                          fill="#2e7d65" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
-                </svg>
-
-                <div class="globe-snow-pile" id="globe-snow-pile" style="height: 22%;">
-                    <svg class="snow-wave-svg" viewBox="0 0 200 24" preserveAspectRatio="none">
-                        <path d="M0,12 Q12.5,2 25,12 T50,12 T75,12 T100,12 T125,12 T150,12 T175,12 T200,12 L200,24 L0,24 Z" fill="#ffffff"/>
+                    <svg class="globe-tree" viewBox="0 0 80 90" aria-hidden="true">
+                        <rect x="36" y="66" width="8" height="16" rx="2" fill="#5c4033" />
+                        <path d="M40 14 C36 28, 22 36, 16 32 C18 44, 28 48, 34 46 C26 56, 14 60, 10 56 C14 68, 28 70, 40 68 C52 70, 66 68, 70 56 C66 60, 54 56, 46 46 C52 48, 62 44, 64 32 C58 36, 44 28, 40 14 Z" 
+                              fill="#2e7d65" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
                     </svg>
-                    <div class="snow-pile-body"></div>
-                </div>
-            </div>
 
-            <div class="globe-base">
-                <span class="base-plaque" id="globe-max-snow">最高積雪 -- cm</span>
+                    <div class="globe-snow-pile" id="globe-snow-pile" style="height: 22%;">
+                        <svg class="snow-wave-svg" viewBox="0 0 200 24" preserveAspectRatio="none">
+                            <path d="M0,12 Q12.5,2 25,12 T50,12 T75,12 T100,12 T125,12 T150,12 T175,12 T200,12 L200,24 L0,24 Z" fill="#ffffff"/>
+                        </svg>
+                        <div class="snow-pile-body"></div>
+                    </div>
+                </div>
+
+                <div class="globe-base">
+                    <span class="base-plaque" id="globe-max-snow">最高積雪 -- cm</span>
+                </div>
             </div>
         </div>
 
@@ -1352,7 +1643,7 @@
                 </div>
             </div>
 
-            <div style="grid-column: 1 / -1; text-align: center; margin-top: 8px; font-size: 0.85em; color: #64748b;">
+            <div style="grid-column: 1 / -1; text-align: center; margin-top: 8px; padding-bottom: 12px; font-size: 0.85em; color: #64748b;">
                 天氣資料來源：
                 <a href="https://weathernews.jp/ski/area/shigak/" target="_blank" rel="noopener noreferrer" style="color: #0284c7; text-decoration: none; font-weight: bold;">
                     Weathernews 志賀高原エリア ↗
@@ -1362,6 +1653,43 @@
     </div>
 </div>
 
+    <!-- 🧧 固定在雪場天氣分頁最尾端（隨頁面捲動，不浮動跟隨） -->
+    <div class="jiaobei-footer-wrap">
+        <button type="button" class="jiaobei-trigger-btn" onclick="castJiaobei()" title="擲筊問神明：今日哪座雪場最佳？">
+            <div class="jiaobei-pair">
+                <svg class="moon-block left-block" viewBox="0 0 48 64" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="woodConvex" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#ef4444"/>
+                            <stop offset="55%" stop-color="#b91c1c"/>
+                            <stop offset="100%" stop-color="#7f1d1d"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M36,6 C15,8 5,20 5,32 C5,44 15,56 36,58 C27,46 27,18 36,6 Z"
+                          fill="url(#woodConvex)" stroke="#7f1d1d" stroke-width="2.4"
+                          stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M26,14 C16,20 14,32 20,48"
+                          fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.6" stroke-linecap="round"/>
+                </svg>
+                <svg class="moon-block right-block" viewBox="0 0 48 64" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="woodFlat" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#fca5a5"/>
+                            <stop offset="60%" stop-color="#f87171"/>
+                            <stop offset="100%" stop-color="#dc2626"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M12,6 C33,8 43,20 43,32 C43,44 33,56 12,58 C21,46 21,18 12,6 Z"
+                          fill="url(#woodFlat)" stroke="#b91c1c" stroke-width="2.4"
+                          stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M19,15 C27,22 28,36 22,48"
+                          fill="none" stroke="#991b1b" stroke-width="2" stroke-dasharray="3.5,2.5" stroke-linecap="round"/>
+                </svg>
+            </div>
+            <span class="jiaobei-label">求籤擲筊</span>
+        </button>
+    </div>
+</div>
 <!-- 2. 🗺️ 雪道地圖分頁 -->
 <div id="trailmap" class="tab-content">
     <div class="shiga-official-map-box">
@@ -1789,15 +2117,8 @@
 
         <div style="background:#fef9e7; padding:15px; border-radius:8px; border-left: 5px solid #f1c40f; text-align: left; line-height: 1.6;">
             完全免費、免出示雪票，在時刻表<span style="border: 1.5px solid #1e5696; padding: 1px 6px; border-radius: 4px; color: #1e5696; font-weight: bold;">藍色框區塊</span> 的接駁巴士對所有遊客免費開放。<br><br>
-            ⚠️ <strong>注意：</strong> 雪場旅館來回橫手山/熊之湯 (第四區) 都必須搭接駁巴士在「山の駅」轉車，請務必留意轉乘時間以免回不了飯店！
-        </div>
-
-        <div style="margin-top: 15px; text-align: left; background: #f4f7f6; padding: 15px; border-radius: 8px; border-left: 5px solid #f06d06;">
-            <p style="margin: 0 0 10px 0; color: #333; font-size: 0.95em; line-height: 1.6;">
-                💡 <strong>搭乘小撇步：</strong><br>
-                時刻表中的 <span style="border: 1.5px solid #1e5696; padding: 1px 6px; border-radius: 4px; color: #1e5696; font-weight: bold;">藍色框區塊</span> 為免費接駁時間。<br>
-                若是從山下「湯田中站」往返，或是搭乘「藍色框以外」區間，一定要記得抽取整理券並支付車資（例如：湯田中 ➔ 奧志賀高原 單程 ¥1,100）。
-            </p>
+          若是從山下「湯田中站」往返，或是搭乘<span style="border: 1.5px solid #1e5696; padding: 1px 6px; border-radius: 4px; color: #1e5696; font-weight: bold;">藍色框</span> 以外區間，一定要記得抽取整理券並支付車資（例如：湯田中 ➔ 奧志賀高原 單程 ¥1,100）。<br><br>
+          ⚠️ <strong>注意：</strong> 雪場旅館來回橫手山/熊之湯 (第四區) 都必須搭接駁巴士在「山の駅」轉車，請務必留意轉乘時間以免回不了飯店！
         </div>
 
         <div class="airport-search-box" style="margin-top: 16px; border-color: #fcd34d; box-sizing: border-box; overflow: hidden;">
@@ -2769,6 +3090,8 @@ document.addEventListener("DOMContentLoaded", function() {
                 if (nightEl) nightEl.innerText = "無";
                 return;
             }
+
+            latestLiftStatusCache = data.lift_status || null;
 
             if (nightEl) {
     nightEl.innerHTML = formatNightSkiHtml(data.night_ski);
@@ -4123,6 +4446,235 @@ function shakeSnowGlobe() {
         burstLayer.innerHTML = '';
         burstLayer.classList.remove('fading-out');
     }, 1850);
+}
+  // ==========================================
+// 🧧 中式擲筊評選「本日最佳雪場」與背後彩蛋邏輯
+// ==========================================
+
+// 儲存最新讀取到的纜車狀態，供計算各區纜車開放比例使用
+let latestLiftStatusCache = null;
+
+// 【小提醒】在你原本 fetch('ski_weather.json') 成功取得 data 的地方，請順手加上這一行：
+// latestLiftStatusCache = data.lift_status || null;
+
+// 1. 從畫面元素解析四大雪場即時數據 + 纜車開放比例
+function evaluateBestResorts() {
+    const spots = [
+        { key: 'yakebitai',  name: '燒額山', zoneLabel: '第一區 / 北區',   zoneKey: '第一區', targetArea: 'area1' },
+        { key: 'ichinose',   name: '一之瀨', zoneLabel: '第二區 / 中央區', zoneKey: '第二區', targetArea: 'area2' },
+        { key: 'hasuike',    name: '蓮池',   zoneLabel: '第三區 / 門戶區', zoneKey: '第三區', targetArea: 'area3' },
+        { key: 'yokoteyama', name: '橫手山', zoneLabel: '第四區 / 南區',   zoneKey: '第四區', targetArea: 'area4' }
+    ];
+
+    const records = spots.map(spot => {
+        const iconText = (document.getElementById(`w-icon-${spot.key}`)?.innerText || '').trim();
+        const tempText = (document.getElementById(`w-temp-${spot.key}`)?.innerText || '').trim();
+        const windText = (document.getElementById(`w-wind-${spot.key}`)?.innerText || '').trim();
+        const snowText = (document.getElementById(`w-snow-${spot.key}`)?.innerText || '').trim();
+        const fallText = (document.getElementById(`w-snowfall-${spot.key}`)?.innerText || '').trim();
+
+        // 解析數值（若為 "--" 則回傳 null）
+        const parseNum = (str) => {
+            const m = str.match(/[\-+]?\d+(?:\.\d+)?/);
+            return m ? parseFloat(m[0]) : null;
+        };
+
+        const temp = parseNum(tempText);       // 氣溫 (°C)
+        const wind = parseNum(windText);       // 風速 (m/s)
+        const snow = parseNum(snowText);       // 積雪 (cm)
+        const snowfall = parseNum(fallText);   // 降雪 (cm)
+
+        // 計算該區纜車開放比例
+        let liftRatio = null;
+        let liftText = '暫無運行數據';
+        if (latestLiftStatusCache && Array.isArray(latestLiftStatusCache[spot.zoneKey])) {
+            const lifts = latestLiftStatusCache[spot.zoneKey];
+            if (lifts.length > 0) {
+                const openCount = lifts.filter(l => l.status === '運行中').length;
+                liftRatio = openCount / lifts.length;
+                liftText = `${openCount}/${lifts.length} 條運行 (${Math.round(liftRatio * 100)}%)`;
+            }
+        }
+
+        // 綜合評分引擎（越高越適合滑雪）
+        let score = 0;
+        let hasValidData = false;
+
+        if (snow !== null) {
+            hasValidData = true;
+            score += Math.min(snow, 300) * 0.25; // 積雪越厚加分（上限 75 分）
+        }
+        if (snowfall !== null) {
+            hasValidData = true;
+            score += snowfall * 4;               // 有新降粉雪大幅加分
+        }
+        if (wind !== null) {
+            hasValidData = true;
+            score += Math.max(0, 15 - wind) * 2.5; // 風速越低越舒適（>15m/s 易停駛）
+        }
+        if (temp !== null) {
+            hasValidData = true;
+            // 滑雪黃金氣溫約 -8°C ~ -2°C（過暖雪濕、過冷易凍傷）
+            const distFromIdeal = Math.abs(temp - (-5));
+            score += Math.max(0, 20 - distFromIdeal * 1.5);
+        }
+        if (iconText && iconText !== '--') {
+            hasValidData = true;
+            if (iconText.includes('☀') || iconText.includes('⛅')) score += 18;      // 晴朗視野佳
+            else if (iconText.includes('❄')) score += 16;                           // 飄粉雪氣氛佳
+            else if (iconText.includes('☁')) score += 10;                           // 陰天尚可
+            else if (iconText.includes('🌧')) score -= 25;                          // 下雨扣分
+        }
+        if (liftRatio !== null) {
+            hasValidData = true;
+            score += liftRatio * 40; // 纜車開放比例權重最高
+        }
+
+        return {
+            ...spot,
+            iconText, tempText, windText, snowText, fallText,
+            temp, wind, snow, snowfall, liftRatio, liftText,
+            score: Math.round(score * 10) / 10,
+            hasValidData
+        };
+    });
+
+    // 找出最高分
+    const maxScore = Math.max(...records.map(r => r.score));
+    // 允許浮點數微小誤差 (0.05) 視為同分並列
+    const winners = records.filter(r => Math.abs(r.score - maxScore) <= 0.05);
+
+    // 產生每個入選雪場的「最優解原因」
+    const maxSnow = Math.max(...records.map(r => r.snow ?? -1));
+    const maxFall = Math.max(...records.map(r => r.snowfall ?? -1));
+    const minWind = Math.min(...records.map(r => r.wind ?? 999));
+    const maxLift = Math.max(...records.map(r => r.liftRatio ?? -1));
+
+    winners.forEach(w => {
+        const reasons = [];
+
+        if (!w.hasValidData) {
+            reasons.push('📊 目前四區氣象與纜車皆為待機狀態（數據相同，並列推薦）');
+            reasons.push('🏔️ 可先點擊下方按鈕預覽該區雪道圖與路線配置');
+        } else {
+            if (w.snow !== null && w.snow === maxSnow && maxSnow > 0) {
+                reasons.push(`❄️ 積雪最深厚（${w.snowText}）`);
+            } else if (w.snow !== null) {
+                reasons.push(`❄️ 積雪穩定（${w.snowText}）`);
+            }
+
+            if (w.snowfall !== null && w.snowfall === maxFall && maxFall > 0) {
+                reasons.push(`🌨️ 新降粉雪最多（+${w.fallText}）`);
+            }
+
+            if (w.wind !== null && w.wind === minWind) {
+                reasons.push(`🍃 風速最平穩（${w.windText}）`);
+            }
+
+            if (w.iconText && w.iconText !== '--') {
+                reasons.push(`${w.iconText} 天氣與氣溫適宜（${w.tempText}）`);
+            }
+
+            if (w.liftRatio !== null && w.liftRatio === maxLift && maxLift > 0) {
+                reasons.push(`🚡 纜車開放率最高（${w.liftText}）`);
+            }
+
+            if (reasons.length === 0) {
+                reasons.push('⚖️ 各項雪況與天氣指標綜合表現最均衡');
+            }
+        }
+        w.reasons = reasons;
+    });
+
+    return {
+        winners,
+        isTie: winners.length > 1
+    };
+}
+
+// 2. 噴發視窗背後的彩蛋（金粉、雪花、聖筊紅彩帶）
+function triggerBehindConfetti() {
+    const layer = document.getElementById('jb-confetti-layer');
+    if (!layer) return;
+    layer.innerHTML = '';
+
+    const symbols = ['❄️', '✨', '🎊', '🧧', '🎿', '⭐', '🌸'];
+    const count = 46;
+
+    for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'jb-confetti-piece';
+        el.innerText = symbols[i % symbols.length];
+
+        // 360 度放射狀噴發角度與距離
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.3;
+        const distance = 140 + Math.random() * 240;
+        const tx = Math.cos(angle) * distance;
+        const ty = Math.sin(angle) * distance - 30; // 稍微往上拋物線噴出
+        const rot = (Math.random() - 0.5) * 720;
+        const dur = (1.1 + Math.random() * 0.8).toFixed(2);
+
+        el.style.setProperty('--tx', `${tx.toFixed(0)}px`);
+        el.style.setProperty('--ty', `${ty.toFixed(0)}px`);
+        el.style.setProperty('--rot', `${rot.toFixed(0)}deg`);
+        el.style.setProperty('--dur', `${dur}s`);
+        el.style.fontSize = `${(16 + Math.random() * 14).toFixed(0)}px`;
+
+        layer.appendChild(el);
+    }
+}
+
+// 3. 點擊「求籤擲筊」主函式
+function castJiaobei() {
+    const modal = document.getElementById('jiaobeiModal');
+    const listContainer = document.getElementById('jb-best-list');
+    const summaryEl = document.getElementById('jb-eval-summary');
+    if (!modal || !listContainer) return;
+
+    const { winners, isTie } = evaluateBestResorts();
+
+    if (summaryEl) {
+        summaryEl.innerText = isTie
+            ? `✨ 經綜合比對，共有 ${winners.length} 座雪場條件並列最優！`
+            : '✨ 根據積雪、降雪、風速、天氣、氣溫與纜車開放率選出最佳解';
+    }
+
+    // 渲染最佳雪場卡片與底部雪道頁籤內連結
+    listContainer.innerHTML = winners.map(w => `
+        <div class="jb-resort-card">
+            <div class="jb-resort-header">
+                <span class="jb-resort-name">${w.name}</span>
+                <span class="jb-resort-zone">${w.zoneLabel}</span>
+            </div>
+            <div class="jb-reasons">
+                ${w.reasons.map(r => `<span class="jb-reason-tag">${r}</span>`).join('')}
+            </div>
+            <button type="button" class="jb-trail-link-btn" onclick="jumpFromJiaobeiToTrail('${w.targetArea}')">
+                🗺️ 前往「${w.zoneLabel}」雪道地圖頁籤 ➔
+            </button>
+        </div>
+    `).join('');
+
+    // 顯示視窗並從視窗背後噴出彩蛋
+    modal.classList.add('show');
+    triggerBehindConfetti();
+}
+
+// 4. 點擊視窗內的雪道頁籤連結：關閉彈窗並直接跳轉該區雪道圖
+function jumpFromJiaobeiToTrail(targetArea) {
+    closeJiaobeiModal();
+    if (typeof goToTrailMap === 'function') {
+        goToTrailMap(targetArea);
+    }
+}
+
+// 5. 關閉擲筊彈窗
+function closeJiaobeiModal(event) {
+    const modal = document.getElementById('jiaobeiModal');
+    if (!modal) return;
+    if (!event || event.target === modal || event.target.classList.contains('jb-close-btn')) {
+        modal.classList.remove('show');
+    }
 }
 </script>
 
