@@ -8,18 +8,18 @@
     <title>2027 志賀高原滑雪攻略手冊</title>
     <link rel="icon" href="https://github.com/jjsblue/shiga-images/blob/main/favicon.png?raw=true">
 <style>
-  .-ski-item {
+  .night-ski-item {
     margin-bottom: 6px;
 }
-.-ski-item:last-child {
+.night-ski-item:last-child {
     margin-bottom: 0;
 }
-.-ski-name {
+.night-ski-name {
     font-weight: 800;
     color: #ffffff;
     font-size: 0.96em;
 }
-.-ski-meta {
+.night-ski-meta {
     font-size: 0.8em;
     color: #e0f2fe;
     font-weight: 500;
@@ -602,9 +602,9 @@
     .banner-time .year { font-size: 0.95em; color: #bae6fd; font-weight: bold; }
     .banner-time .datetime { font-size: 1.45em; font-weight: 800; color: #ffffff; text-shadow: 0 1px 2px rgba(0,0,0,0.15); }
     .banner-divider { width: 1.5px; height: 42px; background-color: rgba(255, 255, 255, 0.35); }
-    .banner--ski { flex: 1.2; text-align: center; }
-    .-title { font-size: 0.95em; font-weight: bold; color: #e0f2fe; margin-bottom: 4px; }
-    .-list { font-size: 0.92em; color: #ffffff; font-weight: 700; line-height: 1.4; }
+    .banner-night-ski { flex: 1.2; text-align: center; }
+    .night-title { font-size: 0.95em; font-weight: bold; color: #e0f2fe; margin-bottom: 4px; }
+    .night-list { font-size: 0.92em; color: #ffffff; font-weight: 700; line-height: 1.4; }
 
     .weather-cards-grid {
         display: grid;
@@ -1293,9 +1293,9 @@
                 <span class="datetime" id="weather-update-time">載入時間中...</span>
             </div>
             <div class="banner-divider"></div>
-            <div class="banner--ski">
-                <div class="-title">🌙 本日夜滑開放</div>
-                <div class="-list" id="-ski-list">載入中...</div>
+            <div class="banner-night-ski">
+                <div class="night-title">🌙 本日夜滑開放</div>
+                <div class="night-list" id="night-ski-list">載入中...</div>
             </div>
         </div>
 
@@ -2763,15 +2763,15 @@ document.addEventListener("DOMContentLoaded", function() {
     fetch('ski_weather.json?t=' + new Date().getTime())
         .then(res => res.ok ? res.json() : null)
         .then(data => {
-            const El = document.getElementById('-ski-list');
+            const nightEl = document.getElementById('night-ski-list');
 
             if (!data) {
-                if (El) El.innerText = "無";
+                if (nightEl) nightEl.innerText = "無";
                 return;
             }
 
-            if (El) {
-    El.innerHTML = formatSkiHtml(data._ski);
+            if (nightEl) {
+    nightEl.innerHTML = formatNightSkiHtml(data.night_ski);
 }
 
             cachedLiftStatus = data.lift_status || null;
@@ -2805,8 +2805,8 @@ document.addEventListener("DOMContentLoaded", function() {
         })
         .catch(err => {
             console.warn("讀取資料失敗:", err);
-            const El = document.getElementById('-ski-list');
-            if (El) El.innerText = "無";
+            const nightEl = document.getElementById('night-ski-list');
+            if (nightEl) nightEl.innerText = "無";
             updateSnowGlobeFromPage();
         });
 });
@@ -2850,30 +2850,30 @@ const NIGHT_SKI_INFO = [
     }
 ];
 
-function formatSkiHtml(List) {
-    if (!Array.isArray(List) || List.length === 0) {
+function formatNightSkiHtml(nightList) {
+    if (!Array.isArray(nightList) || nightList.length === 0) {
         return "無";
     }
 
-    return List.map(rawItem => {
+    return nightList.map(rawItem => {
         const text = String(rawItem || "").trim();
         const lower = text.toLowerCase();
-        const matched = _SKI_INFO.find(info =>
+        const matched = NIGHT_SKI_INFO.find(info =>
             info.keywords.some(kw => lower.includes(kw.toLowerCase()))
         );
 
         if (matched) {
             return `
-                <div class="-ski-item">
-                    <div class="-ski-name">${text}</div>
-                    <div class="-ski-meta">🕒 ${matched.time}｜💴 ${matched.price}</div>
+                <div class="night-ski-item">
+                    <div class="night-ski-name">${text}</div>
+                    <div class="night-ski-meta">🕒 ${matched.time}｜💴 ${matched.price}</div>
                 </div>
             `;
         }
 
         return `
-            <div class="-ski-item">
-                <div class="-ski-name">${text}</div>
+            <div class="night-ski-item">
+                <div class="night-ski-name">${text}</div>
             </div>
         `;
     }).join('');
