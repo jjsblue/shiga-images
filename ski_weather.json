@@ -1,33 +1,33 @@
 {
-  "last_checked": "2026-12-18 11:03 JST",
+  "last_checked": "2026-12-18 12:03 JST",
   "night_ski": [
     "無"
   ],
   "yakebitai": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
-    "temp": "-1°C",
+    "temp": "0°C",
     "wind": "→ 2 m/s",
     "snow": "30 cm",
     "snowfall": "0 cm"
   },
   "ichinose": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
-    "temp": "-1°C",
+    "temp": "0°C",
     "wind": "→ 4 m/s",
     "snow": "15 cm",
     "snowfall": "0 cm"
   },
   "hasuike": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
-    "temp": "1°C",
-    "wind": "↘ 3 m/s",
+    "temp": "2°C",
+    "wind": "↘ 4 m/s",
     "snow": "-- cm",
     "snowfall": "0 cm"
   },
   "yokoteyama": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
-    "temp": "0°C",
-    "wind": "→ 5 m/s",
+    "temp": "1°C",
+    "wind": "↘ 5 m/s",
     "snow": "15 cm",
     "snowfall": "0 cm"
   },
@@ -148,7 +148,7 @@
       {
         "resort": "一之瀨家庭",
         "lift": "一の瀬第2ペアA線",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "一之瀨家庭",
