@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-18 15:03 JST",
+  "last_checked": "2026-12-18 16:03 JST",
   "night_ski": [
     "無"
   ],
@@ -25,8 +25,8 @@
     "snowfall": "0 cm"
   },
   "yokoteyama": {
-    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
-    "temp": "1°C",
+    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
+    "temp": "0°C",
     "wind": "↘ 5 m/s",
     "snow": "15 cm",
     "snowfall": "0 cm"
