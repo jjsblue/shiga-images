@@ -1,33 +1,33 @@
 {
-  "last_checked": "2026-12-18 16:03 JST",
+  "last_checked": "2026-12-18 17:03 JST",
   "night_ski": [
     "無"
   ],
   "yakebitai": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
-    "temp": "0°C",
+    "temp": "-1°C",
     "wind": "↘ 2 m/s",
     "snow": "30 cm",
-    "snowfall": "0 cm"
+    "snowfall": "0.1 cm"
   },
   "ichinose": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
-    "temp": "0°C",
+    "temp": "-1°C",
     "wind": "↘ 4 m/s",
     "snow": "15 cm",
-    "snowfall": "0 cm"
+    "snowfall": "0.1 cm"
   },
   "hasuike": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
-    "temp": "2°C",
-    "wind": "↘ 4 m/s",
+    "temp": "-1°C",
+    "wind": "↘ 3 m/s",
     "snow": "-- cm",
     "snowfall": "0 cm"
   },
   "yokoteyama": {
-    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
-    "temp": "0°C",
-    "wind": "↘ 5 m/s",
+    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
+    "temp": "-3°C",
+    "wind": "↘ 4 m/s",
     "snow": "15 cm",
     "snowfall": "0 cm"
   },
@@ -123,7 +123,7 @@
       {
         "resort": "高天原猛獁",
         "lift": "21B 高天ヶ原第2トリプル",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "高天原猛獁",
