@@ -1,33 +1,33 @@
 {
-  "last_checked": "2026-12-19 09:03 JST",
+  "last_checked": "2026-12-19 10:03 JST",
   "night_ski": [
     "無"
   ],
   "yakebitai": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
-    "temp": "-4°C",
-    "wind": "↗ 1 m/s",
+    "temp": "-3°C",
+    "wind": "↗ 2 m/s",
     "snow": "30 cm",
     "snowfall": "0 cm"
   },
   "ichinose": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
-    "temp": "-4°C",
-    "wind": "→ 2 m/s",
+    "temp": "-2°C",
+    "wind": "→ 3 m/s",
     "snow": "20 cm",
     "snowfall": "0 cm"
   },
   "hasuike": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
-    "temp": "-3°C",
-    "wind": "→ 1 m/s",
+    "temp": "0°C",
+    "wind": "→ 2 m/s",
     "snow": "-- cm",
     "snowfall": "0 cm"
   },
   "yokoteyama": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
-    "temp": "-4°C",
-    "wind": "→ 2 m/s",
+    "temp": "-3°C",
+    "wind": "→ 3 m/s",
     "snow": "15 cm",
     "snowfall": "0 cm"
   },
@@ -108,7 +108,7 @@
       {
         "resort": "東館山",
         "lift": "東館山ゴンドラ",
-        "status": "運行休止"
+        "status": "運行中"
       },
       {
         "resort": "寺小屋",
