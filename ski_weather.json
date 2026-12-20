@@ -1,19 +1,19 @@
 {
-  "last_checked": "2026-12-20 17:03 JST",
+  "last_checked": "2026-12-20 18:03 JST",
   "night_ski": [
     "無"
   ],
   "yakebitai": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/400.png",
     "temp": "-8°C",
-    "wind": "↓ 0 m/s",
+    "wind": "↑ 0 m/s",
     "snow": "30 cm",
     "snowfall": "3 cm"
   },
   "ichinose": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/400.png",
-    "temp": "-7°C",
-    "wind": "↘ 0 m/s",
+    "temp": "-8°C",
+    "wind": "↗ 0 m/s",
     "snow": "20 cm",
     "snowfall": "3 cm"
   },
@@ -46,7 +46,7 @@
       {
         "resort": "燒額山",
         "lift": "焼額山第2高速",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "燒額山",
@@ -56,7 +56,7 @@
       {
         "resort": "燒額山",
         "lift": "焼額山第4ロマンス",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "奧志賀高原",
