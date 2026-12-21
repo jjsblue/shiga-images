@@ -1,11 +1,11 @@
 {
-  "last_checked": "2026-12-21 15:03 JST",
+  "last_checked": "2026-12-21 16:03 JST",
   "night_ski": [
     "無"
   ],
   "yakebitai": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
-    "temp": "-5°C",
+    "temp": "-6°C",
     "wind": "↘ 1 m/s",
     "snow": "40 cm",
     "snowfall": "0 cm"
@@ -20,7 +20,7 @@
   "hasuike": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
     "temp": "-4°C",
-    "wind": "↘ 2 m/s",
+    "wind": "↘ 1 m/s",
     "snow": "-- cm",
     "snowfall": "0 cm"
   },
@@ -108,7 +108,7 @@
       {
         "resort": "東館山",
         "lift": "東館山ゴンドラ",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "寺小屋",
