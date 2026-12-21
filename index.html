@@ -4504,132 +4504,91 @@ function evaluateBestResorts() {
         { key: 'yokoteyama', name: '橫手山', zoneLabel: '第四區 / 南區',   zoneKey: '第四區', targetArea: 'area4' }
     ];
 
+    const liftSource = (typeof latestLiftStatusCache !== 'undefined' && latestLiftStatusCache)
+        ? latestLiftStatusCache
+        : ((typeof cachedLiftStatus !== 'undefined' && cachedLiftStatus) ? cachedLiftStatus : null);
+
+    const parseNum = (str) => {
+        const m = (str || '').match(/[\-+]?\d+(?:\.\d+)?/);
+        return m ? parseFloat(m[0]) : null;
+    };
+
     const records = spots.map(spot => {
-        const iconText = (document.getElementById(`w-icon-${spot.key}`)?.innerText || '').trim();
-        const tempText = (document.getElementById(`w-temp-${spot.key}`)?.innerText || '').trim();
-        const windText = (document.getElementById(`w-wind-${spot.key}`)?.innerText || '').trim();
-        const snowText = (document.getElementById(`w-snow-${spot.key}`)?.innerText || '').trim();
-        const fallText = (document.getElementById(`w-snowfall-${spot.key}`)?.innerText || '').trim();
+        const iconText = (document.getElementById(`w-${spot.key}-icon`)?.innerText || document.getElementById(`w-icon-${spot.key}`)?.innerText || '').trim();
+        const tempText = (document.getElementById(`w-${spot.key}-temp`)?.innerText || document.getElementById(`w-temp-${spot.key}`)?.innerText || '').trim();
+        const windText = (document.getElementById(`w-${spot.key}-wind`)?.innerText || document.getElementById(`w-wind-${spot.key}`)?.innerText || '').trim();
+        const snowText = (document.getElementById(`w-${spot.key}-snow`)?.innerText || document.getElementById(`w-snow-${spot.key}`)?.innerText || '').trim();
+        const fallText = (document.getElementById(`w-${spot.key}-snowfall`)?.innerText || document.getElementById(`w-snowfall-${spot.key}`)?.innerText || '').trim();
 
-        // 解析數值（若為 "--" 則回傳 null）
-        const parseNum = (str) => {
-            const m = str.match(/[\-+]?\d+(?:\.\d+)?/);
-            return m ? parseFloat(m[0]) : null;
-        };
+        const temp = parseNum(tempText);
+        const wind = parseNum(windText);
+        const snow = parseNum(snowText);
+        const snowfall = parseNum(fallText);
 
-        const temp = parseNum(tempText);       // 氣溫 (°C)
-        const wind = parseNum(windText);       // 風速 (m/s)
-        const snow = parseNum(snowText);       // 積雪 (cm)
-        const snowfall = parseNum(fallText);   // 降雪 (cm)
-
-        // 計算該區纜車開放比例
-        let liftRatio = null;
+        // 純粹計算「運行中」纜車數量
+        let openLifts = null;
         let liftText = '暫無運行數據';
-        if (latestLiftStatusCache && Array.isArray(latestLiftStatusCache[spot.zoneKey])) {
-            const lifts = latestLiftStatusCache[spot.zoneKey];
-            if (lifts.length > 0) {
-                const openCount = lifts.filter(l => l.status === '運行中').length;
-                liftRatio = openCount / lifts.length;
-                liftText = `${openCount}/${lifts.length} 條運行 (${Math.round(liftRatio * 100)}%)`;
-            }
+        if (liftSource && Array.isArray(liftSource[spot.zoneKey]) && liftSource[spot.zoneKey].length > 0) {
+            const lifts = liftSource[spot.zoneKey];
+            openLifts = lifts.filter(l => (l.status || '').includes('運行中')).length;
+            liftText = `${openLifts} 條運行中`;
         }
 
-        // 綜合評分引擎（越高越適合滑雪）
         let score = 0;
         let hasValidData = false;
-
-        if (snow !== null) {
-            hasValidData = true;
-            score += Math.min(snow, 300) * 0.25; // 積雪越厚加分（上限 75 分）
-        }
-        if (snowfall !== null) {
-            hasValidData = true;
-            score += snowfall * 4;               // 有新降粉雪大幅加分
-        }
-        if (wind !== null) {
-            hasValidData = true;
-            score += Math.max(0, 15 - wind) * 2.5; // 風速越低越舒適（>15m/s 易停駛）
-        }
-        if (temp !== null) {
-            hasValidData = true;
-            // 滑雪黃金氣溫約 -8°C ~ -2°C（過暖雪濕、過冷易凍傷）
-            const distFromIdeal = Math.abs(temp - (-5));
-            score += Math.max(0, 20 - distFromIdeal * 1.5);
-        }
+        if (snow !== null) { hasValidData = true; score += Math.min(snow, 300) * 0.25; }
+        if (snowfall !== null) { hasValidData = true; score += snowfall * 4; }
+        if (wind !== null) { hasValidData = true; score += Math.max(0, 15 - wind) * 2.5; }
+        if (temp !== null) { hasValidData = true; score += Math.max(0, 20 - Math.abs(temp - (-5)) * 1.5); }
         if (iconText && iconText !== '--') {
             hasValidData = true;
-            if (iconText.includes('☀') || iconText.includes('⛅')) score += 18;      // 晴朗視野佳
-            else if (iconText.includes('❄')) score += 16;                           // 飄粉雪氣氛佳
-            else if (iconText.includes('☁')) score += 10;                           // 陰天尚可
-            else if (iconText.includes('🌧')) score -= 25;                          // 下雨扣分
+            if (iconText.includes('☀') || iconText.includes('⛅')) score += 18;
+            else if (iconText.includes('❄')) score += 16;
+            else if (iconText.includes('☁')) score += 10;
+            else if (iconText.includes('🌧')) score -= 25;
         }
-        if (liftRatio !== null) {
+        // 每開放 1 條纜車加 4 分（上限 48 分）
+        if (openLifts !== null) {
             hasValidData = true;
-            score += liftRatio * 40; // 纜車開放比例權重最高
+            score += Math.min(openLifts * 4, 48);
         }
 
         return {
             ...spot,
             iconText, tempText, windText, snowText, fallText,
-            temp, wind, snow, snowfall, liftRatio, liftText,
+            temp, wind, snow, snowfall, openLifts, liftText,
             score: Math.round(score * 10) / 10,
             hasValidData
         };
     });
 
-    // 找出最高分
     const maxScore = Math.max(...records.map(r => r.score));
-    // 允許浮點數微小誤差 (0.05) 視為同分並列
     const winners = records.filter(r => Math.abs(r.score - maxScore) <= 0.05);
 
-    // 產生每個入選雪場的「最優解原因」
     const maxSnow = Math.max(...records.map(r => r.snow ?? -1));
     const maxFall = Math.max(...records.map(r => r.snowfall ?? -1));
     const minWind = Math.min(...records.map(r => r.wind ?? 999));
-    const maxLift = Math.max(...records.map(r => r.liftRatio ?? -1));
+    const maxLift = Math.max(...records.map(r => r.openLifts ?? -1));
 
     winners.forEach(w => {
         const reasons = [];
-
         if (!w.hasValidData) {
-            reasons.push('📊 目前四區氣象與纜車皆為待機狀態（數據相同，並列推薦）');
-            reasons.push('🏔️ 可先點擊下方按鈕預覽該區雪道圖與路線配置');
+            reasons.push('📊 目前四區氣象與纜車皆為待機狀態，條件相同並列推薦');
         } else {
-            if (w.snow !== null && w.snow === maxSnow && maxSnow > 0) {
-                reasons.push(`❄️ 積雪最深厚（${w.snowText}）`);
-            } else if (w.snow !== null) {
-                reasons.push(`❄️ 積雪穩定（${w.snowText}）`);
-            }
-
-            if (w.snowfall !== null && w.snowfall === maxFall && maxFall > 0) {
-                reasons.push(`🌨️ 新降粉雪最多（+${w.fallText}）`);
-            }
-
-            if (w.wind !== null && w.wind === minWind) {
-                reasons.push(`🍃 風速最平穩（${w.windText}）`);
-            }
-
-            if (w.iconText && w.iconText !== '--') {
-                reasons.push(`${w.iconText} 天氣與氣溫適宜（${w.tempText}）`);
-            }
-
-            if (w.liftRatio !== null && w.liftRatio === maxLift && maxLift > 0) {
-                reasons.push(`🚡 纜車開放率最高（${w.liftText}）`);
-            }
-
-            if (reasons.length === 0) {
-                reasons.push('⚖️ 各項雪況與天氣指標綜合表現最均衡');
-            }
+            if (w.snow !== null && w.snow === maxSnow && maxSnow > 0) reasons.push(`❄️ 積雪最深厚（${w.snowText}）`);
+            else if (w.snow !== null) reasons.push(`❄️ 積雪穩定（${w.snowText}）`);
+            if (w.snowfall !== null && w.snowfall === maxFall && maxFall > 0) reasons.push(`🌨️ 降雪量突出（${w.fallText}）`);
+            if (w.wind !== null && w.wind === minWind) reasons.push(`🍃 風速平穩（${w.windText}）`);
+            if (w.iconText && w.iconText !== '--') reasons.push(`${w.iconText} 天氣與氣溫（${w.tempText}）`);
+            if (w.openLifts !== null && w.openLifts === maxLift && maxLift > 0) reasons.push(`🚡 開放纜車最多（${w.liftText}）`);
+            else if (w.openLifts !== null && w.openLifts > 0) reasons.push(`🚡 纜車開放（${w.liftText}）`);
+            if (reasons.length === 0) reasons.push('⚖️ 各項雪況與天氣指標綜合表現最均衡');
         }
         w.reasons = reasons;
     });
 
-    return {
-        winners,
-        isTie: winners.length > 1
-    };
+    return { winners, isTie: winners.length > 1 };
 }
-
 // 2. 噴發視窗背後的彩蛋（金粉、雪花、聖筊紅彩帶）
 function triggerBehindConfetti() {
     const layer = document.getElementById('jb-confetti-layer');
