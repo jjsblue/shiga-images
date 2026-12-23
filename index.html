@@ -4623,8 +4623,8 @@ function evaluateBestResorts() {
 
         if (w.snowQualityScore !== null || w.conditionScore !== null) {
             const qText = w.snowQualityScore !== null ? `${w.snowQualityScore}` : '—';
-            const cText = w.conditionScore !== null ? `${w.conditionScore}` : '—';
-            reasons.push(`📐 雪況 ${qText} / 條件 ${cText}（綜合 ${w.finalScore}）`);
+    const cText = w.conditionScore !== null ? `${w.conditionScore}` : '—';
+    reasons.push(`雪況普通（${qText}）・纜車風況尚可（${cText}）`);
         }
 
         if (w.openLifts !== null) {
