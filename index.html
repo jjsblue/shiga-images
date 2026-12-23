@@ -4622,10 +4622,20 @@ function evaluateBestResorts() {
         const reasons = [];
 
         if (w.snowQualityScore !== null || w.conditionScore !== null) {
-            const qText = w.snowQualityScore !== null ? `${w.snowQualityScore}` : '—';
+    const qLabel = w.snowQualityScore === null
+        ? '無資料'
+        : w.snowQualityScore >= 75 ? '雪質很棒'
+        : w.snowQualityScore >= 50 ? '雪質不錯' : '雪況普通';
+
+    const cLabel = w.conditionScore === null
+        ? '無資料'
+        : w.conditionScore >= 75 ? '纜車風況很好'
+        : w.conditionScore >= 45 ? '纜車風況尚可' : '纜車風況偏弱';
+
+    const qText = w.snowQualityScore !== null ? `${w.snowQualityScore}` : '—';
     const cText = w.conditionScore !== null ? `${w.conditionScore}` : '—';
-    reasons.push(`雪況普通（${qText}）・纜車風況尚可（${cText}）`);
-        }
+    reasons.push(`${qLabel}（${qText}）・${cLabel}（${cText}）`);
+}
 
         if (w.openLifts !== null) {
             if (w.openLifts === 0) {
