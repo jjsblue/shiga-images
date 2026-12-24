@@ -7,7 +7,221 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>2027 志賀高原滑雪攻略手冊</title>
     <link rel="icon" href="https://github.com/jjsblue/shiga-images/blob/main/favicon.png?raw=true">
+  <!-- 1. 橘框固定求救按鈕（貼左、置中、窄版直排 SOS） -->
+<button
+  id="sosFabBtn"
+  class="sos-fab-btn"
+  type="button"
+  aria-label="緊急求救"
+  title="緊急求救"
+>
+  <span class="sos-fab-icon" aria-hidden="true">🚨</span>
+  <span class="sos-fab-stack" aria-hidden="true">
+    <span>S</span>
+    <span>O</span>
+    <span>S</span>
+  </span>
+</button>
+
+<!-- 2. 二次確認彈窗 -->
+<div id="sosModalBackdrop" class="sos-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="sosModalTitle" hidden>
+  <div class="sos-modal">
+    <div class="sos-modal-header">
+      <h2 id="sosModalTitle">確認送出緊急求救？</h2>
+      <button id="sosCloseBtn" class="sos-close-btn" type="button" aria-label="關閉">✕</button>
+    </div>
+
+    <div class="sos-modal-body">
+      <p class="sos-lead">
+        適用於志賀高原滑雪場內<strong>受傷、身體不適、迷路</strong>等需救助／搜尋之緊急狀況。確認後將開啟 <code>shigakogen-patrol.com</code> 依指示撥號。
+      </p>
+
+      <!-- 精簡後的粉色框：只保留定位狀態，不重複寫系統與方式 -->
+      <div class="sos-info-box">
+        <div id="sosGeoStatus" class="sos-geo-status">
+          📍 定位狀態：尚未取得（確認時會自動定位並複製座標供備援）
+        </div>
+      </div>
+
+      <ul class="sos-notes">
+        <li>請先在瀏覽器允許「位置資訊」，未開啟可能延誤救援。</li>
+        <li>僅限緊急使用，請勿非緊急測試。</li>
+      </ul>
+
+      <div class="sos-alt-calls">
+        <a href="tel:119" class="sos-alt-link">📞 救護／火災 119</a>
+        <a href="tel:110" class="sos-alt-link">🚓 警察 110</a>
+      </div>
+    </div>
+
+    <div class="sos-modal-footer">
+      <button id="sosCancelBtn" class="sos-btn sos-btn-cancel" type="button">取消</button>
+      <button id="sosConfirmBtn" class="sos-btn sos-btn-confirm" type="button">確認執行求救</button>
+    </div>
+  </div>
+</div>
 <style>
+.sos-fab-btn {
+    position: fixed;
+    top: 50%;
+    left: calc(0px + env(safe-area-inset-left, 0px));
+    transform: translateY(-50%);
+    z-index: 900; /* 低於展開的頂部頁籤選單，避免遮擋 */
+    width: 34px;
+    padding: 8px 0;
+    border: 1.5px solid #fff;
+    border-left: none;
+    border-radius: 0 10px 10px 0;
+    background: #dc2626;
+    color: #fff;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    box-shadow: 3px 4px 14px rgba(185, 28, 28, 0.35);
+    cursor: pointer;
+  }
+
+  .sos-fab-btn:hover {
+    background: #b91c1c;
+  }
+
+  .sos-fab-icon {
+    font-size: 14px;
+    line-height: 1;
+  }
+
+  .sos-fab-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 11px;
+    line-height: 1.05;
+    letter-spacing: 0;
+  }
+
+  .sos-modal-backdrop[hidden] {
+    display: none;
+  }
+
+  .sos-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(15, 23, 42, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .sos-modal {
+    width: 100%;
+    max-width: 420px;
+    background: #fff;
+    color: #0f172a;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3);
+  }
+
+  .sos-modal-header {
+    background: #dc2626;
+    color: #fff;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .sos-modal-header h2 {
+    margin: 0;
+    font-size: 18px;
+  }
+
+  .sos-close-btn {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+  }
+
+  .sos-modal-body {
+    padding: 16px 18px;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .sos-lead {
+    margin: 0 0 12px;
+  }
+
+  .sos-info-box {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+
+  .sos-geo-status {
+    font-size: 13px;
+    color: #991b1b;
+    font-weight: 600;
+  }
+
+  .sos-notes {
+    margin: 0 0 12px;
+    padding-left: 18px;
+    color: #475569;
+    font-size: 13px;
+  }
+
+  .sos-alt-calls {
+    display: flex;
+    gap: 8px;
+  }
+
+  .sos-alt-link {
+    flex: 1;
+    text-align: center;
+    text-decoration: none;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    font-weight: 600;
+    font-size: 13px;
+  }
+
+  .sos-modal-footer {
+    padding: 12px 18px 16px;
+    display: flex;
+    gap: 10px;
+  }
+
+  .sos-btn {
+    flex: 1;
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+  }
+
+  .sos-btn-cancel {
+    background: #e2e8f0;
+    color: #1e293b;
+  }
+
+  .sos-btn-confirm {
+    background: #dc2626;
+    color: #fff;
+  }
   /* ==========================================
    🧧 中式擲筊按鈕與聖筊彩蛋彈窗樣式
    ========================================== */
@@ -2043,7 +2257,7 @@
                     </div>
 
                     <div class="airport-field">
-                        <label for="airport-time">搭乘時間（24時制）</label>
+                        <label for="airport-time">搭乘時段</label>
                         <select id="airport-time">
                             <option value="" selected disabled>請選擇...</option>
                             <option value="05:00">05:00 - 06:00</option>
@@ -2113,7 +2327,7 @@
                 </div>
 
                 <div class="airport-field full-row">
-                    <label for="shinkansen-time">搭乘時段（2小時一單位）</label>
+                    <label for="shinkansen-time">搭乘時段</label>
                     <select id="shinkansen-time">
                         <option value="" selected disabled>請選擇...</option>
                         <option value="06:00">06:00 - 08:00</option>
@@ -2171,7 +2385,7 @@
                 </div>
 
                 <div class="airport-field">
-                    <label for="shuttle-time" style="color: #b45309;">搭乘時段（24時制）</label>
+                    <label for="shuttle-time" style="color: #b45309;">搭乘時段</label>
                     <select id="shuttle-time">
                         <option value="" selected disabled>請選擇...</option>
                         <option value="07:00">07:00 - 08:00</option>
@@ -2254,6 +2468,82 @@
 </div>
 
 <script>
+  (() => {
+    const PATROL_URL = "https://shigakogen-patrol.com/";
+    const fabBtn = document.getElementById("sosFabBtn");
+    const backdrop = document.getElementById("sosModalBackdrop");
+    const closeBtn = document.getElementById("sosCloseBtn");
+    const cancelBtn = document.getElementById("sosCancelBtn");
+    const confirmBtn = document.getElementById("sosConfirmBtn");
+    const geoStatus = document.getElementById("sosGeoStatus");
+
+    let isExecuting = false;
+
+    const openModal = () => {
+      backdrop.hidden = false;
+    };
+
+    const closeModal = () => {
+      if (isExecuting) return;
+      backdrop.hidden = true;
+    };
+
+    const getCoords = () =>
+      new Promise((resolve) => {
+        if (!navigator.geolocation) return resolve(null);
+        navigator.geolocation.getCurrentPosition(
+          (pos) =>
+            resolve({
+              lat: pos.coords.latitude.toFixed(6),
+              lng: pos.coords.longitude.toFixed(6),
+              acc: Math.round(pos.coords.accuracy),
+            }),
+          () => resolve(null),
+          { enableHighAccuracy: true, timeout: 5000, maximumAge: 10000 }
+        );
+      });
+
+    fabBtn.addEventListener("click", openModal);
+    closeBtn.addEventListener("click", closeModal);
+    cancelBtn.addEventListener("click", closeModal);
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) closeModal();
+    });
+
+    confirmBtn.addEventListener("click", async () => {
+      if (isExecuting) return;
+      isExecuting = true;
+      confirmBtn.disabled = true;
+      confirmBtn.textContent = "定位與啟動中...";
+      geoStatus.textContent = "📍 定位狀態：正在取得目前座標...";
+
+      const coords = await getCoords();
+      const timeStr = new Date().toLocaleString("zh-TW");
+      const summary = coords
+        ? `【志賀高原緊急求救】時間：${timeStr}｜座標：${coords.lat}, ${coords.lng}（誤差約 ${coords.acc}m）｜入口：${PATROL_URL}`
+        : `【志賀高原緊急求救】時間：${timeStr}｜未取得定位｜入口：${PATROL_URL}`;
+
+      if (navigator.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(summary);
+          geoStatus.textContent = coords
+            ? `📍 已複製座標（${coords.lat}, ${coords.lng}），正在開啟巡邏呼叫...`
+            : "📍 未能取得定位，已複製求救說明，正在開啟巡邏呼叫...";
+        } catch {
+          geoStatus.textContent = "📍 正在開啟巡邏呼叫...";
+        }
+      }
+
+      window.open(PATROL_URL, "_blank", "noopener,noreferrer");
+
+      setTimeout(() => {
+        isExecuting = false;
+        confirmBtn.disabled = false;
+        confirmBtn.textContent = "確認執行求救";
+        closeModal();
+      }, 600);
+    });
+  })();
 // ==========================================
 // 1. Tab 切換功能（支援網址 Hash 與手機左上角縮合）
 // ==========================================
@@ -4763,19 +5053,19 @@ async function castJiaobei() {
 
         // 渲染最佳雪場卡片與底部雪道地圖內連結
         listContainer.innerHTML = winners.map(w => `
-            <div class="jb-resort-card">
-                <div class="jb-resort-header">
-                    <span class="jb-resort-name">${w.name}</span>
-                    <span class="jb-resort-zone">${w.zoneLabel}</span>
-                </div>
-                <div class="jb-reasons">
-                    ${w.reasons.map(r => `<span class="jb-reason-tag">${r}</span>`).join('')}
-                </div>
-                <button type="button" class="jb-trail-link-btn" onclick="jumpFromJiaobeiToTrail('${w.targetArea}')">
-                    🗺️ 看看「${w.zoneLabel}」雪道地圖 ➔
-                </button>
-            </div>
-        `).join('');
+    <div class="jb-resort-card">
+        <div class="jb-resort-header">
+            <span class="jb-resort-name">${w.zoneLabel}</span>
+            <span class="jb-resort-zone">代表：${w.name}</span>
+        </div>
+        <div class="jb-reasons">
+            ${w.reasons.map(r => `<span class="jb-reason-tag">${r}</span>`).join('')}
+        </div>
+        <button type="button" class="jb-trail-link-btn" onclick="jumpFromJiaobeiToTrail('${w.targetArea}')">
+            🗺️ 看看「${w.zoneLabel}」區域地圖 ➔
+        </button>
+    </div>
+`).join('');
 
         modal.classList.add('show');
         triggerBehindConfetti();
@@ -4818,8 +5108,7 @@ function closeJiaobeiModal(event) {
                 <div class="jb-fortune-badge">✨ 聖筊！神明指路 ✨</div>
             </div>
 
-            <h3 class="jb-title">🏆 本日最佳雪場 🏆</h3>
-            <p class="jb-subtitle" id="jb-eval-summary">綜合積雪、降雪、風速、天氣、氣溫與纜車開放率評選</p>
+            <h3 class="jb-title">🏆 本日最佳區域 🏆</h3>
 
             <div id="jb-best-list" class="jb-best-list"></div>
         </div>
