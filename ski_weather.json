@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-26 19:03 JST",
+  "last_checked": "2026-12-26 20:03 JST",
   "night_ski": [
     "無"
   ],
@@ -22,14 +22,14 @@
     "temp": "-12°C",
     "wind": "↘ 2 m/s",
     "snow": "-- cm",
-    "snowfall": "0.4 cm"
+    "snowfall": "0.3 cm"
   },
   "yokoteyama": {
-    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
+    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
     "temp": "-15°C",
     "wind": "↘ 3 m/s",
     "snow": "20 cm",
-    "snowfall": "0.4 cm"
+    "snowfall": "0.3 cm"
   },
   "lift_status": {
     "第一區": [
@@ -242,12 +242,12 @@
       {
         "resort": "橫手山",
         "lift": "横手山第1スカイＢ線",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "橫手山",
         "lift": "横手山第2スカイ",
-        "status": "運行休止"
+        "status": "天候暫停"
       },
       {
         "resort": "橫手山",
@@ -257,12 +257,12 @@
       {
         "resort": "橫手山",
         "lift": "横手山第4ペア",
-        "status": "運行休止"
+        "status": "天候暫停"
       },
       {
         "resort": "橫手山",
         "lift": "横手山第5",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "橫手山",
