@@ -1,5 +1,5 @@
 {
-  "last_checked": "2026-12-27 07:03 JST",
+  "last_checked": "2026-12-27 08:03 JST",
   "night_ski": [
     "無"
   ],
@@ -19,7 +19,7 @@
   },
   "hasuike": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
-    "temp": "-13°C",
+    "temp": "-12°C",
     "wind": "↗ 1 m/s",
     "snow": "-- cm",
     "snowfall": "0 cm"
@@ -185,7 +185,7 @@
       {
         "resort": "丸池",
         "lift": "丸池第1トリプルリフト",
-        "status": "運行休止"
+        "status": "天候暫停"
       },
       {
         "resort": "丸池",
