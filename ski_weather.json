@@ -1,19 +1,19 @@
 {
-  "last_checked": "2026-12-26 13:03 JST",
+  "last_checked": "2026-12-26 14:03 JST",
   "night_ski": [
     "無"
   ],
   "yakebitai": {
-    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/400.png",
+    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
     "temp": "-11°C",
     "wind": "↘ 3 m/s",
     "snow": "40 cm",
     "snowfall": "2 cm"
   },
   "ichinose": {
-    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/400.png",
+    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
     "temp": "-11°C",
-    "wind": "↘ 5 m/s",
+    "wind": "↘ 4 m/s",
     "snow": "30 cm",
     "snowfall": "2 cm"
   },
@@ -217,12 +217,12 @@
       {
         "resort": "熊之湯",
         "lift": "熊の湯第2ペアＡ線",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "熊之湯",
         "lift": "熊の湯第2ペアB線",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "熊之湯",
