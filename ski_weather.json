@@ -1,11 +1,11 @@
 {
-  "last_checked": "2026-12-28 06:03 JST",
+  "last_checked": "2026-12-28 07:03 JST",
   "night_ski": [
     "無"
   ],
   "yakebitai": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
-    "temp": "-12°C",
+    "temp": "-11°C",
     "wind": "↗ 2 m/s",
     "snow": "40 cm",
     "snowfall": "0 cm"
@@ -26,7 +26,7 @@
   },
   "yokoteyama": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
-    "temp": "-12°C",
+    "temp": "-11°C",
     "wind": "↗ 2 m/s",
     "snow": "20 cm",
     "snowfall": "0 cm"
