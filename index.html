@@ -1995,7 +1995,7 @@
                         <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 6px; flex: 1; min-width: 0; text-align: left;">
                             <span>🚡 該區纜車資訊（左側方框為地圖編號）</span>
                             <span style="display: inline-block; background: #fef9c3; color: #854d0e; border: 1px solid #fde047; font-size: 0.78em; font-weight: 700; padding: 1px 6px; border-radius: 4px;">回數券點數</span>
-                            <span style="display: block; width: 100%; text-align: left; font-size: 0.78em; color: #0284c7; font-weight: 700;">💡 長按纜車看雪道</span>
+                            <span style="display: block; width: 100%; text-align: left; font-size: 0.78em; color: #0284c7; font-weight: 700;">💡 長按纜車名稱看可銜接雪道 & 最大坡度</span>
                         </div>
                         <a href="https://www.shigakogen-ski.or.jp/lift/index.php" target="_blank" rel="noopener noreferrer" style="font-size: 0.85em; color: #0284c7; text-decoration: none; font-weight: normal; flex-shrink: 0; margin-top: 2px;">
                             官網來源 ↗
@@ -3065,7 +3065,7 @@ function showLiftCoursePopover(rowEl, liftNo, liftName) {
             ? `<div class="popover-course-list">
                 ${courses.map(c => {
                     const lv = levelLabelMap[c.level] || levelLabelMap.green;
-                    const codeStr = (c.code && c.code !== "-") ? `[${c.code}] ` : "";
+                    const codeStr = (c.code && c.code !== "-") ? `(${c.code}) ` : "";
                     const slopeHtml = c.slope ? `<span class="popover-course-slope">最大 ${c.slope}</span>` : "";
                     return `
                         <div class="popover-course-item">
@@ -3086,7 +3086,7 @@ function showLiftCoursePopover(rowEl, liftNo, liftName) {
     pop.className = 'lift-course-popover';
     pop.innerHTML = `
         <div class="popover-header">
-            <span>🎿 [${liftNo}] ${liftName} 可銜接雪道</span>
+            <span>🎿 [${liftNo}] ${liftName} </span>
             <button type="button" class="popover-close-x" onclick="closeLiftCoursePopover()" aria-label="關閉">✕</button>
         </div>
         ${bodyHtml}
