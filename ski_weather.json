@@ -1,18 +1,18 @@
 {
-  "last_checked": "2026-12-29 13:03 JST",
+  "last_checked": "2026-12-29 14:03 JST",
   "night_ski": [
     "無"
   ],
   "yakebitai": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
-    "temp": "-5°C",
-    "wind": "↗ 1 m/s",
+    "temp": "-6°C",
+    "wind": "→ 1 m/s",
     "snow": "40 cm",
     "snowfall": "0.4 cm"
   },
   "ichinose": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
-    "temp": "-5°C",
+    "temp": "-6°C",
     "wind": "→ 3 m/s",
     "snow": "30 cm",
     "snowfall": "0.4 cm"
@@ -20,13 +20,13 @@
   "hasuike": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
     "temp": "-3°C",
-    "wind": "→ 2 m/s",
+    "wind": "↘ 2 m/s",
     "snow": "-- cm",
     "snowfall": "0.3 cm"
   },
   "yokoteyama": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
-    "temp": "-4°C",
+    "temp": "-6°C",
     "wind": "→ 3 m/s",
     "snow": "20 cm",
     "snowfall": "0.3 cm"
@@ -93,7 +93,7 @@
       {
         "resort": "西館山",
         "lift": "西館山クワッド",
-        "status": "運行休止"
+        "status": "運行中"
       },
       {
         "resort": "西館山",
