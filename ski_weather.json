@@ -1,10 +1,10 @@
 {
-  "last_checked": "2026-12-30 08:03 JST",
+  "last_checked": "2026-12-30 09:03 JST",
   "night_ski": [
     "無"
   ],
   "yakebitai": {
-    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/950.png",
+    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/400.png",
     "temp": "-9°C",
     "wind": "↘ 1 m/s",
     "snow": "60 cm",
@@ -22,31 +22,31 @@
     "temp": "-8°C",
     "wind": "↘ 2 m/s",
     "snow": "-- cm",
-    "snowfall": "2 cm"
+    "snowfall": "1 cm"
   },
   "yokoteyama": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/400.png",
-    "temp": "-10°C",
+    "temp": "-9°C",
     "wind": "↘ 3 m/s",
     "snow": "20 cm",
-    "snowfall": "2 cm"
+    "snowfall": "1 cm"
   },
   "lift_status": {
     "第一區": [
       {
         "resort": "燒額山",
         "lift": "焼額山第1ゴンドラ",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "燒額山",
         "lift": "焼額山第2ゴンドラ",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "燒額山",
         "lift": "焼額山第2高速",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "燒額山",
@@ -56,12 +56,12 @@
       {
         "resort": "燒額山",
         "lift": "焼額山第4ロマンス",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "奧志賀高原",
         "lift": "奥志賀高原ゴンドラ",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "奧志賀高原",
@@ -71,7 +71,7 @@
       {
         "resort": "奧志賀高原",
         "lift": "奥志賀高原第2高速ペア",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "奧志賀高原",
@@ -81,14 +81,14 @@
       {
         "resort": "奧志賀高原",
         "lift": "奥志賀高原第4ペア",
-        "status": "天候暫停"
+        "status": "運行中"
       }
     ],
     "第二區": [
       {
         "resort": "發哺 BUNA 平",
         "lift": "ブナ平ゴンドラ",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "西館山",
@@ -123,7 +123,7 @@
       {
         "resort": "高天原猛獁",
         "lift": "21B 高天ヶ原第2トリプル",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "高天原猛獁",
@@ -143,17 +143,17 @@
       {
         "resort": "一之瀨家庭",
         "lift": "一の瀬クワッド",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "一之瀨家庭",
         "lift": "一の瀬第2ペアA線",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "一之瀨家庭",
         "lift": "一の瀬第2ペアB線",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "一之瀨家庭",
@@ -163,12 +163,12 @@
       {
         "resort": "一之瀨鑽石",
         "lift": "一の瀬ダイヤモンドペア",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "一之瀨鑽石",
         "lift": "一の瀬ダイヤモンドクワッド",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "一之瀨山神",
@@ -185,7 +185,7 @@
       {
         "resort": "丸池",
         "lift": "丸池第1トリプルリフト",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "丸池",
@@ -247,7 +247,7 @@
       {
         "resort": "橫手山",
         "lift": "横手山第2スカイ",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "橫手山",
