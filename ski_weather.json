@@ -1,35 +1,35 @@
 {
-  "last_checked": "2026-12-30 13:03 JST",
+  "last_checked": "2026-12-30 14:03 JST",
   "night_ski": [
     "無"
   ],
   "yakebitai": {
-    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
+    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
     "temp": "-7°C",
     "wind": "↘ 2 m/s",
     "snow": "60 cm",
-    "snowfall": "0.5 cm"
+    "snowfall": "0.4 cm"
   },
   "ichinose": {
-    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
+    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
     "temp": "-7°C",
     "wind": "↘ 3 m/s",
     "snow": "50 cm",
-    "snowfall": "0.5 cm"
+    "snowfall": "0.4 cm"
   },
   "hasuike": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
     "temp": "-6°C",
     "wind": "↘ 3 m/s",
     "snow": "-- cm",
-    "snowfall": "0.4 cm"
+    "snowfall": "0.3 cm"
   },
   "yokoteyama": {
-    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
-    "temp": "-7°C",
+    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
+    "temp": "-9°C",
     "wind": "↘ 4 m/s",
     "snow": "25 cm",
-    "snowfall": "0.4 cm"
+    "snowfall": "0.3 cm"
   },
   "lift_status": {
     "第一區": [
