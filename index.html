@@ -1410,6 +1410,15 @@
         border-radius: 4px;
         line-height: 1.6;
     }
+  .featured-picks {
+    background-color: #f0f9ff;
+    border-left: 5px solid #0284c7;
+    padding: 15px;
+    margin: 14px 0;
+    border-radius: 4px;
+    line-height: 1.6;
+    color: #0f172a;
+}
 
     .difficulty-linear-box {
         margin-top: 18px;
@@ -2009,6 +2018,7 @@
                 <div class="highlight-transport" id="area-transport">
                     <strong>🚗 交通方式：</strong> 絕佳的滑行樞紐！可直接透過雪道與纜車連通第一區 (北) 與第三區 (門戶)。
                 </div>
+              <div class="featured-picks" id="area-featured" style="display: none;"></div>
 
                 <div class="data-grid">
                     <div class="data-card">
@@ -2675,8 +2685,8 @@ const LIFT_MAP_INFO = {
     "横手山第2スカイ": { no: "69", pts: 4 },
     "横手山第3スカイ": { no: "70", pts: 2 },
     "横手山第4ペア": { no: "71", pts: 2 },
-    "横手山第5": { no: "72", pts: 2 },
-    "横手山第6": { no: "73", pts: 3 },
+    "横手山第5リフト": { no: "72", pts: 2 },
+    "横手山第6リフト": { no: "73", pts: 3 },
     "渋峠第1ロマンス": { no: "74", pts: 4 }
 };
 
@@ -2693,6 +2703,7 @@ const areaData = {
         enSub: "Okushiga / Yakebitai Area",
         resorts: ["焼額山スキー場", "奥志賀高原スキー場"],
         transport: '<strong>TIPS：</strong> <br>搭 <span class="tip-lift-item"><span class="tip-lift-num">36</span><span class="tip-lift-name">焼額山第1ゴンドラ</span></span> 至山頂，順 <strong style="color:#dc2626;">ジャイアントスラロームコース <span class="course-num-badge">A1</span></strong> 接 <strong style="color:#dc2626;">奥志賀連絡コース <span class="course-num-badge">O1</span></strong> 可往返奧志賀。<br>往第二區則需搭 <span class="tip-lift-item"><span class="tip-lift-num">37</span><span class="tip-lift-name">焼額山第2ゴンドラ</span></span> 或 <span class="tip-lift-item"><span class="tip-lift-num">39</span><span class="tip-lift-name">焼額山第2高速</span></span>，順 <strong style="color:#dc2626;">唐松コース <span class="course-num-badge">C1</span></strong> 接底部 <strong style="color:#15803d;">ゴンドラ連絡コース</strong> 與 <strong style="color:#dc2626;">かもしかコース <span class="course-num-badge">33</span></strong> 進入「一の瀬山の神」。',
+        featured: '<strong>燒額山滑雪場：</strong>週日限定 First Track（7:50～8:30），票價 ¥2,500（附飲料券-王子飯店兌換)；非住客7:30 <span class="tip-lift-num">36</span>纜車現場購票）。開放 A1 ジャイアントスラローム（搭 <span class="tip-lift-item"><span class="tip-lift-num">36</span><span class="tip-lift-name">焼額山第1ゴンドラ</span></span>）。活動當天7:40會公布是否舉行。<br><strong>奧志賀高原滑雪場：</strong>天然雪壓雪，滑感細膩；推薦路線: <strong style="color:#dc2626;">(CN4) 第4ゲレンデ</strong> → <strong style="color:#dc2626;">(CN3) 第3ゲレンデ</strong> → <strong style="color:#1e293b;">(E) エキスパートコース</strong>。',
         elevation: "約 2,000m", slope: "39.1°", distance: "約 3,000m", chart: [30, 40, 30],
         images: [
             "https://github.com/jjsblue/shiga-images/blob/main/MAP01.jpg?raw=true",
@@ -2716,7 +2727,8 @@ const areaData = {
             "発哺ブナ平スキー場",
             "西館山スキー場"
         ],
-        transport: '<strong>TIPS：</strong> <br>搭 <span class="tip-lift-item"><span class="tip-lift-num">32</span><span class="tip-lift-name">一の瀬山の神第2</span></span> 順 <strong style="color:#15803d;">ゴンドラ連絡コース <span class="course-num-badge">29</span></strong> 可滑進第一區「焼額山（39 號纜車底部）」。<br>從東館山／高天原順 <strong style="color:#15803d;">ブナ平ゲレンデ <span class="course-num-badge">14</span></strong> 接第三區 <strong style="color:#15803d;">西館山初級コース <span class="course-num-badge">18</span></strong> 下滑至「Giant 底部」，搭 <span class="tip-lift-item"><span class="tip-lift-num">11</span><span class="tip-lift-name">志賀高原リゾートゴンドラ</span></span> 回山の駅或搭 <span class="tip-lift-item"><span class="tip-lift-num">12</span><span class="tip-lift-name">ジャイアントペア</span></span> 即可連通「蓮池／丸池」。',
+        transport: '<strong>TIPS：</strong> <br>搭 <span class="tip-lift-item"><span class="tip-lift-num">32</span><span class="tip-lift-name">一の瀬山の神第2</span></span> 順 <strong style="color:#15803d;">ゴンドラ連絡コース</strong> 可滑進第一區「焼額山（39 號纜車底部）」。<br>從東館山／高天原順 <strong style="color:#15803d;">ブナ平ゲレンデ <span class="course-num-badge">14</span></strong> 下滑至「Giant 底部」，搭 <span class="tip-lift-item"><span class="tip-lift-num">11</span><span class="tip-lift-name">志賀高原リゾートゴンドラ</span></span> 回山の駅或搭 <span class="tip-lift-item"><span class="tip-lift-num">12</span><span class="tip-lift-name">ジャイアントペア</span></span> 即可連通「蓮池／丸池」。',
+        featured: '<strong>高天ヶ原マンモス滑雪場：</strong>全長約 1,000m、筆直寬敞，適合練速度或Carving。<br><strong>発哺ブナ平滑雪場：</strong>坡道寬闊平緩，適合初學者練習壓雪與Carving（可從山之駅搭纜車前往）。',
         elevation: "2,060m", slope: "約 36°", distance: "2,500m～3,500m", chart: [40, 40, 20],
         images: [
             "https://github.com/jjsblue/shiga-images/blob/main/MAP02.jpg?raw=true",
@@ -2727,7 +2739,7 @@ const areaData = {
     },
     area3: {
         num: "03",
-        title: "門戶區 太陽谷・丸池・蓮池・Giant",
+        title: "門戶區 太陽谷(サンバレー)・丸池・蓮池・Giant(ジャイアント)",
         enSub: "Sunvalley / Maruike / Hasuike / Giant / Nishidateyama Area",
         resorts: [
             "ジャイアントスキー場",
@@ -2735,7 +2747,8 @@ const areaData = {
             "丸池スキー場",
             "サンバレースキー場"
         ],
-        transport: '<strong>TIPS：</strong> <br>從山の駅搭 <span class="tip-lift-item"><span class="tip-lift-num">11</span><span class="tip-lift-name">志賀高原リゾートゴンドラ</span></span> 過來，可直接轉搭 <span class="tip-lift-item"><span class="tip-lift-num">15</span><span class="tip-lift-name">ブナ平ゴンドラ</span></span> 進入第二區（可再接 <span class="tip-lift-item"><span class="tip-lift-num">16</span><span class="tip-lift-name">東館山ゴンドラ</span></span> 上東館山山頂）。<br>從丸池・蓮池出發則可順 <strong style="color:#15803d;">ジャイアント七曲りコース <span class="course-num-badge">17</span></strong> 滑至底部轉搭 <span class="tip-lift-item"><span class="tip-lift-num">15</span><span class="tip-lift-name">ブナ平ゴンドラ</span></span>。',
+        transport: '<strong>TIPS：</strong> <br>從山の駅搭 <span class="tip-lift-item"><span class="tip-lift-num">11</span><span class="tip-lift-name">志賀高原リゾートゴンドラ</span></span>後轉搭 <span class="tip-lift-item"><span class="tip-lift-num">15</span><span class="tip-lift-name">ブナ平ゴンドラ</span></span> 進入第二區（可再接 <span class="tip-lift-item"><span class="tip-lift-num">16</span><span class="tip-lift-name">東館山ゴンドラ</span></span> 上東館山山頂）。<br>從丸池・蓮池出發則可順 <strong style="color:#15803d;">ジャイアント七曲りコース <span class="course-num-badge">17</span></strong> 滑至底部轉搭 <span class="tip-lift-item"><span class="tip-lift-num">15</span><span class="tip-lift-name">ブナ平ゴンドラ</span></span>。',
+        featured: '<strong>ジャイアントスキー場：</strong>FIS 公認陡坡（最大 34°），推薦給想挑戰的高階玩家。',
         elevation: "約 1,500m", slope: "約 26°", distance: "1,000m～1,500m", chart: [60, 30, 10],
         images: [
             "https://github.com/jjsblue/shiga-images/blob/main/MAP03.jpg?raw=true",
@@ -2748,6 +2761,7 @@ const areaData = {
         enSub: "Kumanoyu / Yokoteyama / Shibutoge Area",
         resorts: ["渋峠スキー場", "横手山スキー場", "熊の湯スキー場"],
         transport: "<strong>⚠️ 交通注意：</strong> 無法透過雪道滑行至其他區，<strong>必須</strong>依賴免費接駁巴士往返中央區或山之駅，横手山至旅館車程至少1小時，<strong>回程末班車16:50發車。</strong>",
+        featured: '• <strong>橫手山山頂（標高 2,307m）</strong>可遠眺志賀高原群山、北阿爾卑斯與富士山。關東・甲信越唯一樹冰景觀，亦有雪上車夜間導覽。<br>• <strong>知名餐點：</strong><br>&emsp;&emsp;雲の上のカフェ每日現烤特製英式鬆餅與熱飲。<br>&emsp;&emsp;全日本最高手作麵包店 橫手山頂ヒュッテ「パン屋さん」',
         elevation: "2,307m (最高)", slope: "約 30°", distance: "4,000m", chart: [30, 50, 20],
         images: [
             "https://github.com/jjsblue/shiga-images/blob/main/MAP04.jpg?raw=true",
@@ -2813,63 +2827,59 @@ function getLiftSortOrder(noStr) {
 const LIFT_CONNECTED_COURSES = {
     // --- 第一區：焼額山スキー場 (36 ~ 45，對照 Google 地圖與官方等級表) ---
     "36": [
-        { code: "A6", name: "スーパージャイアントスラロームコース", level: "black", slope: "27°" },
-        { code: "A5", name: "YAKEBI WALL", level: "black", slope: "28°" },
-        { code: "A4", name: "オリンピックコース", level: "black", slope: "19°" },
-        { code: "A1", name: "ジャイアントスラロームコース", level: "red", slope: "21°" },
-        { code: "B2", name: "パノラマインコース", level: "red", slope: "19°" },
-        { code: "O1", name: "奥志賀連絡コース", level: "red", slope: "19°" },
-        { code: "B1", name: "パノラマコース", level: "green", slope: "19°" }
+        { code: "A6", name: "スーパージャイアントスラロームコース", level: "black", slope: "25°" },
+        { code: "A5", name: "YAKEBI WALL", level: "black", slope: "39°" },
+        { code: "A4", name: "オリンピックコース", level: "black", slope: "31°" },
+        { code: "A7", name: "YAKEBI VALLEY", level: "black", slope: "" },
+        { code: "A1", name: "ジャイアントスラロームコース", level: "red", slope: "25°" },
+        { code: "CN4", name: "第4ゲレンデ（初中級）", level: "green", slope: "8°" }
     ],
     "37": [
-        { code: "C4", name: "YAKEBI COAST", level: "black", slope: "25°" },
-        { code: "B2", name: "パノラマインコース", level: "red", slope: "19°" },
-        { code: "C2", name: "白樺コース", level: "red", slope: "19°" },
-        { code: "B1", name: "パノラマコース", level: "green", slope: "19°" }
+        { code: "A6", name: "スーパージャイアントスラロームコース", level: "black", slope: "25°" },
+        { code: "A1", name: "ジャイアントスラロームコース", level: "red", slope: "25°" },
+        { code: "B2", name: "パノラマインコース", level: "red", slope: "20°" },
+        { code: "B1", name: "パノラマコース", level: "green", slope: "25°" }
     ],
     "39": [
-        { code: "C1", name: "唐松コース（往一之瀨）", level: "red", slope: "17°" },
-        { code: "C2", name: "白樺コース", level: "red", slope: "19°" },
-        { code: "C3", name: "ブナコース（Buna Course）", level: "red", slope: "22°" }
+        { code: "C1", name: "唐松コース（往一之瀨）", level: "red", slope: "18°" },
+        { code: "E1", name: "サウスコース", level: "green", slope: "15°" }
     ],
     "40": [
-        { code: "A5", name: "YAKEBI WALL", level: "black", slope: "28°" },
-        { code: "D3", name: "ミドルコース", level: "red", slope: "24°" },
-        { code: "D2", name: "イーストコース", level: "green", slope: "14°" },
-        { code: "D1", name: "ミドル連絡コース", level: "green", slope: "20°" }
+        { code: "D3", name: "ミドルコース", level: "red", slope: "25°" },
+        { code: "D2", name: "イーストコース", level: "green", slope: "21°" },
+        { code: "D1", name: "ミドル連絡コース", level: "green", slope: "17°" }
     ],
     "45": [
-        { code: "E1", name: "サウスコース", level: "green", slope: "16°" },
-        { code: "E2", name: "サウス連絡コース", level: "green", slope: "8°" },
-        { code: "D4", name: "イースト連絡コース", level: "green", slope: "17°" }
+        { code: "C1", name: "唐松コース（往一之瀨）", level: "red", slope: "18°" },
+        { code: "E1", name: "サウスコース", level: "green", slope: "15°" },
+        { code: "D4", name: "イースト連絡コース", level: "green", slope: "10°" }
     ],
 
     // --- 第一區：奥志賀高原スキー場 (47 ~ 52) ---
     "47": [
-        { code: "KOC", name: "熊落としコース", level: "black", slope: "28°" },
+        { code: "KOC", name: "熊落としコース", level: "black", slope: "30°" },
         { code: "DCL", name: "ダウンヒルコース（下部）", level: "black", slope: "20°" },
         { code: "DCU", name: "ダウンヒルコース（上部）", level: "red", slope: "17°" },
         { code: "CN3", name: "第3ゲレンデ", level: "red", slope: "16°" },
-        { code: "HCU", name: "ヒルサイドコース（上部）", level: "green", slope: "18°" },
-        { code: "RC",  name: "林間コース", level: "green", slope: "17°" }
+        { code: "HCU", name: "ヒルサイドコース（上部）", level: "green", slope: "18°" }
     ],
     "48": [
         { code: "KFC", name: "キッズ林間コース", level: "green", slope: "10°" },
         { code: "CN1", name: "第1ゲレンデ", level: "green", slope: "8°" }
     ],
     "49": [
-        { code: "E",   name: "エキスパートコース", level: "black", slope: "24°" },
+        { code: "E",   name: "エキスパートコース", level: "black", slope: "30°" },
         { code: "RC",  name: "林間コース", level: "green", slope: "17°" }
     ],
     "50": [
-        { code: "KOC", name: "熊落としコース", level: "black", slope: "28°" },
+        { code: "KOC", name: "熊落としコース", level: "black", slope: "30°" },
         { code: "DCL", name: "ダウンヒルコース（下部）", level: "black", slope: "20°" },
         { code: "DCU", name: "ダウンヒルコース（上部）", level: "red", slope: "17°" },
         { code: "CN3", name: "第3ゲレンデ", level: "red", slope: "16°" },
-        { code: "HCU", name: "ヒルサイドコース（上部）", level: "green", slope: "18°" },
         { code: "RC",  name: "林間コース", level: "green", slope: "17°" }
     ],
     "51": [
+        { code: "A1",  name: "ジャイアントスラロームコース", level: "red", slope: "25°" },
         { code: "CN4", name: "第4ゲレンデ", level: "green", slope: "8°" }
     ],
     "52": [
@@ -2878,122 +2888,119 @@ const LIFT_CONNECTED_COURSES = {
 
     // --- 第二區：中央區 & 西館山 (15 ~ 34，對照 Google 地圖與中央區公式表) ---
     "15": [
-        { code: "14", name: "ブナ平ゲレンデ", level: "green", slope: "" },
-        { code: "18", name: "西館山初級コース（往 Giant）", level: "green", slope: "" }
+        { code: "14", name: "ブナ平ゲレンデ", level: "green", slope: "25°" }
     ],
     "16": [
-        { code: "12", name: "東館山オリンピックコース", level: "black", slope: "36°" },
-        { code: "13", name: "東館山林間コース", level: "green", slope: "" },
-        { code: "29", name: "東館山・寺小屋連絡コース", level: "green", slope: "13°" }
+        { code: "12", name: "東館山オリンピックコース", level: "red", slope: "36°" },
+        { code: "13", name: "東館山林間コース", level: "green", slope: "12°" }
     ],
     "17": [
-        { code: "16", name: "ワールドカップ下部コース", level: "red", slope: "" },
-        { code: "18", name: "西館山初級下部コース", level: "green", slope: "" }
+        { code: "16", name: "ワールドカップ下部コース", level: "red", slope: "28°" },
+        { code: "18", name: "西館山初級下部コース", level: "green", slope: "18°" }
     ],
     "18": [
-        { code: "19", name: "西館山中級上部コース", level: "red", slope: "" },
-        { code: "16", name: "ワールドカップ上部コース", level: "red", slope: "" },
-        { code: "18", name: "西館山初級上部コース", level: "green", slope: "" }
+        { code: "16", name: "ワールドカップ上部コース", level: "red", slope: "28°" },
+        { code: "18", name: "西館山初級上部コース", level: "green", slope: "18°" }
     ],
     "19": [
-        { code: "19", name: "西館山中級上部コース", level: "red", slope: "" },
-        { code: "18", name: "西館山初級上部コース", level: "green", slope: "" }
+        { code: "19", name: "西館山高天ヶ原ゲレンデ", level: "green", slope: "13°" }
     ],
     "20": [
-        { code: "15", name: "高天ヶ原マンモスゲレンデ", level: "red", slope: "" },
-        { code: "20", name: "タンネの森オコジョゲレンデ", level: "green", slope: "" }
+        { code: "15", name: "高天ヶ原マンモスゲレンデ", level: "red", slope: "25°" },
+        { code: "20", name: "タンネの森オコジョゲレンデ", level: "green", slope: "12°" }
     ],
     "21B": [
-        { code: "15", name: "高天ヶ原マンモスゲレンデ（下部）", level: "green", slope: "" }
+        { code: "15", name: "高天ヶ原マンモスゲレンデ（下部）", level: "green", slope: "25°" }
     ],
     "22": [
-        { code: "15", name: "高天ヶ原マンモスゲレンデ", level: "red", slope: "" },
-        { code: "20", name: "タンネの森オコジョゲレンデ", level: "green", slope: "" }
+        { code: "15", name: "高天ヶ原マンモスゲレンデ（下部）", level: "green", slope: "25°" },
+        { code: "20", name: "タンネの森オコジョゲレンデ", level: "green", slope: "12°" }
     ],
     "23": [
-        { code: "24", name: "パーフェクターコース", level: "black", slope: "" },
-        { code: "21", name: "一の瀬ファミリー正面ゲレンデ（上部）", level: "black", slope: "" },
-        { code: "23", name: "パノラマコース", level: "green", slope: "" },
-        { code: "22", name: "天狗コース", level: "green", slope: "" }
+        { code: "24", name: "パーフェクターコース", level: "black", slope: "30°" },
+        { code: "21", name: "一の瀬ファミリー正面ゲレンデ（上部）", level: "black", slope: "26°" },
+        { code: "23", name: "パノラマコース", level: "green", slope: "18°" },
+        { code: "22", name: "天狗コース", level: "green", slope: "13°" }
     ],
     "24": [
-        { code: "21", name: "一の瀬ファミリー正面ゲレンデ（上部）", level: "black", slope: "" },
-        { code: "22", name: "天狗コース", level: "green", slope: "" }
+        { code: "21", name: "一の瀬ファミリー正面ゲレンデ（下部）", level: "green", slope: "26°" }
     ],
     "25": [
-        { code: "21", name: "一の瀬ファミリー正面ゲレンデ（上部）", level: "black", slope: "" },
-        { code: "22", name: "天狗コース", level: "green", slope: "" }
+        { code: "21", name: "一の瀬ファミリー正面ゲレンデ（下部）", level: "green", slope: "26°" }
     ],
     "26": [
-        { code: "22", name: "天狗コース", level: "green", slope: "" },
-        { code: "20", name: "タンネの森オコジョゲレンデ", level: "green", slope: "" }
+        { code: "21", name: "一の瀬ファミリー正面ゲレンデ（上部）", level: "black", slope: "26°" },
+        { code: "22", name: "天狗コース", level: "green", slope: "13°" }
     ],
     "28": [
-        { code: "20", name: "タンネの森オコジョゲレンデ", level: "green", slope: "" }
+        { code: "20", name: "タンネの森オコジョゲレンデ", level: "green", slope: "12°" }
     ],
     "29": [
-        { code: "30", name: "ダイヤモンドゲレンデ", level: "red", slope: "" },
-        { code: "31", name: "ラビットコース", level: "red", slope: "14°" }
+        { code: "-",  name: "一の瀬ダイヤモンド 與 一の瀬ファミリー 的移動纜車", level: "green", slope: "" }
     ],
     "30": [
-        { code: "30", name: "ダイヤモンドゲレンデ", level: "red", slope: "" },
-        { code: "31", name: "ラビットコース", level: "red", slope: "14°" }
+        { code: "32", name: "モンキーコース", level: "red", slope: "" },
+        { code: "30", name: "ダイヤモンドゲレンデ（上部）", level: "green", slope: "21°" },
+        { code: "31", name: "ラビットコース", level: "green", slope: "14°" }
     ],
     "32": [
-        { code: "33", name: "かもしかコース", level: "red", slope: "" },
+        { code: "32", name: "モンキーコース", level: "red", slope: "" },
+        { code: "30", name: "ダイヤモンドゲレンデ（上部）", level: "green", slope: "21°" },
+        { code: "31", name: "ラビットコース", level: "green", slope: "14°" },
         { code: "29", name: "ゴンドラ連絡コース（往焼額山）", level: "green", slope: "13°" }
     ],
     "33": [
-        { code: "27", name: "Philosophyコース", level: "red", slope: "19°" },
-        { code: "26", name: "Eternalコース", level: "red", slope: "14°" },
-        { code: "28", name: "LIPSコース", level: "red", slope: "15°" },
-        { code: "29", name: "東館山・寺小屋連絡コース", level: "green", slope: "13°" }
+        { code: "27", name: "Philosophyコース", level: "red", slope: "23°" },
+        { code: "26", name: "Eternalコース", level: "red", slope: "20°" },
+        { code: "28", name: "LIPSコース", level: "red", slope: "30°" },
+        { code: "13", name: "東館山林間コース", level: "green", slope: "12°" }
     ],
     "34": [
-        { code: "28", name: "LIPSコース", level: "red", slope: "15°" },
-        { code: "29", name: "東館山・寺小屋連絡コース", level: "green", slope: "13°" }
+        { code: "29", name: "東館山・寺小屋連絡コース", level: "green", slope: "6°" }
     ],
 
     // --- 第三區：門戶玄關區 (1 ~ 12，對照 Google 地圖與中央區公式表) ---
     "1": [
-        { code: "1",  name: "サンバレーA+白熊コース", level: "red", slope: "" },
-        { code: "2",  name: "サンバレーB+メインコース", level: "green", slope: "" }
+        { code: "1",  name: "サンバレーA+白熊コース", level: "black", slope: "30°" },
+        { code: "2",  name: "サンバレーB+メインコース", level: "green", slope: "25°" },
+        { code: "9",  name: "蓮池ジュニアコース", level: "green", slope: "18°" }
     ],
     "5": [
-        { code: "3",  name: "丸池Aコース", level: "green", slope: "" },
-        { code: "5",  name: "丸池Cコース", level: "green", slope: "" }
+        { code: "4",  name: "丸池Bコース", level: "red", slope: "28°" },
+        { code: "3",  name: "丸池Aコース", level: "green", slope: "32°" },
+        { code: "5",  name: "丸池Cコース", level: "green", slope: "18°" }
     ],
     "6": [
-        { code: "4",  name: "丸池Bコース", level: "red", slope: "" },
-        { code: "6",  name: "丸池第2ゲレンデ", level: "green", slope: "" }
+        { code: "6",  name: "丸池第2ゲレンデ", level: "green", slope: "25°" },
+        { code: "10", name: "丸池10番コース", level: "green", slope: "" }
     ],
     "7": [
-        { code: "7",  name: "蓮池Aコース", level: "red", slope: "" },
-        { code: "8",  name: "蓮池Bコース", level: "green", slope: "" },
-        { code: "9",  name: "蓮池ジュニアコース", level: "green", slope: "" }
+        { code: "7",  name: "蓮池Aコース", level: "red", slope: "15°" },
+        { code: "8",  name: "蓮池Bコース", level: "red", slope: "16°" },
+        { code: "9",  name: "蓮池ジュニアコース", level: "green", slope: "18°" },
+        { code: "5",  name: "丸池Cコース", level: "green", slope: "18°" }
     ],
     "11": [],
     "12": [
-        { code: "11", name: "ジャイアントゲレンデ", level: "red", slope: "" },
+        { code: "11", name: "ジャイアントゲレンデ", level: "black", slope: "34°" },
         { code: "17", name: "ジャイアント七曲りコース", level: "green", slope: "" },
-        { code: "25", name: "ジャイアント連絡コース", level: "green", slope: "" }
+        { code: "25", name: "ジャイアント連絡コース", level: "red", slope: "10°" }
     ],
 
     // --- 第四區：熊之湯 & 横手山・渋峠 (60 ~ 74，依官方高清雪道圖校對) ---
     "60": [
+        { code: "6",  name: "モーグルコース", level: "black", slope: "32°" },
         { code: "7",  name: "第1Aコース", level: "black", slope: "27°" },
         { code: "8",  name: "白樺コース", level: "red", slope: "23°" }
     ],
     "61": [
         { code: "3",  name: "第2Aコース", level: "black", slope: "30°" },
-        { code: "4",  name: "イベントコース", level: "black", slope: "29°" },
         { code: "2",  name: "馬の背コース", level: "red", slope: "27°" },
         { code: "10", name: "第2緩斜面", level: "green", slope: "15°" },
         { code: "9",  name: "林間～第3緩斜面", level: "green", slope: "15°" }
     ],
     "62": [
         { code: "3",  name: "第2Aコース", level: "black", slope: "30°" },
-        { code: "4",  name: "イベントコース", level: "black", slope: "29°" },
         { code: "2",  name: "馬の背コース", level: "red", slope: "27°" },
         { code: "10", name: "第2緩斜面", level: "green", slope: "15°" },
         { code: "9",  name: "林間～第3緩斜面", level: "green", slope: "15°" }
@@ -3005,34 +3012,35 @@ const LIFT_CONNECTED_COURSES = {
         { code: "-",  name: "横手山スキー場連絡コース", level: "green", slope: "" }
     ],
     "65": [
-        { code: "6",  name: "モーグルコース", level: "black", slope: "32°" },
+        { code: "4",  name: "イベントコース", level: "black", slope: "29°" },
         { code: "5",  name: "第4Aコース", level: "black", slope: "27°" },
         { code: "11", name: "第4緩斜面", level: "green", slope: "15°" }
     ],
     "68": [
-        { code: "-",  name: "第1ゲレンデ（1st skiing-slope）", level: "green", slope: "" }
+        { code: "-",  name: "第1ゲレンデ（1st skiing-slope）", level: "green", slope: "10°" }
     ],
     "69": [
-        { code: "-",  name: "ジャンボコース（Jumbo course）", level: "red", slope: "" },
-        { code: "-",  name: "第2ゲレンデ（2nd skiing-slope）", level: "green", slope: "" }
+        { code: "-",  name: "ジャンボコース（Jumbo course）", level: "black", slope: "35°" },
+        { code: "-",  name: "第2ゲレンデ（2nd skiing-slope）", level: "green", slope: "24°" }
     ],
     "70": [
-        { code: "-",  name: "キングコース（King course）", level: "black", slope: "" },
-        { code: "-",  name: "ジャンボコース（Jumbo course）", level: "red", slope: "" },
-        { code: "-",  name: "第2ゲレンデ（2nd skiing-slope）", level: "green", slope: "" }
+        { code: "-",  name: "キングコース（King course）", level: "black", slope: "21°" },
+        { code: "-",  name: "ジャンボコース（Jumbo course）", level: "red", slope: "35°" }
     ],
     "71": [
-        { code: "-",  name: "第4ゲレンデ／海和ゲレンデ", level: "red", slope: "" }
+        { code: "-",  name: "第4ゲレンデ／海和ゲレンデ", level: "black", slope: "20°" },
+        { code: "-",  name: "第4ゲレンデ／海和ゲレンデ", level: "red", slope: "20°" }
     ],
     "72": [
-        { code: "-",  name: "クイーンゲレンデ（Queen skiing-slope）", level: "green", slope: "" }
+        { code: "-",  name: "クイーンゲレンデ（Queen skiing-slope）", level: "green", slope: "17°" }
     ],
     "73": [
-        { code: "-",  name: "クイーンゲレンデ（Queen skiing-slope）", level: "green", slope: "" }
+        { code: "-",  name: "クイーンゲレンデ（Queen skiing-slope）", level: "red", slope: "17°" },
+        { code: "-",  name: "クイーンゲレンデ（Queen skiing-slope）", level: "green", slope: "17°" }
     ],
     "74": [
-        { code: "-",  name: "ウェーバーコース（Weber course）", level: "black", slope: "" },
-        { code: "-",  name: "ゲミュートコース（Gemute course）", level: "green", slope: "" }
+        { code: "-",  name: "ウェーバーコース（Weber course）", level: "red", slope: "25°" },
+        { code: "-",  name: "ゲミュートコース（Gemute course）", level: "red", slope: "20°" }
     ]
 };
 
@@ -3321,6 +3329,16 @@ function updateDashboard(areaKey) {
             transportBox.style.color = 'inherit';
         }
     }
+  const featuredEl = document.getElementById('area-featured');
+if (featuredEl) {
+    if (data.featured && data.featured.trim() !== '') {
+        featuredEl.innerHTML = `<strong>⭐ 精選推薦：</strong><br>${data.featured}`;
+        featuredEl.style.display = 'block';
+    } else {
+        featuredEl.innerHTML = '';
+        featuredEl.style.display = 'none';
+    }
+}
 
     const elevEl = document.getElementById('data-elevation');
     const slopeEl = document.getElementById('data-slope');
@@ -5115,7 +5133,7 @@ function closeJiaobeiModal(event) {
                 <div class="jb-fortune-badge">✨ 聖筊！神明指路 ✨</div>
             </div>
 
-            <h3 class="jb-title">🏆 本日最佳區域 🏆</h3>
+            <h3 class="jb-title">🏆 現主時最佳區域 🏆</h3>
 
             <div id="jb-best-list" class="jb-best-list"></div>
         </div>
