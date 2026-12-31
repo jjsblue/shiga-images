@@ -1,33 +1,33 @@
 {
-  "last_checked": "2026-12-31 15:03 JST",
+  "last_checked": "2026-12-31 16:03 JST",
   "night_ski": [
     "無"
   ],
   "yakebitai": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
-    "temp": "-3°C",
+    "temp": "-6°C",
     "wind": "↗ 1 m/s",
     "snow": "60 cm",
     "snowfall": "0 cm"
   },
   "ichinose": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
-    "temp": "-2°C",
+    "temp": "-5°C",
     "wind": "↗ 2 m/s",
     "snow": "50 cm",
     "snowfall": "0 cm"
   },
   "hasuike": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
-    "temp": "0°C",
+    "temp": "-3°C",
     "wind": "↗ 1 m/s",
     "snow": "-- cm",
     "snowfall": "0 cm"
   },
   "yokoteyama": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
-    "temp": "-1°C",
-    "wind": "↗ 1 m/s",
+    "temp": "-5°C",
+    "wind": "↗ 2 m/s",
     "snow": "25 cm",
     "snowfall": "0 cm"
   },
@@ -61,27 +61,27 @@
       {
         "resort": "奧志賀高原",
         "lift": "奥志賀高原ゴンドラ",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "奧志賀高原",
         "lift": "奥志賀高原第1ペア",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "奧志賀高原",
         "lift": "奥志賀高原第2高速ペア",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "奧志賀高原",
         "lift": "奥志賀高原第3高速ペア",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "奧志賀高原",
         "lift": "奥志賀高原第4ペア",
-        "status": "運行中"
+        "status": "天候暫停"
       }
     ],
     "第二區": [
@@ -108,7 +108,7 @@
       {
         "resort": "東館山",
         "lift": "東館山ゴンドラ",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "寺小屋",
