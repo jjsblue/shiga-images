@@ -1,33 +1,33 @@
 {
-  "last_checked": "2026-12-31 09:03 JST",
+  "last_checked": "2026-12-31 10:03 JST",
   "night_ski": [
     "無"
   ],
   "yakebitai": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
-    "temp": "-8°C",
-    "wind": "↑ 1 m/s",
-    "snow": "60 cm",
+    "temp": "-6°C",
+    "wind": "↗ 1 m/s",
+    "snow": "58 cm",
     "snowfall": "0 cm"
   },
   "ichinose": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
-    "temp": "-8°C",
+    "temp": "-6°C",
     "wind": "↗ 1 m/s",
     "snow": "50 cm",
     "snowfall": "0 cm"
   },
   "hasuike": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
-    "temp": "-6°C",
-    "wind": "↖ 0 m/s",
+    "temp": "-3°C",
+    "wind": "↑ 0 m/s",
     "snow": "-- cm",
     "snowfall": "0 cm"
   },
   "yokoteyama": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
-    "temp": "-8°C",
-    "wind": "↑ 1 m/s",
+    "temp": "-6°C",
+    "wind": "↗ 1 m/s",
     "snow": "25 cm",
     "snowfall": "0 cm"
   },
@@ -252,7 +252,7 @@
       {
         "resort": "橫手山",
         "lift": "横手山第3スカイ",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "橫手山",
