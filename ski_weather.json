@@ -1,62 +1,62 @@
 {
-  "last_checked": "2027-01-01 21:03 JST",
+  "last_checked": "2027-01-02 05:03 JST",
   "night_ski": [
     "無"
   ],
   "yakebitai": {
-    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/400.png",
-    "temp": "-13°C",
-    "wind": "↘ 3 m/s",
+    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
+    "temp": "-17°C",
+    "wind": "↗ 2 m/s",
     "snow": "60 cm",
-    "snowfall": "2 cm"
+    "snowfall": "0.1 cm"
   },
   "ichinose": {
-    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/400.png",
-    "temp": "-13°C",
-    "wind": "↘ 6 m/s",
+    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
+    "temp": "-17°C",
+    "wind": "→ 3 m/s",
     "snow": "50 cm",
-    "snowfall": "2 cm"
+    "snowfall": "0.1 cm"
   },
   "hasuike": {
-    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
-    "temp": "-12°C",
-    "wind": "↘ 5 m/s",
+    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
+    "temp": "-11°C",
+    "wind": "→ 2 m/s",
     "snow": "-- cm",
-    "snowfall": "1 cm"
+    "snowfall": "0.2 cm"
   },
   "yokoteyama": {
-    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
-    "temp": "-15°C",
-    "wind": "↘ 6 m/s",
+    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
+    "temp": "-14°C",
+    "wind": "→ 4 m/s",
     "snow": "25 cm",
-    "snowfall": "1 cm"
+    "snowfall": "0.2 cm"
   },
   "lift_status": {
     "第一區": [
       {
         "resort": "燒額山",
         "lift": "焼額山第1ゴンドラ",
-        "status": "運行休止"
+        "status": "天候暫停"
       },
       {
         "resort": "燒額山",
         "lift": "焼額山第2ゴンドラ",
-        "status": "運行休止"
+        "status": "天候暫停"
       },
       {
         "resort": "燒額山",
         "lift": "焼額山第2高速",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "燒額山",
         "lift": "焼額山第3高速",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "燒額山",
         "lift": "焼額山第4ロマンス",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "奧志賀高原",
