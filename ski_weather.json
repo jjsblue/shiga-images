@@ -1,5 +1,5 @@
 {
-  "last_checked": "2027-01-01 18:03 JST",
+  "last_checked": "2027-01-01 19:03 JST",
   "night_ski": [
     "無"
   ],
@@ -18,8 +18,8 @@
     "snowfall": "4 cm"
   },
   "hasuike": {
-    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/950.png",
-    "temp": "-11°C",
+    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/400.png",
+    "temp": "-12°C",
     "wind": "↘ 6 m/s",
     "snow": "-- cm",
     "snowfall": "3 cm"
