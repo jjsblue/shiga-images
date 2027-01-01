@@ -1,35 +1,35 @@
 {
-  "last_checked": "2027-01-01 09:03 JST",
+  "last_checked": "2027-01-01 10:03 JST",
   "night_ski": [
     "無"
   ],
   "yakebitai": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
-    "temp": "-3°C",
+    "temp": "-4°C",
     "wind": "↗ 2 m/s",
     "snow": "60 cm",
-    "snowfall": "0.1 cm"
+    "snowfall": "0.4 cm"
   },
   "ichinose": {
-    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
-    "temp": "-3°C",
+    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/400.png",
+    "temp": "-4°C",
     "wind": "↗ 3 m/s",
     "snow": "50 cm",
-    "snowfall": "0.1 cm"
+    "snowfall": "0.4 cm"
   },
   "hasuike": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
-    "temp": "-2°C",
+    "temp": "0°C",
     "wind": "→ 2 m/s",
     "snow": "-- cm",
-    "snowfall": "0.1 cm"
+    "snowfall": "0.3 cm"
   },
   "yokoteyama": {
-    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
+    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/400.png",
     "temp": "-3°C",
     "wind": "→ 3 m/s",
     "snow": "25 cm",
-    "snowfall": "0.1 cm"
+    "snowfall": "0.3 cm"
   },
   "lift_status": {
     "第一區": [
@@ -113,12 +113,12 @@
       {
         "resort": "寺小屋",
         "lift": "寺小屋クワッド",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "寺小屋",
         "lift": "寺小屋第1ペア",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "高天原猛獁",
