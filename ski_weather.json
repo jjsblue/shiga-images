@@ -1,35 +1,35 @@
 {
-  "last_checked": "2027-01-01 15:03 JST",
+  "last_checked": "2027-01-01 16:03 JST",
   "night_ski": [
     "無"
   ],
   "yakebitai": {
-    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/400.png",
-    "temp": "-8°C",
-    "wind": "↘ 5 m/s",
+    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/950.png",
+    "temp": "-9°C",
+    "wind": "↘ 4 m/s",
     "snow": "60 cm",
-    "snowfall": "7 cm"
+    "snowfall": "6 cm"
   },
   "ichinose": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/400.png",
-    "temp": "-8°C",
+    "temp": "-9°C",
     "wind": "↘ 7 m/s",
     "snow": "50 cm",
-    "snowfall": "7 cm"
+    "snowfall": "6 cm"
   },
   "hasuike": {
-    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/950.png",
-    "temp": "-6°C",
-    "wind": "↘ 7 m/s",
-    "snow": "-- cm",
-    "snowfall": "6 cm"
-  },
-  "yokoteyama": {
-    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/950.png",
+    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/400.png",
     "temp": "-7°C",
     "wind": "↘ 7 m/s",
+    "snow": "-- cm",
+    "snowfall": "5 cm"
+  },
+  "yokoteyama": {
+    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/400.png",
+    "temp": "-9°C",
+    "wind": "↘ 7 m/s",
     "snow": "25 cm",
-    "snowfall": "6 cm"
+    "snowfall": "5 cm"
   },
   "lift_status": {
     "第一區": [
@@ -143,7 +143,7 @@
       {
         "resort": "一之瀨家庭",
         "lift": "一の瀬クワッド",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "一之瀨家庭",
@@ -200,7 +200,7 @@
       {
         "resort": "巨人 (Giant)",
         "lift": "志賀高原リゾートゴンドラ",
-        "status": "運行中"
+        "status": "運行休止"
       },
       {
         "resort": "巨人 (Giant)",
