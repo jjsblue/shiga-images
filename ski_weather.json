@@ -1,62 +1,62 @@
 {
-  "last_checked": "2027-01-02 08:03 JST",
+  "last_checked": "2027-01-02 09:03 JST",
   "night_ski": [
     "無"
   ],
   "yakebitai": {
-    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
+    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
     "temp": "-13°C",
     "wind": "↗ 2 m/s",
-    "snow": "60 cm",
-    "snowfall": "0.7 cm"
+    "snow": "80 cm",
+    "snowfall": "0.8 cm"
   },
   "ichinose": {
-    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
-    "temp": "-13°C",
-    "wind": "↗ 3 m/s",
+    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
+    "temp": "-11°C",
+    "wind": "↗ 4 m/s",
     "snow": "50 cm",
-    "snowfall": "0.7 cm"
+    "snowfall": "0.8 cm"
   },
   "hasuike": {
-    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
-    "temp": "-9°C",
+    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
+    "temp": "-10°C",
     "wind": "→ 2 m/s",
     "snow": "-- cm",
-    "snowfall": "0.5 cm"
+    "snowfall": "0.6 cm"
   },
   "yokoteyama": {
-    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
-    "temp": "-12°C",
-    "wind": "→ 3 m/s",
+    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/400.png",
+    "temp": "-11°C",
+    "wind": "→ 4 m/s",
     "snow": "25 cm",
-    "snowfall": "0.5 cm"
+    "snowfall": "0.6 cm"
   },
   "lift_status": {
     "第一區": [
       {
         "resort": "燒額山",
         "lift": "焼額山第1ゴンドラ",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "燒額山",
         "lift": "焼額山第2ゴンドラ",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "燒額山",
         "lift": "焼額山第2高速",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "燒額山",
         "lift": "焼額山第3高速",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "燒額山",
         "lift": "焼額山第4ロマンス",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "奧志賀高原",
@@ -66,7 +66,7 @@
       {
         "resort": "奧志賀高原",
         "lift": "奥志賀高原第1ペア",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "奧志賀高原",
@@ -76,24 +76,24 @@
       {
         "resort": "奧志賀高原",
         "lift": "奥志賀高原第3高速ペア",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "奧志賀高原",
         "lift": "奥志賀高原第4ペア",
-        "status": "天候暫停"
+        "status": "運行中"
       }
     ],
     "第二區": [
       {
         "resort": "發哺 BUNA 平",
         "lift": "ブナ平ゴンドラ",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "西館山",
         "lift": "西館山クワッド",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "西館山",
@@ -123,7 +123,7 @@
       {
         "resort": "高天原猛獁",
         "lift": "21B 高天ヶ原第2トリプル",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "高天原猛獁",
@@ -133,27 +133,27 @@
       {
         "resort": "高天原猛獁",
         "lift": "高天ヶ原クワッド",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "冷杉森林貂鼠",
         "lift": "一の瀬第8クワッド",
-        "status": "運行休止"
+        "status": "天候暫停"
       },
       {
         "resort": "一之瀨家庭",
         "lift": "一の瀬クワッド",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "一之瀨家庭",
         "lift": "一の瀬第2ペアA線",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "一之瀨家庭",
         "lift": "一の瀬第2ペアB線",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "一之瀨家庭",
@@ -168,7 +168,7 @@
       {
         "resort": "一之瀨鑽石",
         "lift": "一の瀬ダイヤモンドクワッド",
-        "status": "天候暫停"
+        "status": "運行休止"
       },
       {
         "resort": "一之瀨山神",
@@ -180,17 +180,17 @@
       {
         "resort": "太陽谷",
         "lift": "法坂第1クワッド",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "丸池",
         "lift": "丸池第1トリプルリフト",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "丸池",
         "lift": "丸池第2ペアリフト",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "蓮池",
@@ -200,7 +200,7 @@
       {
         "resort": "巨人 (Giant)",
         "lift": "志賀高原リゾートゴンドラ",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "巨人 (Giant)",
@@ -212,7 +212,7 @@
       {
         "resort": "熊之湯",
         "lift": "熊の湯第1ペア",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "熊之湯",
@@ -222,7 +222,7 @@
       {
         "resort": "熊之湯",
         "lift": "熊の湯第2ペアB線",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "熊之湯",
@@ -242,37 +242,37 @@
       {
         "resort": "橫手山",
         "lift": "横手山第1スカイＢ線",
-        "status": "運行休止"
-      },
-      {
-        "resort": "橫手山",
-        "lift": "横手山第2スカイ",
-        "status": "運行休止"
-      },
-      {
-        "resort": "橫手山",
-        "lift": "横手山第3スカイ",
-        "status": "運行休止"
-      },
-      {
-        "resort": "橫手山",
-        "lift": "横手山第4ペア",
-        "status": "運行休止"
-      },
-      {
-        "resort": "橫手山",
-        "lift": "横手山第5",
         "status": "運行中"
       },
       {
         "resort": "橫手山",
+        "lift": "横手山第2スカイ",
+        "status": "運行中"
+      },
+      {
+        "resort": "橫手山",
+        "lift": "横手山第3スカイ",
+        "status": "運行中"
+      },
+      {
+        "resort": "橫手山",
+        "lift": "横手山第4ペア",
+        "status": "運行中"
+      },
+      {
+        "resort": "橫手山",
+        "lift": "横手山第5",
+        "status": "運行休止"
+      },
+      {
+        "resort": "橫手山",
         "lift": "横手山第6",
-        "status": "天候暫停"
+        "status": "運行休止"
       },
       {
         "resort": "涉峠",
         "lift": "渋峠第１ロマンス",
-        "status": "運行休止"
+        "status": "天候暫停"
       }
     ]
   }
