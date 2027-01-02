@@ -1,5 +1,5 @@
 {
-  "last_checked": "2027-01-02 17:03 JST",
+  "last_checked": "2027-01-02 17:14 JST",
   "night_ski": [
     "無"
   ],
@@ -275,4 +275,7 @@
         "status": "運行中"
       }
     ]
-  }
+  },
+  "forecast_4days": [],
+  "forecast_4days_meta": {}
+}
