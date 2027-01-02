@@ -107,8 +107,11 @@ def should_fetch_tenki_4days(existing_data, now_jst):
 
 
 def translate_tenki_weather(jp_text):
-    """將 tenki.jp 的日文天氣文字翻譯為繁體中文"""
-    t = jp_text.strip()
+    """將 tenki.jp 的日文天氣文字翻譯為繁體中文（先精準對照，再拆解複合詞）"""
+    t = re.sub(r"\s+", "", str(jp_text or "")).strip()
+    if not t:
+        return "--"
+
     exact_map = {
         "晴": "晴",
         "晴れ": "晴",
@@ -116,15 +119,44 @@ def translate_tenki_weather(jp_text):
         "曇り": "多雲",
         "雨": "雨",
         "雪": "雪",
+        "雪のち晴": "雪轉晴",
+        "雪のち曇": "雪轉多雲",
+        "雪のち雨": "雪轉雨",
+        "曇のち晴": "多雲轉晴",
+        "曇のち雪": "多雲轉雪",
+        "曇のち雨": "多雲轉雨",
+        "晴のち曇": "晴轉多雲",
+        "晴のち雪": "晴轉雪",
+        "晴のち雨": "晴轉雨",
+        "雨のち曇": "雨轉多雲",
+        "雨のち雪": "雨轉雪",
+        "雨のち晴": "雨轉晴",
+        "晴時々曇": "晴時多雲",
+        "曇時々晴": "多雲時晴",
+        "曇時々雪": "多雲時雪",
+        "雪時々曇": "雪時多雲",
+        "曇時々雨": "多雲時雨",
+        "雨時々曇": "雨時多雲",
+        "晴一時雨": "晴陣雨",
+        "曇一時雨": "多雲陣雨",
+        "曇一時雪": "多雲短暫雪",
+        "雪一時曇": "雪短暫多雲",
+        "晴一時雪": "晴短暫雪",
+        "雨一時雪": "雨夾雪",
+        "みぞれ": "雨夾雪",
+        "暴風雪": "暴風雪",
     }
     if t in exact_map:
         return exact_map[t]
 
-    t = t.replace("のち", "轉")
+    # 複合詞保底轉換（注意先處理較長的詞，避免「曇」被提前替換）
     t = t.replace("時々", "時")
+    t = t.replace("のち", "轉")
     t = t.replace("一時", "短暫")
-    t = t.replace("晴れ", "晴").replace("曇り", "多雲").replace("曇", "多雲")
-    t = t.replace("みぞれ", "雨夾雪").replace("暴風雪", "暴風雪")
+    t = t.replace("晴れ", "晴")
+    t = t.replace("曇り", "多雲")
+    t = t.replace("曇", "多雲")
+    t = t.replace("みぞれ", "雨夾雪")
     return t
 
 
@@ -143,7 +175,7 @@ def translate_jp_weekday(date_str):
 
 
 def parse_tenki_4days(page):
-    """直接用 page.inner_text('body') 掃描 tenki.jp 畫面純文字，抓前 4 天預報"""
+    """略過當天預報，直接抓 tenki.jp 2週間天気 後面 4 天（日期(星期)、天氣(中文)、最高/最低氣溫）"""
     forecasts = []
     try:
         page.goto(TENKI_URL, wait_until="domcontentloaded", timeout=30000)
@@ -152,16 +184,13 @@ def parse_tenki_4days(page):
         visible_text = page.inner_text("body")
         lines = [line.strip() for line in visible_text.splitlines() if line.strip()]
 
+        raw_days = []
         i = 0
-        while i < len(lines) and len(forecasts) < 4:
-            # 尋找像 "01月02日(土)" 或 "1月2日(土)" 的日期行
+        while i < len(lines) and len(raw_days) < 5:
             if re.match(r"^\d{1,2}月\d{1,2}日[\(（][月火水木金土日][\)）]$", lines[i]):
                 date_raw = lines[i]
                 weather_raw = lines[i + 1] if i + 1 < len(lines) else ""
-                high_raw = ""
-                low_raw = ""
 
-                # 往後找接下來 4 行內的溫度 (例如 "0℃"、"-6℃")
                 temps = []
                 for j in range(i + 1, min(i + 6, len(lines))):
                     t_match = re.findall(r"[−\-+]?\d+\s*[℃°C]", lines[j])
@@ -169,25 +198,26 @@ def parse_tenki_4days(page):
                     if len(temps) >= 2:
                         break
 
-                if len(temps) >= 1:
-                    high_raw = temps[0].replace("℃", "°C").replace("−", "-").replace(" ", "")
-                if len(temps) >= 2:
-                    low_raw = temps[1].replace("℃", "°C").replace("−", "-").replace(" ", "")
+                high_raw = temps[0].replace("℃", "°C").replace("−", "-").replace(" ", "") if len(temps) >= 1 else "--°C"
+                low_raw = temps[1].replace("℃", "°C").replace("−", "-").replace(" ", "") if len(temps) >= 2 else "--°C"
 
-                forecasts.append({
+                raw_days.append({
                     "date": translate_jp_weekday(date_raw),
                     "weather": translate_tenki_weather(weather_raw),
-                    "high": high_raw or "--°C",
-                    "low": low_raw or "--°C",
+                    "high": high_raw,
+                    "low": low_raw,
                 })
                 i += 4
                 continue
             i += 1
 
+        # 略過第 0 筆（當天），只保留後面 4 天
+        forecasts = raw_days[1:5]
+
     except Exception as e:
         print(f"抓取 tenki.jp 4天天氣預報異常: {e}")
 
-    print(f"[tenki.jp] 4天預報結果: {forecasts}")
+    print(f"[tenki.jp] 後4天預報結果: {forecasts}")
     return forecasts
 
 
