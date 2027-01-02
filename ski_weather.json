@@ -1,35 +1,35 @@
 {
-  "last_checked": "2027-01-02 09:03 JST",
+  "last_checked": "2027-01-02 10:03 JST",
   "night_ski": [
     "無"
   ],
   "yakebitai": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
-    "temp": "-13°C",
+    "temp": "-12°C",
     "wind": "↗ 2 m/s",
     "snow": "80 cm",
-    "snowfall": "0.8 cm"
+    "snowfall": "1 cm"
   },
   "ichinose": {
-    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
-    "temp": "-11°C",
+    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/400.png",
+    "temp": "-12°C",
     "wind": "↗ 4 m/s",
     "snow": "50 cm",
-    "snowfall": "0.8 cm"
+    "snowfall": "1 cm"
   },
   "hasuike": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
-    "temp": "-10°C",
-    "wind": "→ 2 m/s",
+    "temp": "-9°C",
+    "wind": "→ 3 m/s",
     "snow": "-- cm",
-    "snowfall": "0.6 cm"
+    "snowfall": "0.8 cm"
   },
   "yokoteyama": {
-    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/400.png",
-    "temp": "-11°C",
+    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
+    "temp": "-12°C",
     "wind": "→ 4 m/s",
     "snow": "25 cm",
-    "snowfall": "0.6 cm"
+    "snowfall": "0.8 cm"
   },
   "lift_status": {
     "第一區": [
@@ -108,7 +108,7 @@
       {
         "resort": "東館山",
         "lift": "東館山ゴンドラ",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "寺小屋",
@@ -138,7 +138,7 @@
       {
         "resort": "冷杉森林貂鼠",
         "lift": "一の瀬第8クワッド",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "一之瀨家庭",
@@ -163,7 +163,7 @@
       {
         "resort": "一之瀨鑽石",
         "lift": "一の瀬ダイヤモンドペア",
-        "status": "天候暫停"
+        "status": "運行中"
       },
       {
         "resort": "一之瀨鑽石",
@@ -173,7 +173,7 @@
       {
         "resort": "一之瀨山神",
         "lift": "一の瀬山の神第2",
-        "status": "天候暫停"
+        "status": "運行中"
       }
     ],
     "第三區": [
@@ -195,7 +195,7 @@
       {
         "resort": "蓮池",
         "lift": "蓮池トリプル",
-        "status": "運行休止"
+        "status": "運行中"
       },
       {
         "resort": "巨人 (Giant)",
