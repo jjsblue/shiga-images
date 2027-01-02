@@ -1104,24 +1104,24 @@
        天氣面板與 4 張雪場卡片樣式
        ========================================= */
     .weather-status-banner {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        background: linear-gradient(180deg, #1e5696 0%, #4dafe8 100%);
-        border: none;
-        border-radius: 14px;
-        padding: 16px 20px;
-        margin-bottom: 16px;
-        gap: 15px;
-        box-shadow: 0 4px 12px rgba(30, 86, 150, 0.2);
-    }
-    .banner-time { display: flex; flex-direction: column; align-items: center; flex: 1; }
-    .banner-time .year { font-size: 0.95em; color: #bae6fd; font-weight: bold; }
-    .banner-time .datetime { font-size: 1.45em; font-weight: 800; color: #ffffff; text-shadow: 0 1px 2px rgba(0,0,0,0.15); }
-    .banner-divider { width: 1.5px; height: 42px; background-color: rgba(255, 255, 255, 0.35); }
-    .banner-night-ski { flex: 1.2; text-align: center; }
-    .night-title { font-size: 0.95em; font-weight: bold; color: #e0f2fe; margin-bottom: 4px; }
-    .night-list { font-size: 0.92em; color: #ffffff; font-weight: 700; line-height: 1.4; }
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(180deg, #1e5696 0%, #4dafe8 100%);
+    border: none;
+    border-radius: 12px;
+    padding: 10px 16px;
+    margin-bottom: 12px;
+    gap: 12px;
+    box-shadow: 0 4px 12px rgba(30, 86, 150, 0.2);
+}
+.banner-time { display: flex; flex-direction: column; align-items: center; flex: 1; }
+.banner-time .year { font-size: 0.82em; color: #bae6fd; font-weight: bold; line-height: 1.15; }
+.banner-time .datetime { font-size: 1.2em; font-weight: 800; color: #ffffff; line-height: 1.2; text-shadow: 0 1px 2px rgba(0,0,0,0.15); }
+.banner-divider { width: 1.5px; height: 30px; background-color: rgba(255, 255, 255, 0.35); flex-shrink: 0; }
+.banner-night-ski { flex: 1.2; text-align: center; }
+.night-title { font-size: 0.84em; font-weight: bold; color: #e0f2fe; margin-bottom: 2px; line-height: 1.15; }
+.night-list { font-size: 0.84em; color: #ffffff; font-weight: 700; line-height: 1.25; }
 
     .weather-cards-grid {
         display: grid;
@@ -1181,6 +1181,74 @@
         .weather-icon { font-size: 1em; }
         .snow-highlight { font-size: 0.95em; }
     }
+/* 2. 志賀高原 4天天氣預報欄框 */
+.forecast-4d-box {
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+.forecast-4d-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.92em;
+    font-weight: 800;
+    color: #1e293b;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    border-bottom: 1.5px solid #e2e8f0;
+}
+.forecast-4d-header a {
+    font-size: 0.78em;
+    color: #0284c7;
+    text-decoration: none;
+    font-weight: 600;
+}
+.forecast-4d-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+.forecast-4d-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 7px 4px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+.f4d-date {
+    font-size: 0.78em;
+    font-weight: 700;
+    color: #334155;
+}
+.f4d-weather {
+    font-size: 0.82em;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.2;
+}
+.f4d-temp {
+    font-size: 0.76em;
+    font-weight: 700;
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+}
+.f4d-high { color: #dc2626; }   /* 最高溫紅色 */
+.f4d-low  { color: #2563eb; }   /* 最低溫藍色 */
+.forecast-4d-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #64748b;
+    font-size: 0.85em;
+    padding: 6px 0;
+}
 
     /* =========================================
        官網風格：Lift map by area
@@ -1826,6 +1894,16 @@
                 <div class="night-list" id="night-ski-list">載入中...</div>
             </div>
         </div>
+      <!-- 新增：志賀高原 4天天氣預報 -->
+<div class="forecast-4d-box">
+    <div class="forecast-4d-header">
+        <span>📅 長野市 4天天氣預報</span>
+        <a href="https://tenki.jp/forecast/3/23/4810/20201/10days.html" target="_blank" rel="noopener noreferrer">tenki.jp ↗</a>
+    </div>
+    <div class="forecast-4d-grid" id="forecast-4d-grid">
+        <div class="forecast-4d-empty">載入 4 天預報中...</div>
+    </div>
+</div>
 
         <div class="weather-cards-grid">
             <div class="weather-spot-card card-zone1" onclick="goToTrailMap('area1')">
@@ -2234,13 +2312,14 @@
                          onmouseover="this.style.opacity='0.8'" 
                          onmouseout="this.style.opacity='1'">
                 </div>
-              <div style="width: 100%; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 2px 8px rgba(0,0,0,0.06);">
-    <iframe 
-        src="https://www.google.com/maps/d/embed?mid=1L1Y3KDcNOTHyOqOftbp2qjSHkNW99KE&ehbc=2E312F" 
-        style="width: 100%; height: 480px; border: 0; display: block;"
-        loading="lazy"
-        allowfullscreen>
-    </iframe>
+              <div style="margin-top: 10px; text-align: center;">
+    <a href="https://maps.app.goo.gl/58KfwsY7dmTXxGh98"
+       target="_blank"
+       rel="noopener noreferrer"
+       style="display: inline-flex; align-items: center; gap: 6px; background-color: #0284c7; color: #ffffff; font-weight: bold; font-size: 0.92rem; padding: 10px 18px; border-radius: 9999px; text-decoration: none;">
+        <span>📍 在 Google Maps 開啟志賀精選地點</span>
+        <span>↗&#xFE0E;</span>
+    </a>
 </div>
              
             </div>
@@ -2267,6 +2346,7 @@
                         <label for="airport-station">搭乘車站</label>
                         <select id="airport-station">
                             <option value="" selected disabled>請選擇...</option>
+                            <option value="新宿">新宿</option>
                             <option value="東京">東京</option>
                             <option value="京成上野">京成上野</option>
                             <option value="成田">成田</option>
@@ -3446,9 +3526,28 @@ document.addEventListener("DOMContentLoaded", function() {
 
             latestLiftStatusCache = data.lift_status || null;
 
+            // 👇 插在這裡（if (!data) 之後、if (nightEl) 之前）
+            const f4dGrid = document.getElementById('forecast-4d-grid');
+            if (f4dGrid) {
+                if (Array.isArray(data.forecast_4days) && data.forecast_4days.length > 0) {
+                    f4dGrid.innerHTML = data.forecast_4days.slice(0, 4).map(item => `
+                        <div class="forecast-4d-item">
+                            <div class="f4d-date">${item.date}</div>
+                            <div class="f4d-weather">${item.weather}</div>
+                            <div class="f4d-temp">
+                                <span class="f4d-high">${item.high}</span>
+                                <span class="f4d-low">${item.low}</span>
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    f4dGrid.innerHTML = '<div class="forecast-4d-empty">目前暫無預報資料</div>';
+                }
+            }
+
             if (nightEl) {
-    nightEl.innerHTML = formatNightSkiHtml(data.night_ski);
-}
+                nightEl.innerHTML = formatNightSkiHtml(data.night_ski);
+            }
 
             cachedLiftStatus = data.lift_status || null;
             renderAreaSpecificLifts(currentSelectedArea);
@@ -3559,153 +3658,170 @@ function formatNightSkiHtml(nightList) {
 // 6. 機場交通時刻表查詢（成田特快 N'EX & 京成 Skyliner）
 // ==========================================
 const AIRPORT_TRAINS = [
-    // --- 東京 → 成田機場 (JR 成田特快 N'EX) ---
-    { line: "N'EX", name: "成田特快 1號", depStation: "東京", depTime: "06:18", tokyo: "06:18 (發車)", ueno: "—", narita: "07:17 (第2・3航廈) / 07:19 (第1航廈)" },
-    { line: "N'EX", name: "成田特快 3號", depStation: "東京", depTime: "07:00", tokyo: "07:00 (發車)", ueno: "—", narita: "07:56 (第2・3航廈) / 07:58 (第1航廈)" },
-    { line: "N'EX", name: "成田特快 5號", depStation: "東京", depTime: "07:31", tokyo: "07:31 (發車)", ueno: "—", narita: "08:34 (第2・3航廈) / 08:36 (第1航廈)" },
-    { line: "N'EX", name: "成田特快 7號", depStation: "東京", depTime: "07:56", tokyo: "07:56 (發車)", ueno: "—", narita: "09:00 (第2・3航廈) / 09:02 (第1航廈)" },
-    { line: "N'EX", name: "成田特快 9號", depStation: "東京", depTime: "08:30", tokyo: "08:30 (發車)", ueno: "—", narita: "09:27 (第2・3航廈) / 09:29 (第1航廈)" },
-    { line: "N'EX", name: "成田特快 11號", depStation: "東京", depTime: "09:00", tokyo: "09:00 (發車)", ueno: "—", narita: "09:56 (第2・3航廈) / 09:58 (第1航廈)" },
-    { line: "N'EX", name: "成田特快 13號", depStation: "東京", depTime: "09:30", tokyo: "09:30 (發車)", ueno: "—", narita: "10:26 (第2・3航廈) / 10:28 (第1航廈)" },
-    { line: "N'EX", name: "成田特快 15號", depStation: "東京", depTime: "10:03", tokyo: "10:03 (發車)", ueno: "—", narita: "10:56 (第2・3航廈) / 10:58 (第1航廈)" },
-    { line: "N'EX", name: "成田特快 17號", depStation: "東京", depTime: "10:33", tokyo: "10:33 (發車)", ueno: "—", narita: "11:25 (第2・3航廈) / 11:27 (第1航廈)" },
-    { line: "N'EX", name: "成田特快 19號", depStation: "東京", depTime: "11:03", tokyo: "11:03 (發車)", ueno: "—", narita: "11:55 (第2・3航廈) / 11:57 (第1航廈)" },
-    { line: "N'EX", name: "成田特快 21號", depStation: "東京", depTime: "11:33", tokyo: "11:33 (發車)", ueno: "—", narita: "12:29 (第2・3航廈) / 12:31 (第1航廈)" },
-    { line: "N'EX", name: "成田特快 23號", depStation: "東京", depTime: "12:03", tokyo: "12:03 (發車)", ueno: "—", narita: "12:56 (第2・3航廈) / 12:58 (第1航廈)" },
-    { line: "N'EX", name: "成田特快 25號", depStation: "東京", depTime: "12:33", tokyo: "12:33 (發車)", ueno: "—", narita: "13:25 (第2・3航廈) / 13:26 (第1航廈)" },
-    { line: "N'EX", name: "成田特快 27號", depStation: "東京", depTime: "13:03", tokyo: "13:03 (發車)", ueno: "—", narita: "13:55 (第2・3航廈) / 13:57 (第1航廈)" },
-    { line: "N'EX", name: "成田特快 29號", depStation: "東京", depTime: "13:33", tokyo: "13:33 (發車)", ueno: "—", narita: "14:29 (第2・3航廈) / 14:31 (第1航廈)" },
-    { line: "N'EX", name: "成田特快 31號", depStation: "東京", depTime: "14:03", tokyo: "14:03 (發車)", ueno: "—", narita: "14:56 (第2・3航廈) / 14:58 (第1航廈)" },
-    { line: "N'EX", name: "成田特快 33號", depStation: "東京", depTime: "14:33", tokyo: "14:33 (發車)", ueno: "—", narita: "15:25 (第2・3航廈) / 15:27 (第1航廈)" },
-    { line: "N'EX", name: "成田特快 35號", depStation: "東京", depTime: "15:03", tokyo: "15:03 (發車)", ueno: "—", narita: "15:55 (第2・3航廈) / 15:57 (第1航廈)" },
-    { line: "N'EX", name: "成田特快 37號", depStation: "東京", depTime: "15:33", tokyo: "15:33 (發車)", ueno: "—", narita: "16:29 (第2・3航廈) / 16:31 (第1航廈)" },
-    { line: "N'EX", name: "成田特快 39號", depStation: "東京", depTime: "16:03", tokyo: "16:03 (發車)", ueno: "—", narita: "16:55 (第2・3航廈) / 16:57 (第1航廈)" },
-    { line: "N'EX", name: "成田特快 41號", depStation: "東京", depTime: "16:33", tokyo: "16:33 (發車)", ueno: "—", narita: "17:27 (第2・3航廈) / 17:29 (第1航廈)" },
-    { line: "N'EX", name: "成田特快 43號", depStation: "東京", depTime: "17:03", tokyo: "17:03 (發車)", ueno: "—", narita: "17:56 (第2・3航廈) / 17:58 (第1航廈)" },
-    { line: "N'EX", name: "成田特快 45號", depStation: "東京", depTime: "17:33", tokyo: "17:33 (發車)", ueno: "—", narita: "18:27 (第2・3航廈) / 18:29 (第1航廈)" },
-    { line: "N'EX", name: "成田特快 47號", depStation: "東京", depTime: "18:03", tokyo: "18:03 (發車)", ueno: "—", narita: "19:04 (第2・3航廈) / 19:06 (第1航廈)" },
-    { line: "N'EX", name: "成田特快 49號", depStation: "東京", depTime: "18:33", tokyo: "18:33 (發車)", ueno: "—", narita: "19:35 (第2・3航廈) / 19:36 (第1航廈)" },
-    { line: "N'EX", name: "成田特快 51號", depStation: "東京", depTime: "19:03", tokyo: "19:03 (發車)", ueno: "—", narita: "20:07 (第2・3航廈) / 20:09 (第1航廈)" },
-    { line: "N'EX", name: "成田特快 53號", depStation: "東京", depTime: "20:03", tokyo: "20:03 (發車)", ueno: "—", narita: "21:11 (第2・3航廈) / 21:13 (第1航廈)" },
+// --- 東京 / 新宿 → 成田機場 (JR 成田特快 N'EX) ---
+    { line: "N'EX", name: "成田特快 1號", depStation: "東京", depTime: "06:18", shinjuku: "05:55 (發車)", tokyo: "06:18 (發車)", ueno: "—", narita: "07:17 (第2・3航廈) / 07:19 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 3號", depStation: "東京", depTime: "07:00", shinjuku: "06:34 (發車)", tokyo: "07:00 (發車)", ueno: "—", narita: "07:56 (第2・3航廈) / 07:58 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 5號", depStation: "東京", depTime: "07:31", shinjuku: "07:07 (發車)", tokyo: "07:31 (發車)", ueno: "—", narita: "08:34 (第2・3航廈) / 08:36 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 7號", depStation: "東京", depTime: "07:56", shinjuku: "07:27 (發車)", tokyo: "07:56 (發車)", ueno: "—", narita: "09:00 (第2・3航廈) / 09:02 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 9號", depStation: "東京", depTime: "08:30", shinjuku: "08:05 (發車)", tokyo: "08:30 (發車)", ueno: "—", narita: "09:27 (第2・3航廈) / 09:29 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 11號", depStation: "東京", depTime: "09:00", shinjuku: "—", tokyo: "09:00 (發車)", ueno: "—", narita: "09:56 (第2・3航廈) / 09:58 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 13號", depStation: "東京", depTime: "09:30", shinjuku: "09:05 (發車)", tokyo: "09:30 (發車)", ueno: "—", narita: "10:26 (第2・3航廈) / 10:28 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 15號", depStation: "東京", depTime: "10:03", shinjuku: "09:39 (發車)", tokyo: "10:03 (發車)", ueno: "—", narita: "10:56 (第2・3航廈) / 10:58 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 17號", depStation: "東京", depTime: "10:33", shinjuku: "10:08 (發車)", tokyo: "10:33 (發車)", ueno: "—", narita: "11:25 (第2・3航廈) / 11:27 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 19號", depStation: "東京", depTime: "11:03", shinjuku: "10:38 (發車)", tokyo: "11:03 (發車)", ueno: "—", narita: "11:55 (第2・3航廈) / 11:57 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 21號", depStation: "東京", depTime: "11:33", shinjuku: "11:08 (發車)", tokyo: "11:33 (發車)", ueno: "—", narita: "12:29 (第2・3航廈) / 12:31 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 23號", depStation: "東京", depTime: "12:03", shinjuku: "11:38 (發車)", tokyo: "12:03 (發車)", ueno: "—", narita: "12:56 (第2・3航廈) / 12:58 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 25號", depStation: "東京", depTime: "12:33", shinjuku: "12:08 (發車)", tokyo: "12:33 (發車)", ueno: "—", narita: "13:25 (第2・3航廈) / 13:26 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 27號", depStation: "東京", depTime: "13:03", shinjuku: "12:38 (發車)", tokyo: "13:03 (發車)", ueno: "—", narita: "13:55 (第2・3航廈) / 13:57 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 29號", depStation: "東京", depTime: "13:33", shinjuku: "13:08 (發車)", tokyo: "13:33 (發車)", ueno: "—", narita: "14:29 (第2・3航廈) / 14:31 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 31號", depStation: "東京", depTime: "14:03", shinjuku: "13:38 (發車)", tokyo: "14:03 (發車)", ueno: "—", narita: "14:56 (第2・3航廈) / 14:58 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 33號", depStation: "東京", depTime: "14:33", shinjuku: "14:08 (發車)", tokyo: "14:33 (發車)", ueno: "—", narita: "15:25 (第2・3航廈) / 15:27 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 35號", depStation: "東京", depTime: "15:03", shinjuku: "14:38 (發車)", tokyo: "15:03 (發車)", ueno: "—", narita: "15:55 (第2・3航廈) / 15:57 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 37號", depStation: "東京", depTime: "15:33", shinjuku: "15:08 (發車)", tokyo: "15:33 (發車)", ueno: "—", narita: "16:29 (第2・3航廈) / 16:31 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 39號", depStation: "東京", depTime: "16:03", shinjuku: "15:38 (發車)", tokyo: "16:03 (發車)", ueno: "—", narita: "16:55 (第2・3航廈) / 16:57 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 41號", depStation: "東京", depTime: "16:33", shinjuku: "16:08 (發車)", tokyo: "16:33 (發車)", ueno: "—", narita: "17:27 (第2・3航廈) / 17:29 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 43號", depStation: "東京", depTime: "17:03", shinjuku: "16:38 (發車)", tokyo: "17:03 (發車)", ueno: "—", narita: "17:56 (第2・3航廈) / 17:58 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 45號", depStation: "東京", depTime: "17:33", shinjuku: "17:09 (發車)", tokyo: "17:33 (發車)", ueno: "—", narita: "18:27 (第2・3航廈) / 18:29 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 47號", depStation: "東京", depTime: "18:03", shinjuku: "17:39 (發車)", tokyo: "18:03 (發車)", ueno: "—", narita: "19:04 (第2・3航廈) / 19:06 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 49號", depStation: "東京", depTime: "18:33", shinjuku: "18:09 (發車)", tokyo: "18:33 (發車)", ueno: "—", narita: "19:35 (第2・3航廈) / 19:36 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 51號", depStation: "東京", depTime: "19:03", shinjuku: "18:39 (發車)", tokyo: "19:03 (發車)", ueno: "—", narita: "20:07 (第2・3航廈) / 20:09 (第1航廈)" },
+    { line: "N'EX", name: "成田特快 53號", depStation: "東京", depTime: "20:03", shinjuku: "19:39 (發車)", tokyo: "20:03 (發車)", ueno: "—", narita: "21:11 (第2・3航廈) / 21:13 (第1航廈)" },
 
     // --- 京成上野 → 成田機場 (京成電鐵 Skyliner) ---
-    { line: "Skyliner", name: "Skyliner 1號", depStation: "京成上野", depTime: "05:40", tokyo: "—", ueno: "05:40 (發車)", narita: "06:21 (第2・3航廈) / 06:24 (第1航廈)" },
-    { line: "Skyliner", name: "Skyliner 3號", depStation: "京成上野", depTime: "06:00", tokyo: "—", ueno: "06:00 (發車)", narita: "06:41 (第2・3航廈) / 06:44 (第1航廈)" },
-    { line: "Skyliner", name: "Skyliner 5號", depStation: "京成上野", depTime: "06:20", tokyo: "—", ueno: "06:20 (發車)", narita: "07:05 (第2・3航廈) / 07:08 (第1航廈)" },
-    { line: "Skyliner", name: "Skyliner 7號", depStation: "京成上野", depTime: "06:40", tokyo: "—", ueno: "06:40 (發車)", narita: "07:23 (第2・3航廈) / 07:27 (第1航廈)" },
-    { line: "Skyliner", name: "Skyliner 9號", depStation: "京成上野", depTime: "07:00", tokyo: "—", ueno: "07:00 (發車)", narita: "07:43 (第2・3航廈) / 07:49 (第1航廈)" },
-    { line: "Skyliner", name: "Skyliner 111號", depStation: "京成上野", depTime: "07:20", tokyo: "—", ueno: "07:20 (發車)", narita: "08:07 (第2・3航廈) / 08:12 (第1航廈)" },
-    { line: "Skyliner", name: "Skyliner 13號", depStation: "京成上野", depTime: "07:40", tokyo: "—", ueno: "07:40 (發車)", narita: "08:24 (第2・3航廈) / 08:27 (第1航廈)" },
-    { line: "Skyliner", name: "Skyliner 15號", depStation: "京成上野", depTime: "08:00", tokyo: "—", ueno: "08:00 (發車)", narita: "08:41 (第2・3航廈) / 08:44 (第1航廈)" },
-    { line: "Skyliner", name: "Skyliner 117號", depStation: "京成上野", depTime: "08:17", tokyo: "—", ueno: "08:17 (發車)", narita: "09:04 (第2・3航廈) / 09:07 (第1航廈)" },
-    { line: "Skyliner", name: "Skyliner 19號", depStation: "京成上野", depTime: "08:40", tokyo: "—", ueno: "08:40 (發車)", narita: "09:21 (第2・3航廈) / 09:25 (第1航廈)" },
-    { line: "Skyliner", name: "Skyliner 21號", depStation: "京成上野", depTime: "09:00", tokyo: "—", ueno: "09:00 (發車)", narita: "09:42 (第2・3航廈) / 09:44 (第1航廈)" },
-    { line: "Skyliner", name: "Skyliner 123號", depStation: "京成上野", depTime: "09:17", tokyo: "—", ueno: "09:17 (發車)", narita: "10:05 (第2・3航廈) / 10:08 (第1航廈)" },
-    { line: "Skyliner", name: "Skyliner 25號", depStation: "京成上野", depTime: "09:40", tokyo: "—", ueno: "09:40 (發車)", narita: "10:21 (第2・3航廈) / 10:23 (第1航廈)" },
-    { line: "Skyliner", name: "Skyliner 127號", depStation: "京成上野", depTime: "10:00", tokyo: "—", ueno: "10:00 (發車)", narita: "10:53 (第2・3航廈) / 10:57 (第1航廈)" },
-    { line: "Skyliner", name: "Skyliner 29號", depStation: "京成上野", depTime: "10:20", tokyo: "—", ueno: "10:20 (發車)", narita: "11:01 (第2・3航廈) / 11:04 (第1航廈)" },
-    { line: "Skyliner", name: "Skyliner 131號", depStation: "京成上野", depTime: "10:37", tokyo: "—", ueno: "10:37 (發車)", narita: "11:25 (第2・3航廈) / 11:28 (第1航廈)" },
-    { line: "Skyliner", name: "Skyliner 33號", depStation: "京成上野", depTime: "11:00", tokyo: "—", ueno: "11:00 (發車)", narita: "11:41 (第2・3航廈) / 11:43 (第1航廈)" },
-    { line: "Skyliner", name: "Skyliner 35號", depStation: "京成上野", depTime: "11:20", tokyo: "—", ueno: "11:20 (發車)", narita: "12:01 (第2・3航廈) / 12:03 (第1航廈)" },
-    { line: "Skyliner", name: "Skyliner 137號", depStation: "京成上野", depTime: "11:37", tokyo: "—", ueno: "11:37 (發車)", narita: "12:25 (第2・3航廈) / 12:27 (第1航廈)" },
-    { line: "Skyliner", name: "Skyliner 39號", depStation: "京成上野", depTime: "12:00", tokyo: "—", ueno: "12:00 (發車)", narita: "12:41 (第2・3航廈) / 12:43 (第1航廈)" },
-    { line: "Skyliner", name: "Skyliner 41號", depStation: "京成上野", depTime: "12:20", tokyo: "—", ueno: "12:20 (發車)", narita: "13:01 (第2・3航廈) / 13:03 (第1航廈)" },
-    { line: "Skyliner", name: "Skyliner 143號", depStation: "京成上野", depTime: "12:37", tokyo: "—", ueno: "12:37 (發車)", narita: "13:25 (第2・3航廈) / 13:28 (第1航廈)" },
-    { line: "Skyliner", name: "Skyliner 45號", depStation: "京成上野", depTime: "13:00", tokyo: "—", ueno: "13:00 (發車)", narita: "13:41 (第2・3航廈) / 13:43 (第1航廈)" },
-    { line: "Skyliner", name: "Skyliner 47號", depStation: "京成上野", depTime: "13:20", tokyo: "—", ueno: "13:20 (發車)", narita: "14:01 (第2・3航廈) / 14:03 (第1航廈)" },
-    { line: "Skyliner", name: "Skyliner 149號", depStation: "京成上野", depTime: "13:37", tokyo: "—", ueno: "13:37 (發車)", narita: "14:25 (第2・3航廈) / 14:27 (第1航廈)" },
-    { line: "Skyliner", name: "Skyliner 51號", depStation: "京成上野", depTime: "14:00", tokyo: "—", ueno: "14:00 (發車)", narita: "14:41 (第2・3航廈) / 14:43 (第1航廈)" },
-    { line: "Skyliner", name: "Skyliner 53號", depStation: "京成上野", depTime: "14:20", tokyo: "—", ueno: "14:20 (發車)", narita: "15:01 (第2・3航廈) / 15:03 (第1航廈)" },
-    { line: "Skyliner", name: "Skyliner 155號", depStation: "京成上野", depTime: "14:37", tokyo: "—", ueno: "14:37 (發車)", narita: "15:25 (第2・3航廈) / 15:28 (第1航廈)" },
-    { line: "Skyliner", name: "Skyliner 57號", depStation: "京成上野", depTime: "15:00", tokyo: "—", ueno: "15:00 (發車)", narita: "15:41 (第2・3航廈) / 15:43 (第1航廈)" },
-    { line: "Skyliner", name: "Skyliner 59號", depStation: "京成上野", depTime: "15:20", tokyo: "—", ueno: "15:20 (發車)", narita: "16:01 (第2・3航廈) / 16:03 (第1航廈)" },
-    { line: "Skyliner", name: "Skyliner 161號", depStation: "京成上野", depTime: "15:37", tokyo: "—", ueno: "15:37 (發車)", narita: "16:25 (第2・3航廈) / 16:29 (第1航廈)" },
-    { line: "Skyliner", name: "Skyliner 63號", depStation: "京成上野", depTime: "16:00", tokyo: "—", ueno: "16:00 (發車)", narita: "16:41 (第2・3航廈) / 16:43 (第1航廈)" },
-    { line: "Skyliner", name: "Skyliner 65號", depStation: "京成上野", depTime: "16:20", tokyo: "—", ueno: "16:20 (發車)", narita: "17:01 (第2・3航廈) / 17:03 (第1航廈)" },
-    { line: "Skyliner", name: "Skyliner 67號", depStation: "京成上野", depTime: "16:40", tokyo: "—", ueno: "16:40 (發車)", narita: "17:22 (第2・3航廈) / 17:25 (第1航廈)" },
-    { line: "Skyliner", name: "Skyliner 69號", depStation: "京成上野", depTime: "17:00", tokyo: "—", ueno: "17:00 (發車)", narita: "17:42 (第2・3航廈) / 17:45 (第1航廈)" },
-    { line: "Skyliner", name: "Skyliner 71號", depStation: "京成上野", depTime: "17:20", tokyo: "—", ueno: "17:20 (發車)", narita: "18:01 (第2・3航廈) / 18:03 (第1航廈)" },
-    { line: "Skyliner", name: "Skyliner 73號", depStation: "京成上野", depTime: "17:40", tokyo: "—", ueno: "17:40 (發車)", narita: "18:27 (第2・3航廈) / 18:29 (第1航廈)" },
-    { line: "Skyliner", name: "Skyliner 75號", depStation: "京成上野", depTime: "18:20", tokyo: "—", ueno: "18:20 (發車)", narita: "19:01 (第2・3航廈) / 19:04 (第1航廈)" },
-    { line: "Skyliner", name: "Skyliner 77號", depStation: "京成上野", depTime: "19:00", tokyo: "—", ueno: "19:00 (發車)", narita: "19:42 (第2・3航廈) / 19:45 (第1航廈)" },
-    { line: "Skyliner", name: "Skyliner 79號", depStation: "京成上野", depTime: "19:40", tokyo: "—", ueno: "19:40 (發車)", narita: "20:23 (第2・3航廈) / 20:26 (第1航廈)" },
-    { line: "Skyliner", name: "Skyliner 81號", depStation: "京成上野", depTime: "20:20", tokyo: "—", ueno: "20:20 (發車)", narita: "21:01 (第2・3航廈) / 21:04 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 1號", depStation: "京成上野", depTime: "05:40", shinjuku: "—", tokyo: "—", ueno: "05:40 (發車)", narita: "06:21 (第2・3航廈) / 06:24 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 3號", depStation: "京成上野", depTime: "06:00", shinjuku: "—", tokyo: "—", ueno: "06:00 (發車)", narita: "06:41 (第2・3航廈) / 06:44 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 5號", depStation: "京成上野", depTime: "06:20", shinjuku: "—", tokyo: "—", ueno: "06:20 (發車)", narita: "07:05 (第2・3航廈) / 07:08 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 7號", depStation: "京成上野", depTime: "06:40", shinjuku: "—", tokyo: "—", ueno: "06:40 (發車)", narita: "07:23 (第2・3航廈) / 07:27 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 9號", depStation: "京成上野", depTime: "07:00", shinjuku: "—", tokyo: "—", ueno: "07:00 (發車)", narita: "07:43 (第2・3航廈) / 07:49 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 111號", depStation: "京成上野", depTime: "07:20", shinjuku: "—", tokyo: "—", ueno: "07:20 (發車)", narita: "08:07 (第2・3航廈) / 08:12 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 13號", depStation: "京成上野", depTime: "07:40", shinjuku: "—", tokyo: "—", ueno: "07:40 (發車)", narita: "08:24 (第2・3航廈) / 08:27 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 15號", depStation: "京成上野", depTime: "08:00", shinjuku: "—", tokyo: "—", ueno: "08:00 (發車)", narita: "08:41 (第2・3航廈) / 08:44 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 117號", depStation: "京成上野", depTime: "08:17", shinjuku: "—", tokyo: "—", ueno: "08:17 (發車)", narita: "09:04 (第2・3航廈) / 09:07 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 19號", depStation: "京成上野", depTime: "08:40", shinjuku: "—", tokyo: "—", ueno: "08:40 (發車)", narita: "09:21 (第2・3航廈) / 09:25 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 21號", depStation: "京成上野", depTime: "09:00", shinjuku: "—", tokyo: "—", ueno: "09:00 (發車)", narita: "09:42 (第2・3航廈) / 09:44 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 123號", depStation: "京成上野", depTime: "09:17", shinjuku: "—", tokyo: "—", ueno: "09:17 (發車)", narita: "10:05 (第2・3航廈) / 10:08 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 25號", depStation: "京成上野", depTime: "09:40", shinjuku: "—", tokyo: "—", ueno: "09:40 (發車)", narita: "10:21 (第2・3航廈) / 10:23 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 127號", depStation: "京成上野", depTime: "10:00", shinjuku: "—", tokyo: "—", ueno: "10:00 (發車)", narita: "10:53 (第2・3航廈) / 10:57 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 29號", depStation: "京成上野", depTime: "10:20", shinjuku: "—", tokyo: "—", ueno: "10:20 (發車)", narita: "11:01 (第2・3航廈) / 11:04 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 131號", depStation: "京成上野", depTime: "10:37", shinjuku: "—", tokyo: "—", ueno: "10:37 (發車)", narita: "11:25 (第2・3航廈) / 11:28 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 33號", depStation: "京成上野", depTime: "11:00", shinjuku: "—", tokyo: "—", ueno: "11:00 (發車)", narita: "11:41 (第2・3航廈) / 11:43 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 35號", depStation: "京成上野", depTime: "11:20", shinjuku: "—", tokyo: "—", ueno: "11:20 (發車)", narita: "12:01 (第2・3航廈) / 12:03 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 137號", depStation: "京成上野", depTime: "11:37", shinjuku: "—", tokyo: "—", ueno: "11:37 (發車)", narita: "12:25 (第2・3航廈) / 12:27 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 39號", depStation: "京成上野", depTime: "12:00", shinjuku: "—", tokyo: "—", ueno: "12:00 (發車)", narita: "12:41 (第2・3航廈) / 12:43 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 41號", depStation: "京成上野", depTime: "12:20", shinjuku: "—", tokyo: "—", ueno: "12:20 (發車)", narita: "13:01 (第2・3航廈) / 13:03 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 143號", depStation: "京成上野", depTime: "12:37", shinjuku: "—", tokyo: "—", ueno: "12:37 (發車)", narita: "13:25 (第2・3航廈) / 13:28 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 45號", depStation: "京成上野", depTime: "13:00", shinjuku: "—", tokyo: "—", ueno: "13:00 (發車)", narita: "13:41 (第2・3航廈) / 13:43 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 47號", depStation: "京成上野", depTime: "13:20", shinjuku: "—", tokyo: "—", ueno: "13:20 (發車)", narita: "14:01 (第2・3航廈) / 14:03 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 149號", depStation: "京成上野", depTime: "13:37", shinjuku: "—", tokyo: "—", ueno: "13:37 (發車)", narita: "14:25 (第2・3航廈) / 14:27 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 51號", depStation: "京成上野", depTime: "14:00", shinjuku: "—", tokyo: "—", ueno: "14:00 (發車)", narita: "14:41 (第2・3航廈) / 14:43 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 53號", depStation: "京成上野", depTime: "14:20", shinjuku: "—", tokyo: "—", ueno: "14:20 (發車)", narita: "15:01 (第2・3航廈) / 15:03 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 155號", depStation: "京成上野", depTime: "14:37", shinjuku: "—", tokyo: "—", ueno: "14:37 (發車)", narita: "15:25 (第2・3航廈) / 15:28 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 57號", depStation: "京成上野", depTime: "15:00", shinjuku: "—", tokyo: "—", ueno: "15:00 (發車)", narita: "15:41 (第2・3航廈) / 15:43 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 59號", depStation: "京成上野", depTime: "15:20", shinjuku: "—", tokyo: "—", ueno: "15:20 (發車)", narita: "16:01 (第2・3航廈) / 16:03 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 161號", depStation: "京成上野", depTime: "15:37", shinjuku: "—", tokyo: "—", ueno: "15:37 (發車)", narita: "16:25 (第2・3航廈) / 16:29 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 63號", depStation: "京成上野", depTime: "16:00", shinjuku: "—", tokyo: "—", ueno: "16:00 (發車)", narita: "16:41 (第2・3航廈) / 16:43 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 65號", depStation: "京成上野", depTime: "16:20", shinjuku: "—", tokyo: "—", ueno: "16:20 (發車)", narita: "17:01 (第2・3航廈) / 17:03 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 67號", depStation: "京成上野", depTime: "16:40", shinjuku: "—", tokyo: "—", ueno: "16:40 (發車)", narita: "17:22 (第2・3航廈) / 17:25 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 69號", depStation: "京成上野", depTime: "17:00", shinjuku: "—", tokyo: "—", ueno: "17:00 (發車)", narita: "17:42 (第2・3航廈) / 17:45 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 71號", depStation: "京成上野", depTime: "17:20", shinjuku: "—", tokyo: "—", ueno: "17:20 (發車)", narita: "18:01 (第2・3航廈) / 18:03 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 73號", depStation: "京成上野", depTime: "17:40", shinjuku: "—", tokyo: "—", ueno: "17:40 (發車)", narita: "18:27 (第2・3航廈) / 18:29 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 75號", depStation: "京成上野", depTime: "18:20", shinjuku: "—", tokyo: "—", ueno: "18:20 (發車)", narita: "19:01 (第2・3航廈) / 19:04 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 77號", depStation: "京成上野", depTime: "19:00", shinjuku: "—", tokyo: "—", ueno: "19:00 (發車)", narita: "19:42 (第2・3航廈) / 19:45 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 79號", depStation: "京成上野", depTime: "19:40", shinjuku: "—", tokyo: "—", ueno: "19:40 (發車)", narita: "20:23 (第2・3航廈) / 20:26 (第1航廈)" },
+    { line: "Skyliner", name: "Skyliner 81號", depStation: "京成上野", depTime: "20:20", shinjuku: "—", tokyo: "—", ueno: "20:20 (發車)", narita: "21:01 (第2・3航廈) / 21:04 (第1航廈)" },
 
-    // --- 成田機場 → 東京 / 京成上野 (Skyliner & N'EX) ---
-    { line: "Skyliner", name: "Skyliner 2號", depStation: "成田", depTime: "07:23", tokyo: "—", ueno: "08:29 (抵達)", narita: "07:23 (第1航廈) / 07:27 (第2・3航廈)" },
-    { line: "N'EX", name: "成田特快 2號", depStation: "成田", depTime: "07:37", tokyo: "08:54 (抵達)", ueno: "—", narita: "07:37 (第1航廈) / 07:40 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 4號", depStation: "成田", depTime: "08:12", tokyo: "—", ueno: "09:16 (抵達)", narita: "08:12 (第1航廈) / 08:16 (第2・3航廈)" },
-    { line: "N'EX", name: "成田特快 4號", depStation: "成田", depTime: "08:12", tokyo: "09:22 (抵達)", ueno: "—", narita: "08:12 (第1航廈) / 08:15 (第2・3航廈)" },
-    { line: "N'EX", name: "成田特快 6號", depStation: "成田", depTime: "08:49", tokyo: "09:56 (抵達)", ueno: "—", narita: "08:49 (第1航廈) / 08:53 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 6號", depStation: "成田", depTime: "09:07", tokyo: "—", ueno: "10:02 (抵達)", narita: "09:07 (第1航廈) / 09:11 (第2・3航廈)" },
-    { line: "N'EX", name: "成田特快 8號", depStation: "成田", depTime: "09:16", tokyo: "10:19 (抵達)", ueno: "—", narita: "09:16 (第1航廈) / 09:20 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 8號", depStation: "成田", depTime: "09:36", tokyo: "—", ueno: "10:27 (抵達)", narita: "09:36 (第1航廈) / 09:42 (第2・3航廈)" },
-    { line: "N'EX", name: "成田特快 10號", depStation: "成田", depTime: "09:46", tokyo: "10:47 (抵達)", ueno: "—", narita: "09:46 (第1航廈) / 09:49 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 10號", depStation: "成田", depTime: "09:53", tokyo: "—", ueno: "10:44 (抵達)", narita: "09:53 (第1航廈) / 09:56 (第2・3航廈)" },
-    { line: "N'EX", name: "成田特快 12號", depStation: "成田", depTime: "10:15", tokyo: "11:17 (抵達)", ueno: "—", narita: "10:15 (第1航廈) / 10:18 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 12號", depStation: "成田", depTime: "10:19", tokyo: "—", ueno: "11:07 (抵達)", narita: "10:19 (第1航廈) / 10:22 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 114號", depStation: "成田", depTime: "10:33", tokyo: "—", ueno: "11:25 (抵達)", narita: "10:33 (第1航廈) / 10:37 (第2・3航廈)" },
-    { line: "N'EX", name: "成田特快 14號", depStation: "成田", depTime: "10:45", tokyo: "11:46 (抵達)", ueno: "—", narita: "10:45 (第1航廈) / 10:48 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 16號", depStation: "成田", depTime: "10:59", tokyo: "—", ueno: "11:43 (抵達)", narita: "10:59 (第1航廈) / 11:02 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 118號", depStation: "成田", depTime: "11:13", tokyo: "—", ueno: "12:06 (抵達)", narita: "11:13 (第1航廈) / 11:16 (第2・3航廈)" },
-    { line: "N'EX", name: "成田特快 16號", depStation: "成田", depTime: "11:14", tokyo: "12:17 (抵達)", ueno: "—", narita: "11:14 (第1航廈) / 11:18 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 20號", depStation: "成田", depTime: "11:39", tokyo: "—", ueno: "12:23 (抵達)", narita: "11:39 (第1航廈) / 11:42 (第2・3航廈)" },
-    { line: "N'EX", name: "成田特快 18號", depStation: "成田", depTime: "11:44", tokyo: "12:46 (抵達)", ueno: "—", narita: "11:44 (第1航廈) / 11:48 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 22號", depStation: "成田", depTime: "11:59", tokyo: "—", ueno: "12:43 (抵達)", narita: "11:59 (第1航廈) / 12:02 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 124號", depStation: "成田", depTime: "12:13", tokyo: "—", ueno: "13:06 (抵達)", narita: "12:13 (第1航廈) / 12:16 (第2・3航廈)" },
-    { line: "N'EX", name: "成田特快 20號", depStation: "成田", depTime: "12:20", tokyo: "13:17 (抵達)", ueno: "—", narita: "12:20 (第1航廈) / 12:23 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 26號", depStation: "成田", depTime: "12:39", tokyo: "—", ueno: "13:23 (抵達)", narita: "12:39 (第1航廈) / 12:42 (第2・3航廈)" },
-    { line: "N'EX", name: "成田特快 22號", depStation: "成田", depTime: "12:45", tokyo: "13:47 (抵達)", ueno: "—", narita: "12:45 (第1航廈) / 12:49 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 28號", depStation: "成田", depTime: "12:59", tokyo: "—", ueno: "13:43 (抵達)", narita: "12:59 (第1航廈) / 13:02 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 130號", depStation: "成田", depTime: "13:13", tokyo: "—", ueno: "14:06 (抵達)", narita: "13:13 (第1航廈) / 13:16 (第2・3航廈)" },
-    { line: "N'EX", name: "成田特快 24號", depStation: "成田", depTime: "13:14", tokyo: "14:17 (抵達)", ueno: "—", narita: "13:14 (第1航廈) / 13:17 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 32號", depStation: "成田", depTime: "13:39", tokyo: "—", ueno: "14:23 (抵達)", narita: "13:39 (第1航廈) / 13:42 (第2・3航廈)" },
-    { line: "N'EX", name: "成田特快 26號", depStation: "成田", depTime: "13:44", tokyo: "14:47 (抵達)", ueno: "—", narita: "13:44 (第1航廈) / 13:48 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 34號", depStation: "成田", depTime: "13:59", tokyo: "—", ueno: "14:43 (抵達)", narita: "13:59 (第1航廈) / 14:02 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 136號", depStation: "成田", depTime: "14:13", tokyo: "—", ueno: "15:06 (抵達)", narita: "14:13 (第1航廈) / 14:16 (第2・3航廈)" },
-    { line: "N'EX", name: "成田特快 28號", depStation: "成田", depTime: "14:20", tokyo: "15:18 (抵達)", ueno: "—", narita: "14:20 (第1航廈) / 14:23 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 38號", depStation: "成田", depTime: "14:39", tokyo: "—", ueno: "15:23 (抵達)", narita: "14:39 (第1航廈) / 14:42 (第2・3航廈)" },
-    { line: "N'EX", name: "成田特快 30號", depStation: "成田", depTime: "14:45", tokyo: "15:47 (抵達)", ueno: "—", narita: "14:45 (第1航廈) / 14:49 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 40號", depStation: "成田", depTime: "14:59", tokyo: "—", ueno: "15:43 (抵達)", narita: "14:59 (第1航廈) / 15:02 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 142號", depStation: "成田", depTime: "15:13", tokyo: "—", ueno: "16:06 (抵達)", narita: "15:13 (第1航廈) / 15:16 (第2・3航廈)" },
-    { line: "N'EX", name: "成田特快 32號", depStation: "成田", depTime: "15:14", tokyo: "16:18 (抵達)", ueno: "—", narita: "15:14 (第1航廈) / 15:18 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 44號", depStation: "成田", depTime: "15:39", tokyo: "—", ueno: "16:24 (抵達)", narita: "15:39 (第1航廈) / 15:42 (第2・3航廈)" },
-    { line: "N'EX", name: "成田特快 34號", depStation: "成田", depTime: "15:44", tokyo: "16:47 (抵達)", ueno: "—", narita: "15:44 (第1航廈) / 15:48 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 46號", depStation: "成田", depTime: "15:59", tokyo: "—", ueno: "16:43 (抵達)", narita: "15:59 (第1航廈) / 16:02 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 148號", depStation: "成田", depTime: "16:13", tokyo: "—", ueno: "17:10 (抵達)", narita: "16:13 (第1航廈) / 16:16 (第2・3航廈)" },
-    { line: "N'EX", name: "成田特快 36號", depStation: "成田", depTime: "16:19", tokyo: "17:22 (抵達)", ueno: "—", narita: "16:19 (第1航廈) / 16:23 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 50號", depStation: "成田", depTime: "16:39", tokyo: "—", ueno: "17:24 (抵達)", narita: "16:39 (第1航廈) / 16:42 (第2・3航廈)" },
-    { line: "N'EX", name: "成田特快 38號", depStation: "成田", depTime: "16:44", tokyo: "17:47 (抵達)", ueno: "—", narita: "16:44 (第1航廈) / 16:48 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 52號", depStation: "成田", depTime: "16:59", tokyo: "—", ueno: "17:43 (抵達)", narita: "16:59 (第1航廈) / 17:02 (第2・3航廈)" },
-    { line: "N'EX", name: "成田特快 40號", depStation: "成田", depTime: "17:16", tokyo: "18:20 (抵達)", ueno: "—", narita: "17:16 (第1航廈) / 17:19 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 154號", depStation: "成田", depTime: "17:19", tokyo: "—", ueno: "18:07 (抵達)", narita: "17:19 (第1航廈) / 17:22 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 56號", depStation: "成田", depTime: "17:39", tokyo: "—", ueno: "18:24 (抵達)", narita: "17:39 (第1航廈) / 17:43 (第2・3航廈)" },
-    { line: "N'EX", name: "成田特快 42號", depStation: "成田", depTime: "17:45", tokyo: "18:50 (抵達)", ueno: "—", narita: "17:45 (第1航廈) / 17:48 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 58號", depStation: "成田", depTime: "17:59", tokyo: "—", ueno: "18:48 (抵達)", narita: "17:59 (第1航廈) / 18:03 (第2・3航廈)" },
-    { line: "N'EX", name: "成田特快 44號", depStation: "成田", depTime: "18:15", tokyo: "19:21 (抵達)", ueno: "—", narita: "18:15 (第1航廈) / 18:19 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 160號", depStation: "成田", depTime: "18:15", tokyo: "—", ueno: "19:11 (抵達)", narita: "18:15 (第1航廈) / 18:18 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 62號", depStation: "成田", depTime: "18:40", tokyo: "—", ueno: "19:27 (抵達)", narita: "18:40 (第1航廈) / 18:43 (第2・3航廈)" },
-    { line: "N'EX", name: "成田特快 46號", depStation: "成田", depTime: "18:45", tokyo: "19:47 (抵達)", ueno: "—", narita: "18:45 (第1航廈) / 18:48 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 64號", depStation: "成田", depTime: "19:00", tokyo: "—", ueno: "19:49 (抵達)", narita: "19:00 (第1航廈) / 19:03 (第2・3航廈)" },
-    { line: "N'EX", name: "成田特快 48號", depStation: "成田", depTime: "19:17", tokyo: "20:15 (抵達)", ueno: "—", narita: "19:17 (第1航廈) / 19:20 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 166號", depStation: "成田", depTime: "19:20", tokyo: "—", ueno: "20:10 (抵達)", narita: "19:20 (第1航廈) / 19:23 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 68號", depStation: "成田", depTime: "19:40", tokyo: "—", ueno: "20:25 (抵達)", narita: "19:40 (第1航廈) / 19:44 (第2・3航廈)" },
-    { line: "N'EX", name: "成田特快 50號", depStation: "成田", depTime: "19:49", tokyo: "20:53 (抵達)", ueno: "—", narita: "19:49 (第1航廈) / 19:53 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 70號", depStation: "成田", depTime: "20:00", tokyo: "—", ueno: "20:45 (抵達)", narita: "20:00 (第1航廈) / 20:04 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 172號", depStation: "成田", depTime: "20:30", tokyo: "—", ueno: "21:20 (抵達)", narita: "20:30 (第1航廈) / 20:34 (第2・3航廈)" },
-    { line: "N'EX", name: "成田特快 52號", depStation: "成田", depTime: "20:44", tokyo: "21:45 (抵達)", ueno: "—", narita: "20:44 (第1航廈) / 20:47 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 74號", depStation: "成田", depTime: "21:00", tokyo: "—", ueno: "21:47 (抵達)", narita: "21:00 (第1航廈) / 21:03 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 76號", depStation: "成田", depTime: "21:30", tokyo: "—", ueno: "22:16 (抵達)", narita: "21:30 (第1航廈) / 21:33 (第2・3航廈)" },
-    { line: "N'EX", name: "成田特快 54號", depStation: "成田", depTime: "21:44", tokyo: "22:39 (抵達)", ueno: "—", narita: "21:44 (第1航廈) / 21:47 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 178號", depStation: "成田", depTime: "22:00", tokyo: "—", ueno: "22:48 (抵達)", narita: "22:00 (第1航廈) / 22:03 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 180號", depStation: "成田", depTime: "22:20", tokyo: "—", ueno: "23:08 (抵達)", narita: "22:20 (第1航廈) / 22:23 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 182號", depStation: "成田", depTime: "22:40", tokyo: "—", ueno: "23:29 (抵達)", narita: "22:40 (第1航廈) / 22:43 (第2・3航廈)" },
-    { line: "Skyliner", name: "Skyliner 184號", depStation: "成田", depTime: "23:00", tokyo: "—", ueno: "23:48 (抵達)", narita: "23:00 (第1航廈) / 23:03 (第2・3航廈)" }
+    // --- 成田機場 → 東京 / 新宿 / 京成上野 (Skyliner & N'EX) ---
+    { line: "Skyliner", name: "Skyliner 2號", depStation: "成田", depTime: "07:23", shinjuku: "—", tokyo: "—", ueno: "08:29 (抵達)", narita: "07:23 (第1航廈) / 07:27 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 2號", depStation: "成田", depTime: "07:37", shinjuku: "09:18 (抵達)", tokyo: "08:54 (抵達)", ueno: "—", narita: "07:37 (第1航廈) / 07:40 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 4號", depStation: "成田", depTime: "08:12", shinjuku: "—", tokyo: "—", ueno: "09:16 (抵達)", narita: "08:12 (第1航廈) / 08:16 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 4號", depStation: "成田", depTime: "08:12", shinjuku: "09:45 (抵達)", tokyo: "09:22 (抵達)", ueno: "—", narita: "08:12 (第1航廈) / 08:15 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 6號", depStation: "成田", depTime: "08:49", shinjuku: "10:20 (抵達)", tokyo: "09:56 (抵達)", ueno: "—", narita: "08:49 (第1航廈) / 08:53 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 6號", depStation: "成田", depTime: "09:07", shinjuku: "—", tokyo: "—", ueno: "10:02 (抵達)", narita: "09:07 (第1航廈) / 09:11 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 8號", depStation: "成田", depTime: "09:16", shinjuku: "10:41 (抵達)", tokyo: "10:19 (抵達)", ueno: "—", narita: "09:16 (第1航廈) / 09:20 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 8號", depStation: "成田", depTime: "09:36", shinjuku: "—", tokyo: "—", ueno: "10:27 (抵達)", narita: "09:36 (第1航廈) / 09:42 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 10號", depStation: "成田", depTime: "09:46", shinjuku: "11:11 (抵達)", tokyo: "10:47 (抵達)", ueno: "—", narita: "09:46 (第1航廈) / 09:49 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 10號", depStation: "成田", depTime: "09:53", shinjuku: "—", tokyo: "—", ueno: "10:44 (抵達)", narita: "09:53 (第1航廈) / 09:56 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 12號", depStation: "成田", depTime: "10:15", shinjuku: "11:41 (抵達)", tokyo: "11:17 (抵達)", ueno: "—", narita: "10:15 (第1航廈) / 10:18 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 12號", depStation: "成田", depTime: "10:19", shinjuku: "—", tokyo: "—", ueno: "11:07 (抵達)", narita: "10:19 (第1航廈) / 10:22 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 114號", depStation: "成田", depTime: "10:33", shinjuku: "—", tokyo: "—", ueno: "11:25 (抵達)", narita: "10:33 (第1航廈) / 10:37 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 14號", depStation: "成田", depTime: "10:45", shinjuku: "12:11 (抵達)", tokyo: "11:46 (抵達)", ueno: "—", narita: "10:45 (第1航廈) / 10:48 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 16號", depStation: "成田", depTime: "10:59", shinjuku: "—", tokyo: "—", ueno: "11:43 (抵達)", narita: "10:59 (第1航廈) / 11:02 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 118號", depStation: "成田", depTime: "11:13", shinjuku: "—", tokyo: "—", ueno: "12:06 (抵達)", narita: "11:13 (第1航廈) / 11:16 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 16號", depStation: "成田", depTime: "11:14", shinjuku: "12:41 (抵達)", tokyo: "12:17 (抵達)", ueno: "—", narita: "11:14 (第1航廈) / 11:18 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 20號", depStation: "成田", depTime: "11:39", shinjuku: "—", tokyo: "—", ueno: "12:23 (抵達)", narita: "11:39 (第1航廈) / 11:42 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 18號", depStation: "成田", depTime: "11:44", shinjuku: "13:11 (抵達)", tokyo: "12:46 (抵達)", ueno: "—", narita: "11:44 (第1航廈) / 11:48 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 22號", depStation: "成田", depTime: "11:59", shinjuku: "—", tokyo: "—", ueno: "12:43 (抵達)", narita: "11:59 (第1航廈) / 12:02 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 124號", depStation: "成田", depTime: "12:13", shinjuku: "—", tokyo: "—", ueno: "13:06 (抵達)", narita: "12:13 (第1航廈) / 12:16 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 20號", depStation: "成田", depTime: "12:20", shinjuku: "13:41 (抵達)", tokyo: "13:17 (抵達)", ueno: "—", narita: "12:20 (第1航廈) / 12:23 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 26號", depStation: "成田", depTime: "12:39", shinjuku: "—", tokyo: "—", ueno: "13:23 (抵達)", narita: "12:39 (第1航廈) / 12:42 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 22號", depStation: "成田", depTime: "12:45", shinjuku: "14:11 (抵達)", tokyo: "13:47 (抵達)", ueno: "—", narita: "12:45 (第1航廈) / 12:49 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 28號", depStation: "成田", depTime: "12:59", shinjuku: "—", tokyo: "—", ueno: "13:43 (抵達)", narita: "12:59 (第1航廈) / 13:02 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 130號", depStation: "成田", depTime: "13:13", shinjuku: "—", tokyo: "—", ueno: "14:06 (抵達)", narita: "13:13 (第1航廈) / 13:16 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 24號", depStation: "成田", depTime: "13:14", shinjuku: "14:41 (抵達)", tokyo: "14:17 (抵達)", ueno: "—", narita: "13:14 (第1航廈) / 13:17 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 32號", depStation: "成田", depTime: "13:39", shinjuku: "—", tokyo: "—", ueno: "14:23 (抵達)", narita: "13:39 (第1航廈) / 13:42 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 26號", depStation: "成田", depTime: "13:44", shinjuku: "15:11 (抵達)", tokyo: "14:47 (抵達)", ueno: "—", narita: "13:44 (第1航廈) / 13:48 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 34號", depStation: "成田", depTime: "13:59", shinjuku: "—", tokyo: "—", ueno: "14:43 (抵達)", narita: "13:59 (第1航廈) / 14:02 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 136號", depStation: "成田", depTime: "14:13", shinjuku: "—", tokyo: "—", ueno: "15:06 (抵達)", narita: "14:13 (第1航廈) / 14:16 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 28號", depStation: "成田", depTime: "14:20", shinjuku: "15:41 (抵達)", tokyo: "15:18 (抵達)", ueno: "—", narita: "14:20 (第1航廈) / 14:23 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 38號", depStation: "成田", depTime: "14:39", shinjuku: "—", tokyo: "—", ueno: "15:23 (抵達)", narita: "14:39 (第1航廈) / 14:42 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 30號", depStation: "成田", depTime: "14:45", shinjuku: "16:11 (抵達)", tokyo: "15:47 (抵達)", ueno: "—", narita: "14:45 (第1航廈) / 14:49 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 40號", depStation: "成田", depTime: "14:59", shinjuku: "—", tokyo: "—", ueno: "15:43 (抵達)", narita: "14:59 (第1航廈) / 15:02 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 142號", depStation: "成田", depTime: "15:13", shinjuku: "—", tokyo: "—", ueno: "16:06 (抵達)", narita: "15:13 (第1航廈) / 15:16 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 32號", depStation: "成田", depTime: "15:14", shinjuku: "16:41 (抵達)", tokyo: "16:18 (抵達)", ueno: "—", narita: "15:14 (第1航廈) / 15:18 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 44號", depStation: "成田", depTime: "15:39", shinjuku: "—", tokyo: "—", ueno: "16:24 (抵達)", narita: "15:39 (第1航廈) / 15:42 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 34號", depStation: "成田", depTime: "15:44", shinjuku: "17:12 (抵達)", tokyo: "16:47 (抵達)", ueno: "—", narita: "15:44 (第1航廈) / 15:48 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 46號", depStation: "成田", depTime: "15:59", shinjuku: "—", tokyo: "—", ueno: "16:43 (抵達)", narita: "15:59 (第1航廈) / 16:02 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 148號", depStation: "成田", depTime: "16:13", shinjuku: "—", tokyo: "—", ueno: "17:10 (抵達)", narita: "16:13 (第1航廈) / 16:16 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 36號", depStation: "成田", depTime: "16:19", shinjuku: "17:43 (抵達)", tokyo: "17:22 (抵達)", ueno: "—", narita: "16:19 (第1航廈) / 16:23 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 50號", depStation: "成田", depTime: "16:39", shinjuku: "—", tokyo: "—", ueno: "17:24 (抵達)", narita: "16:39 (第1航廈) / 16:42 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 38號", depStation: "成田", depTime: "16:44", shinjuku: "18:13 (抵達)", tokyo: "17:47 (抵達)", ueno: "—", narita: "16:44 (第1航廈) / 16:48 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 52號", depStation: "成田", depTime: "16:59", shinjuku: "—", tokyo: "—", ueno: "17:43 (抵達)", narita: "16:59 (第1航廈) / 17:02 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 40號", depStation: "成田", depTime: "17:16", shinjuku: "18:46 (抵達)", tokyo: "18:20 (抵達)", ueno: "—", narita: "17:16 (第1航廈) / 17:19 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 154號", depStation: "成田", depTime: "17:19", shinjuku: "—", tokyo: "—", ueno: "18:07 (抵達)", narita: "17:19 (第1航廈) / 17:22 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 56號", depStation: "成田", depTime: "17:39", shinjuku: "—", tokyo: "—", ueno: "18:24 (抵達)", narita: "17:39 (第1航廈) / 17:43 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 42號", depStation: "成田", depTime: "17:45", shinjuku: "—", tokyo: "18:50 (抵達)", ueno: "—", narita: "17:45 (第1航廈) / 17:48 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 58號", depStation: "成田", depTime: "17:59", shinjuku: "—", tokyo: "—", ueno: "18:48 (抵達)", narita: "17:59 (第1航廈) / 18:03 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 44號", depStation: "成田", depTime: "18:15", shinjuku: "19:45 (抵達)", tokyo: "19:21 (抵達)", ueno: "—", narita: "18:15 (第1航廈) / 18:19 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 160號", depStation: "成田", depTime: "18:15", shinjuku: "—", tokyo: "—", ueno: "19:11 (抵達)", narita: "18:15 (第1航廈) / 18:18 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 62號", depStation: "成田", depTime: "18:40", shinjuku: "—", tokyo: "—", ueno: "19:27 (抵達)", narita: "18:40 (第1航廈) / 18:43 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 46號", depStation: "成田", depTime: "18:45", shinjuku: "20:13 (抵達)", tokyo: "19:47 (抵達)", ueno: "—", narita: "18:45 (第1航廈) / 18:48 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 64號", depStation: "成田", depTime: "19:00", shinjuku: "—", tokyo: "—", ueno: "19:49 (抵達)", narita: "19:00 (第1航廈) / 19:03 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 48號", depStation: "成田", depTime: "19:17", shinjuku: "20:40 (抵達)", tokyo: "20:15 (抵達)", ueno: "—", narita: "19:17 (第1航廈) / 19:20 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 166號", depStation: "成田", depTime: "19:20", shinjuku: "—", tokyo: "—", ueno: "20:10 (抵達)", narita: "19:20 (第1航廈) / 19:23 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 68號", depStation: "成田", depTime: "19:40", shinjuku: "—", tokyo: "—", ueno: "20:25 (抵達)", narita: "19:40 (第1航廈) / 19:44 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 50號", depStation: "成田", depTime: "19:49", shinjuku: "21:18 (抵達)", tokyo: "20:53 (抵達)", ueno: "—", narita: "19:49 (第1航廈) / 19:53 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 70號", depStation: "成田", depTime: "20:00", shinjuku: "—", tokyo: "—", ueno: "20:45 (抵達)", narita: "20:00 (第1航廈) / 20:04 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 172號", depStation: "成田", depTime: "20:30", shinjuku: "—", tokyo: "—", ueno: "21:20 (抵達)", narita: "20:30 (第1航廈) / 20:34 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 52號", depStation: "成田", depTime: "20:44", shinjuku: "22:09 (抵達)", tokyo: "21:45 (抵達)", ueno: "—", narita: "20:44 (第1航廈) / 20:47 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 74號", depStation: "成田", depTime: "21:00", shinjuku: "—", tokyo: "—", ueno: "21:47 (抵達)", narita: "21:00 (第1航廈) / 21:03 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 76號", depStation: "成田", depTime: "21:30", shinjuku: "—", tokyo: "—", ueno: "22:16 (抵達)", narita: "21:30 (第1航廈) / 21:33 (第2・3航廈)" },
+    { line: "N'EX", name: "成田特快 54號", depStation: "成田", depTime: "21:44", shinjuku: "23:12 (抵達)", tokyo: "22:39 (抵達)", ueno: "—", narita: "21:44 (第1航廈) / 21:47 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 178號", depStation: "成田", depTime: "22:00", shinjuku: "—", tokyo: "—", ueno: "22:48 (抵達)", narita: "22:00 (第1航廈) / 22:03 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 180號", depStation: "成田", depTime: "22:20", shinjuku: "—", tokyo: "—", ueno: "23:08 (抵達)", narita: "22:20 (第1航廈) / 22:23 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 182號", depStation: "成田", depTime: "22:40", shinjuku: "—", tokyo: "—", ueno: "23:29 (抵達)", narita: "22:40 (第1航廈) / 22:43 (第2・3航廈)" },
+    { line: "Skyliner", name: "Skyliner 184號", depStation: "成田", depTime: "23:00", shinjuku: "—", tokyo: "—", ueno: "23:48 (抵達)", narita: "23:00 (第1航廈) / 23:03 (第2・3航廈)" }
 ];
 
 function timeToMinutes(tStr) {
-    const [h, m] = tStr.split(':').map(Number);
-    return h * 60 + m;
+    if (!tStr) return NaN;
+    const match = String(tStr).match(/(\d{1,2}):(\d{2})/);
+    if (!match) return NaN;
+    return Number(match[1]) * 60 + Number(match[2]);
+}
+
+function getStationField(train, station) {
+    switch (station) {
+        case "新宿":
+            return train.shinjuku || "—";
+        case "東京":
+            return train.tokyo || (train.depStation === "東京" ? `${train.depTime} (發車)` : "—");
+        case "京成上野":
+            return train.ueno || "—";
+        case "成田":
+            return train.narita || "—";
+        default:
+            return "—";
+    }
 }
 
 function searchAirportTrains() {
@@ -3723,42 +3839,53 @@ function searchAirportTrains() {
     const selectedHour = timeEl.value.split(':')[0];
     const nextHour = String((parseInt(selectedHour, 10) + 1) % 24).padStart(2, '0');
 
-    const matched = AIRPORT_TRAINS.filter(t => t.depStation === selectedStation);
+    // 只篩選「該站是上車／發車站」的班次，排除終點站 (抵達)
+    const matched = AIRPORT_TRAINS
+        .filter(t => {
+            if (selectedStation === "新宿") {
+                return t.shinjuku && t.shinjuku !== "—" && t.shinjuku.includes("(發車)");
+            }
+            return t.depStation === selectedStation;
+        })
+        .map(t => ({
+            train: t,
+            boardTimeText: selectedStation === "新宿" ? t.shinjuku : (getStationField(t, selectedStation) || t.depTime)
+        }));
 
     const hourTrains = matched
-        .filter(t => t.depTime.split(':')[0] === selectedHour)
-        .sort((a, b) => timeToMinutes(a.depTime) - timeToMinutes(b.depTime));
+        .filter(({ boardTimeText }) => {
+            const mins = timeToMinutes(boardTimeText);
+            if (Number.isNaN(mins)) return false;
+            const hStr = String(Math.floor(mins / 60)).padStart(2, '0');
+            return hStr === selectedHour;
+        })
+        .sort((a, b) => timeToMinutes(a.boardTimeText) - timeToMinutes(b.boardTimeText));
 
     if (hourTrains.length === 0) {
-        resultsEl.innerHTML = `<div style="color:#64748b; font-size:0.9em; text-align:center; padding:10px; background:#fff; border-radius:6px; border:1px dashed #cbd5e1;">${selectedHour}:00 - ${nextHour}:00 時段無發車班次，請選擇其他時段</div>`;
+        resultsEl.innerHTML = `<div style="color:#64748b; font-size:0.9em; text-align:center; padding:10px; background:#fff; border-radius:6px; border:1px dashed #cbd5e1;">${selectedStation}於 ${selectedHour}:00 - ${nextHour}:00 時段無發車班次，請選擇其他時段</div>`;
         return;
     }
 
-    const headerHtml = `<div style="font-size: 0.82em; color: #0369a1; font-weight: 700; margin-bottom: 2px;">✅ ${selectedHour}:00 - ${nextHour}:00 區間班次（共 ${hourTrains.length} 班）：</div>`;
+    const headerHtml = `<div style="font-size: 0.82em; color: #0369a1; font-weight: 700; margin-bottom: 2px;">✅ ${selectedStation}｜${selectedHour}:00 - ${nextHour}:00 區間班次（共 ${hourTrains.length} 班）：</div>`;
 
-    resultsEl.innerHTML = headerHtml + hourTrains.map(t => {
+    // 動態決定站點順序：上車站永遠排第一，其餘三站接在後面
+    const stationOrderMap = {
+        "新宿": ["新宿", "東京", "京成上野", "成田"],
+        "東京": ["東京", "新宿", "京成上野", "成田"],
+        "京成上野": ["京成上野", "東京", "新宿", "成田"],
+        "成田": ["成田", "東京", "新宿", "京成上野"]
+    };
+    const orderedNames = stationOrderMap[selectedStation] || ["新宿", "東京", "京成上野", "成田"];
+
+    resultsEl.innerHTML = headerHtml + hourTrains.map(({ train: t, boardTimeText }) => {
         const badgeClass = t.line === "N'EX" ? "train-badge-nex" : "train-badge-sky";
+        const displayDepTime = boardTimeText.match(/\d{1,2}:\d{2}/)?.[0] || t.depTime;
 
-        let stationRows = [];
-        if (selectedStation === "成田") {
-            stationRows = [
-                { name: "成田", time: t.narita, isDep: true },
-                { name: "東京", time: t.tokyo, isDep: false },
-                { name: "京成上野", time: t.ueno, isDep: false }
-            ];
-        } else if (selectedStation === "京成上野") {
-            stationRows = [
-                { name: "京成上野", time: t.ueno, isDep: true },
-                { name: "東京", time: t.tokyo, isDep: false },
-                { name: "成田", time: t.narita, isDep: false }
-            ];
-        } else {
-            stationRows = [
-                { name: "東京", time: t.tokyo, isDep: true },
-                { name: "京成上野", time: t.ueno, isDep: false },
-                { name: "成田", time: t.narita, isDep: false }
-            ];
-        }
+        const stationRows = orderedNames.map(name => ({
+            name,
+            time: getStationField(t, name),
+            isDep: name === selectedStation
+        }));
 
         const stationsHtml = stationRows.map(st => `
             <div class="airport-st-item" style="${st.isDep ? 'background:#f0f9ff; border:1px solid #bae6fd;' : ''}">
@@ -3771,7 +3898,7 @@ function searchAirportTrains() {
             <div class="airport-train-card">
                 <div class="airport-train-header">
                     <span class="${badgeClass}">${t.name}</span>
-                    <span class="airport-dep-info">搭乘車站：${t.depStation}（${t.depTime} 發車）</span>
+                    <span class="airport-dep-info">搭乘車站：${selectedStation}（${displayDepTime} 發車）</span>
                 </div>
                 <div class="airport-stations-grid">
                     ${stationsHtml}
