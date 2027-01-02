@@ -143,41 +143,44 @@ def translate_jp_weekday(date_str):
 
 
 def parse_tenki_4days(page):
-    """抓取 tenki.jp 2週間天気 表格前 4 筆：日期(星期)、天氣(中文)、最高/最低氣溫"""
+    """複用同一個 Playwright page 開 tenki.jp 抓前 4 筆（先印除錯資訊確認表格結構）"""
     forecasts = []
     try:
         page.goto(TENKI_URL, wait_until="domcontentloaded", timeout=30000)
-        page.wait_for_timeout(3000)
+        page.wait_for_timeout(4000)
 
-        rows = page.evaluate("""() => {
-            const trs = Array.from(document.querySelectorAll('table tr'));
-            const results = [];
-            for (const tr of trs) {
-                const tds = Array.from(tr.querySelectorAll('td'));
-                if (tds.length >= 4) {
-                    const dateTxt = tds[0].innerText.trim();
-                    if (/\\d{1,2}月\\d{1,2}日/.test(dateTxt)) {
-                        const weatherTxt = tds[1].innerText.trim();
-                        const highTemp = tds[2].innerText.trim();
-                        const lowTemp = tds[3].innerText.trim();
-                        results.push({ date: dateTxt, weather: weatherTxt, high: highTemp, low: lowTemp });
-                        if (results.length >= 4) break;
+        debug_info = page.evaluate("""() => {
+            const tables = Array.from(document.querySelectorAll('table'));
+            const sample = [];
+            for (const tbl of tables) {
+                for (const tr of tbl.querySelectorAll('tr')) {
+                    const cells = Array.from(tr.querySelectorAll('th, td')).map(el => el.innerText.trim());
+                    if (cells.some(c => /\\d{1,2}月\\d{1,2}日/.test(c))) {
+                        sample.push(cells.slice(0, 6));
+                        if (sample.length >= 4) break;
                     }
                 }
+                if (sample.length >= 4) break;
             }
-            return results;
+            return {
+                title: document.title,
+                tableCount: tables.length,
+                sample
+            };
         }""")
+        print(f"[tenki.jp] debug: {debug_info}")
 
-        for r in rows:
-            high_clean = r["high"].replace("℃", "°C").replace("°C°C", "°C").replace("−", "-").strip()
-            low_clean = r["low"].replace("℃", "°C").replace("°C°C", "°C").replace("−", "-").strip()
+        for cells in debug_info.get("sample", [])[:4]:
+            date_raw = cells[0] if len(cells) > 0 else ""
+            weather_raw = cells[1] if len(cells) > 1 else ""
+            high_raw = cells[2] if len(cells) > 2 else ""
+            low_raw = cells[3] if len(cells) > 3 else ""
             forecasts.append({
-                "date": translate_jp_weekday(r["date"]),
-                "weather": translate_tenki_weather(r["weather"]),
-                "high": high_clean,
-                "low": low_clean,
+                "date": translate_jp_weekday(date_raw),
+                "weather": translate_tenki_weather(weather_raw),
+                "high": high_raw.replace("℃", "°C").replace("−", "-").strip(),
+                "low": low_raw.replace("℃", "°C").replace("−", "-").strip(),
             })
-
     except Exception as e:
         print(f"抓取 tenki.jp 4天天氣預報異常: {e}")
 
