@@ -11,6 +11,7 @@ WEATHERNEWS_SPOTS = {
     "yokoteyama": "https://weathernews.jp/ski/spot/34804/",  # 第四區：橫手山
 }
 
+TENKI_URL = "https://tenki.jp/forecast/3/23/4810/20201/10days.html"
 SHIGA_LIFT_URL = "https://www.shigakogen-ski.or.jp/lift/index.php"
 
 # 嚴格依照指定列表直接對應 1 ~ 4 區（已將西館山歸入第二區）
@@ -74,6 +75,116 @@ WEATHER_CODE_ALIAS = {
 }
 
 
+def get_jst_forecast_slot(now_jst):
+    """依 JST 時段劃分 4 天預報抓取時段：早場 / 晚場 / 離峰"""
+    hour = now_jst.hour
+    if 5 <= hour < 12:
+        return "morning"
+    if 15 <= hour <= 23:
+        return "evening"
+    return "offpeak"
+
+
+def should_fetch_tenki_4days(existing_data, now_jst):
+    """判斷是否需要重新抓取 tenki.jp（目標：每天早晚各抓一次）"""
+    if not existing_data:
+        return True
+    forecasts = existing_data.get("forecast_4days")
+    meta = existing_data.get("forecast_4days_meta") or {}
+    if not isinstance(forecasts, list) or len(forecasts) == 0:
+        return True
+
+    today_str = now_jst.strftime("%Y-%m-%d")
+    current_slot = get_jst_forecast_slot(now_jst)
+
+    # 同一天且同一時段（早/晚）已抓過，直接沿用快取
+    if meta.get("date") == today_str and meta.get("slot") == current_slot:
+        return False
+    # 離峰時段若今天已抓過至少一次，先沿用避免重複打站
+    if current_slot == "offpeak" and meta.get("date") == today_str:
+        return False
+    return True
+
+
+def translate_tenki_weather(jp_text):
+    """將 tenki.jp 的日文天氣文字翻譯為繁體中文"""
+    t = jp_text.strip()
+    exact_map = {
+        "晴": "晴",
+        "晴れ": "晴",
+        "曇": "多雲",
+        "曇り": "多雲",
+        "雨": "雨",
+        "雪": "雪",
+    }
+    if t in exact_map:
+        return exact_map[t]
+
+    t = t.replace("のち", "轉")
+    t = t.replace("時々", "時")
+    t = t.replace("一時", "短暫")
+    t = t.replace("晴れ", "晴").replace("曇り", "多雲").replace("曇", "多雲")
+    t = t.replace("みぞれ", "雨夾雪").replace("暴風雪", "暴風雪")
+    return t
+
+
+def translate_jp_weekday(date_str):
+    """將 01月02日(土) 轉為 1/2 (六)"""
+    day_map = {"月": "一", "火": "二", "水": "三", "木": "四", "金": "五", "土": "六", "日": "日"}
+    m = re.search(r"(\d{1,2})月(\d{1,2})日\s*[\(（](.)[\)）]", date_str)
+    if m:
+        mm = m.group(1).lstrip("0") or "0"
+        dd = m.group(2).lstrip("0") or "0"
+        wd = day_map.get(m.group(3), m.group(3))
+        return f"{mm}/{dd} ({wd})"
+    for jp, zh in day_map.items():
+        date_str = date_str.replace(f"({jp})", f"({zh})").replace(f"（{jp}）", f"({zh})")
+    return date_str.strip()
+
+
+def parse_tenki_4days(page):
+    """抓取 tenki.jp 2週間天気 表格前 4 筆：日期(星期)、天氣(中文)、最高/最低氣溫"""
+    forecasts = []
+    try:
+        page.goto(TENKI_URL, wait_until="domcontentloaded", timeout=30000)
+        page.wait_for_timeout(3000)
+
+        rows = page.evaluate("""() => {
+            const trs = Array.from(document.querySelectorAll('table tr'));
+            const results = [];
+            for (const tr of trs) {
+                const tds = Array.from(tr.querySelectorAll('td'));
+                if (tds.length >= 4) {
+                    const dateTxt = tds[0].innerText.trim();
+                    if (/\\d{1,2}月\\d{1,2}日/.test(dateTxt)) {
+                        const weatherTxt = tds[1].innerText.trim();
+                        const highTemp = tds[2].innerText.trim();
+                        const lowTemp = tds[3].innerText.trim();
+                        results.push({ date: dateTxt, weather: weatherTxt, high: highTemp, low: lowTemp });
+                        if (results.length >= 4) break;
+                    }
+                }
+            }
+            return results;
+        }""")
+
+        for r in rows:
+            high_clean = r["high"].replace("℃", "°C").replace("°C°C", "°C").replace("−", "-").strip()
+            low_clean = r["low"].replace("℃", "°C").replace("°C°C", "°C").replace("−", "-").strip()
+            forecasts.append({
+                "date": translate_jp_weekday(r["date"]),
+                "weather": translate_tenki_weather(r["weather"]),
+                "high": high_clean,
+                "low": low_clean,
+            })
+
+    except Exception as e:
+        print(f"抓取 tenki.jp 4天天氣預報異常: {e}")
+
+    print(f"[tenki.jp] 4天預報結果: {forecasts}")
+    return forecasts
+
+
 def map_to_my_weather_icon(telop_src, spot_key=""):
     """解析 Weathernews 的 telop 編號，支援直接命中與相近編號歸併，並印出 Log 供檢查"""
     prefix = f"[{spot_key}] " if spot_key else ""
@@ -107,7 +218,6 @@ def get_wind_arrow(wind_raw):
     m_wn = re.search(r"wind_\d+_(\d{1,2})\.(?:png|svg|gif|jpg)", str(wind_raw).lower())
     if m_wn:
         idx16 = int(m_wn.group(1)) % 16
-        # 0=北風(↓), 4=東風(←), 8=南風(↑), 12=西風(→)
         arrows16 = [
             "↓",  # 0: N
             "↙",  # 1: NNE
@@ -144,7 +254,6 @@ def parse_weathernews_spot(page, spot_key, url):
         page.goto(url, wait_until="domcontentloaded", timeout=30000)
         page.wait_for_timeout(4000)
 
-        # 1. 僅抓取畫面上「實際可見」的第一張 /telop/ 天氣圖與第一張 wind 風向圖
         media_info = page.evaluate("""() => {
             const isVisible = (el) => {
                 if (!el) return false;
@@ -186,7 +295,6 @@ def parse_weathernews_spot(page, spot_key, url):
         visible_text = page.inner_text("body")
         lines = [line.strip() for line in visible_text.splitlines() if line.strip()]
 
-        # 2. 擷取畫面上方的「現在の積雪」 -> 存入 snow
         for i in range(len(lines) - 1):
             if lines[i] == "現在の積雪":
                 raw_depth = lines[i + 1].strip()
@@ -196,7 +304,6 @@ def parse_weathernews_spot(page, spot_key, url):
                     spot_data["snow"] = "-- cm"
                 break
 
-        # 3. 擷取逐時預報表的 気温 / 風 / 降雪 -> 降雪存入 snowfall
         start_idx = -1
         for i in range(len(lines) - 1):
             if lines[i] == "降雪" and lines[i + 1] == "cm":
@@ -310,7 +417,16 @@ def parse_shiga_lifts_and_night(page):
 
 def main():
     JST = timezone(timedelta(hours=9))
-    now_str = datetime.now(JST).strftime("%Y-%m-%d %H:%M JST")
+    now_jst = datetime.now(JST)
+    now_str = now_jst.strftime("%Y-%m-%d %H:%M JST")
+
+    existing_data = {}
+    if os.path.exists("ski_weather.json"):
+        try:
+            with open("ski_weather.json", "r", encoding="utf-8") as f:
+                existing_data = json.load(f)
+        except Exception:
+            existing_data = {}
 
     result = {
         "last_checked": now_str,
@@ -325,6 +441,8 @@ def main():
             "第三區": [],
             "第四區": [],
         },
+        "forecast_4days": existing_data.get("forecast_4days", []),
+        "forecast_4days_meta": existing_data.get("forecast_4days_meta", {}),
     }
 
     with sync_playwright() as p:
@@ -343,6 +461,20 @@ def main():
         night_ski, lift_status = parse_shiga_lifts_and_night(page)
         result["night_ski"] = night_ski
         result["lift_status"] = lift_status
+
+        if should_fetch_tenki_4days(existing_data, now_jst):
+            fetched_4days = parse_tenki_4days(page)
+            if fetched_4days:
+                result["forecast_4days"] = fetched_4days
+                result["forecast_4days_meta"] = {
+                    "date": now_jst.strftime("%Y-%m-%d"),
+                    "slot": get_jst_forecast_slot(now_jst),
+                    "updated_at": now_str,
+                }
+        else:
+            print(
+                f"[tenki.jp] 當日時段 ({result['forecast_4days_meta'].get('slot')}) 已抓過，沿用快取"
+            )
 
         browser.close()
 
