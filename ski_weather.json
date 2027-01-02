@@ -1,19 +1,19 @@
 {
-  "last_checked": "2027-01-02 19:03 JST",
+  "last_checked": "2027-01-02 20:03 JST",
   "night_ski": [
     "無"
   ],
   "yakebitai": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
     "temp": "-10°C",
-    "wind": "↘ 1 m/s",
+    "wind": "→ 1 m/s",
     "snow": "80 cm",
     "snowfall": "3 cm"
   },
   "ichinose": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
     "temp": "-10°C",
-    "wind": "↘ 3 m/s",
+    "wind": "→ 3 m/s",
     "snow": "100 cm",
     "snowfall": "3 cm"
   },
@@ -22,14 +22,14 @@
     "temp": "-8°C",
     "wind": "↘ 2 m/s",
     "snow": "50 cm",
-    "snowfall": "2 cm"
+    "snowfall": "3 cm"
   },
   "yokoteyama": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
-    "temp": "-9°C",
+    "temp": "-10°C",
     "wind": "↘ 3 m/s",
     "snow": "25 cm",
-    "snowfall": "2 cm"
+    "snowfall": "3 cm"
   },
   "lift_status": {
     "第一區": [
