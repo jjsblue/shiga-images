@@ -1,25 +1,25 @@
 {
-  "last_checked": "2027-01-02 16:03 JST",
+  "last_checked": "2027-01-02 17:03 JST",
   "night_ski": [
     "無"
   ],
   "yakebitai": {
-    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
+    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
     "temp": "-10°C",
-    "wind": "↘ 1 m/s",
+    "wind": "→ 1 m/s",
     "snow": "80 cm",
-    "snowfall": "3 cm"
+    "snowfall": "2 cm"
   },
   "ichinose": {
-    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
+    "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/600.png",
     "temp": "-10°C",
     "wind": "→ 4 m/s",
     "snow": "100 cm",
-    "snowfall": "3 cm"
+    "snowfall": "2 cm"
   },
   "hasuike": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
-    "temp": "-8°C",
+    "temp": "-9°C",
     "wind": "↘ 3 m/s",
     "snow": "50 cm",
     "snowfall": "2 cm"
@@ -88,12 +88,12 @@
       {
         "resort": "發哺 BUNA 平",
         "lift": "ブナ平ゴンドラ",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "西館山",
         "lift": "西館山クワッド",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "西館山",
@@ -108,7 +108,7 @@
       {
         "resort": "東館山",
         "lift": "東館山ゴンドラ",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "寺小屋",
@@ -123,7 +123,7 @@
       {
         "resort": "高天原猛獁",
         "lift": "21B 高天ヶ原第2トリプル",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "高天原猛獁",
@@ -133,27 +133,27 @@
       {
         "resort": "高天原猛獁",
         "lift": "高天ヶ原クワッド",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "冷杉森林貂鼠",
         "lift": "一の瀬第8クワッド",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "一之瀨家庭",
         "lift": "一の瀬クワッド",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "一之瀨家庭",
         "lift": "一の瀬第2ペアA線",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "一之瀨家庭",
         "lift": "一の瀬第2ペアB線",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "一之瀨家庭",
@@ -163,7 +163,7 @@
       {
         "resort": "一之瀨鑽石",
         "lift": "一の瀬ダイヤモンドペア",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "一之瀨鑽石",
@@ -173,34 +173,34 @@
       {
         "resort": "一之瀨山神",
         "lift": "一の瀬山の神第2",
-        "status": "運行中"
+        "status": "天候暫停"
       }
     ],
     "第三區": [
       {
         "resort": "太陽谷",
         "lift": "法坂第1クワッド",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "丸池",
         "lift": "丸池第1トリプルリフト",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "丸池",
         "lift": "丸池第2ペアリフト",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "蓮池",
         "lift": "蓮池トリプル",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "巨人 (Giant)",
         "lift": "志賀高原リゾートゴンドラ",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "巨人 (Giant)",
@@ -275,5 +275,7 @@
         "status": "運行中"
       }
     ]
-  }
+  },
+  "forecast_4days": [],
+  "forecast_4days_meta": {}
 }
