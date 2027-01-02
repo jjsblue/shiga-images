@@ -1,5 +1,5 @@
 {
-  "last_checked": "2027-01-02 17:14 JST",
+  "last_checked": "2027-01-02 17:20 JST",
   "night_ski": [
     "無"
   ],
@@ -275,4 +275,36 @@
         "status": "運行中"
       }
     ]
+  },
+  "forecast_4days": [
+    {
+      "date": "1/2 (六)",
+      "weather": "雪時止む",
+      "high": "0°C",
+      "low": "-6°C"
+    },
+    {
+      "date": "1/3 (日)",
+      "weather": "雪轉多雲",
+      "high": "0°C",
+      "low": "-4°C"
+    },
+    {
+      "date": "1/4 (一)",
+      "weather": "多雲時晴",
+      "high": "4°C",
+      "low": "-7°C"
+    },
+    {
+      "date": "1/5 (二)",
+      "weather": "多雲短暫雪",
+      "high": "2°C",
+      "low": "-3°C"
+    }
+  ],
+  "forecast_4days_meta": {
+    "date": "2027-01-02",
+    "slot": "evening",
+    "updated_at": "2027-01-02 17:20 JST"
   }
+}
