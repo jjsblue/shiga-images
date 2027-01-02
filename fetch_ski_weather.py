@@ -143,44 +143,47 @@ def translate_jp_weekday(date_str):
 
 
 def parse_tenki_4days(page):
-    """複用同一個 Playwright page 開 tenki.jp 抓前 4 筆（先印除錯資訊確認表格結構）"""
+    """直接用 page.inner_text('body') 掃描 tenki.jp 畫面純文字，抓前 4 天預報"""
     forecasts = []
     try:
         page.goto(TENKI_URL, wait_until="domcontentloaded", timeout=30000)
         page.wait_for_timeout(4000)
 
-        debug_info = page.evaluate("""() => {
-            const tables = Array.from(document.querySelectorAll('table'));
-            const sample = [];
-            for (const tbl of tables) {
-                for (const tr of tbl.querySelectorAll('tr')) {
-                    const cells = Array.from(tr.querySelectorAll('th, td')).map(el => el.innerText.trim());
-                    if (cells.some(c => /\\d{1,2}月\\d{1,2}日/.test(c))) {
-                        sample.push(cells.slice(0, 6));
-                        if (sample.length >= 4) break;
-                    }
-                }
-                if (sample.length >= 4) break;
-            }
-            return {
-                title: document.title,
-                tableCount: tables.length,
-                sample
-            };
-        }""")
-        print(f"[tenki.jp] debug: {debug_info}")
+        visible_text = page.inner_text("body")
+        lines = [line.strip() for line in visible_text.splitlines() if line.strip()]
 
-        for cells in debug_info.get("sample", [])[:4]:
-            date_raw = cells[0] if len(cells) > 0 else ""
-            weather_raw = cells[1] if len(cells) > 1 else ""
-            high_raw = cells[2] if len(cells) > 2 else ""
-            low_raw = cells[3] if len(cells) > 3 else ""
-            forecasts.append({
-                "date": translate_jp_weekday(date_raw),
-                "weather": translate_tenki_weather(weather_raw),
-                "high": high_raw.replace("℃", "°C").replace("−", "-").strip(),
-                "low": low_raw.replace("℃", "°C").replace("−", "-").strip(),
-            })
+        i = 0
+        while i < len(lines) and len(forecasts) < 4:
+            # 尋找像 "01月02日(土)" 或 "1月2日(土)" 的日期行
+            if re.match(r"^\d{1,2}月\d{1,2}日[\(（][月火水木金土日][\)）]$", lines[i]):
+                date_raw = lines[i]
+                weather_raw = lines[i + 1] if i + 1 < len(lines) else ""
+                high_raw = ""
+                low_raw = ""
+
+                # 往後找接下來 4 行內的溫度 (例如 "0℃"、"-6℃")
+                temps = []
+                for j in range(i + 1, min(i + 6, len(lines))):
+                    t_match = re.findall(r"[−\-+]?\d+\s*[℃°C]", lines[j])
+                    temps.extend(t_match)
+                    if len(temps) >= 2:
+                        break
+
+                if len(temps) >= 1:
+                    high_raw = temps[0].replace("℃", "°C").replace("−", "-").replace(" ", "")
+                if len(temps) >= 2:
+                    low_raw = temps[1].replace("℃", "°C").replace("−", "-").replace(" ", "")
+
+                forecasts.append({
+                    "date": translate_jp_weekday(date_raw),
+                    "weather": translate_tenki_weather(weather_raw),
+                    "high": high_raw or "--°C",
+                    "low": low_raw or "--°C",
+                })
+                i += 4
+                continue
+            i += 1
+
     except Exception as e:
         print(f"抓取 tenki.jp 4天天氣預報異常: {e}")
 
