@@ -1,35 +1,35 @@
 {
-  "last_checked": "2027-01-02 15:03 JST",
+  "last_checked": "2027-01-02 16:03 JST",
   "night_ski": [
     "無"
   ],
   "yakebitai": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
     "temp": "-10°C",
-    "wind": "↘ 2 m/s",
+    "wind": "↘ 1 m/s",
     "snow": "80 cm",
     "snowfall": "3 cm"
   },
   "ichinose": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
     "temp": "-10°C",
-    "wind": "↘ 4 m/s",
+    "wind": "→ 4 m/s",
     "snow": "100 cm",
     "snowfall": "3 cm"
   },
   "hasuike": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
     "temp": "-8°C",
-    "wind": "↘ 4 m/s",
+    "wind": "↘ 3 m/s",
     "snow": "50 cm",
-    "snowfall": "3 cm"
+    "snowfall": "2 cm"
   },
   "yokoteyama": {
     "icon": "https://raw.githubusercontent.com/jjsblue/shiga-images/main/weather/200.png",
-    "temp": "-9°C",
-    "wind": "↘ 5 m/s",
+    "temp": "-10°C",
+    "wind": "↘ 4 m/s",
     "snow": "25 cm",
-    "snowfall": "3 cm"
+    "snowfall": "2 cm"
   },
   "lift_status": {
     "第一區": [
@@ -61,27 +61,27 @@
       {
         "resort": "奧志賀高原",
         "lift": "奥志賀高原ゴンドラ",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "奧志賀高原",
         "lift": "奥志賀高原第1ペア",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "奧志賀高原",
         "lift": "奥志賀高原第2高速ペア",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "奧志賀高原",
         "lift": "奥志賀高原第3高速ペア",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "奧志賀高原",
         "lift": "奥志賀高原第4ペア",
-        "status": "運行中"
+        "status": "天候暫停"
       }
     ],
     "第二區": [
@@ -113,12 +113,12 @@
       {
         "resort": "寺小屋",
         "lift": "寺小屋クワッド",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "寺小屋",
         "lift": "寺小屋第1ペア",
-        "status": "運行中"
+        "status": "天候暫停"
       },
       {
         "resort": "高天原猛獁",
