@@ -303,8 +303,8 @@
     }
   ],
   "forecast_4days_meta": {
-    "date": "2027-01-02",
+    "date": "2027-01-01",
     "slot": "evening",
-    "updated_at": "2027-01-02 17:20 JST"
+    "updated_at": "2027-01-01 17:20 JST"
   }
 }
